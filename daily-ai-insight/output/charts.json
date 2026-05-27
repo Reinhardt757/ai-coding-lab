@@ -1,0 +1,47 @@
+{
+  "topicDistribution": [
+    {
+      "label": "product",
+      "count": 15
+    },
+    {
+      "label": "other",
+      "count": 11
+    },
+    {
+      "label": "policy",
+      "count": 6
+    },
+    {
+      "label": "agent",
+      "count": 5
+    },
+    {
+      "label": "funding",
+      "count": 3
+    },
+    {
+      "label": "opensource",
+      "count": 3
+    },
+    {
+      "label": "model",
+      "count": 2
+    },
+    {
+      "label": "safety",
+      "count": 2
+    }
+  ],
+  "sentimentBreakdown": [
+    {
+      "label": "positive",
+      "count": 7
+    },
+    {
+      "label": "neutral",
+      "count": 13
+    }
+  ],
+  "sourceCount": 20
+}

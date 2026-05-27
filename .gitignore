@@ -13,6 +13,15 @@ blob-report
 .playwright
 *.local
 
+# 本地笔试题说明（不纳入仓库）
+AI应用笔试题.md
+
+# Daily AI Insight（后端独立包）
+daily-ai-insight/.env
+daily-ai-insight/logs/
+daily-ai-insight/.cache/
+daily-ai-insight/node_modules/
+
 # Logs
 logs
 *.log

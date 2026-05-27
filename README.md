@@ -11,6 +11,7 @@
 | ----------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | [packages/01-vibe-coding](./packages/01-vibe-coding/) | Vibe Coding                              | `AGENTS.md`、七模块 Prompt、`# TODO(agent)`；即兴迭代                         |
 | [packages/02-spec-coding](./packages/02-spec-coding/) | Spec Coding（SDD）                       | `AGENTS.md`、`spec/` 步序文件（`01`～`05`）、`04-specs`（AC）、`constitution` |
+| [daily-ai-insight](./daily-ai-insight/)               | Daily AI Insight（笔试场景后端）         | 流水线 + REST **3920**；前端场景在 `02-spec-coding` |
 | [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `LabShell` 等；每组件独立目录，见 [ui-components/README](./ui-components/README.md) |
 
 本仓库为 **npm workspaces** monorepo：根目录 [`package.json`](./package.json) 声明 `packages/*` 与 **`ui-components`**，**单一** [`package-lock.json`](./package-lock.json)。
@@ -52,5 +53,7 @@ tests/                  # Vitest（如 tests/App.test.tsx）；E2E 在 tests/e2e
 | 门禁          | `npm run verify`                            | 两子包 `lint` + `typecheck:test` + `test` + `build` 全过 |
 | E2E           | `npm run test:e2e:install` 后 `npm run test:e2e` | 两子包 Playwright 壳层冒烟全过（Chromium）              |
 | 根目录启动 01 | `npm run dev -w 01-vibe-coding`             | Vite 就绪，页面为 Vibe 壳                                |
-| 根目录启动 02 | `npm run dev -w 02-spec-coding`             | 同上，Spec 壳                                            |
+| 根目录启动 02 | `npm run dev -w 02-spec-coding`             | 同上，Spec 壳；挂载 Daily AI Insight 场景                  |
+| Daily 后端    | `cd daily-ai-insight && npm run dev`        | API `http://localhost:3920`；须与 02 前端同时开          |
+| Daily 流水线  | `npm run pipeline:daily`（根目录）          | 须配置 `DEEPSEEK_API_KEY`，见 `daily-ai-insight/README.md` |
 | 子包目录启动  | `cd packages/01-vibe-coding && npm run dev` | 与根目录 `-w 01-vibe-coding` 等价，无模块解析错误        |

@@ -1,0 +1,18 @@
+{
+  "hotspots": [
+    {
+      "title": "测试热点",
+      "summary": "用于单测的报告渲染。",
+      "relatedNewsIds": ["news-test-1"],
+      "impactLevel": "high"
+    }
+  ],
+  "trends": [
+    {
+      "dimension": "technology",
+      "insight": "测试趋势洞察",
+      "evidenceNewsIds": ["news-test-1"]
+    }
+  ],
+  "risksOrOpportunities": []
+}

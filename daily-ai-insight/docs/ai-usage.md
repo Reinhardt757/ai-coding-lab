@@ -1,0 +1,42 @@
+# AI 使用方式
+
+## 两次 LLM 调用
+
+| 阶段 | 次数 | 输入 | 输出 |
+| ---- | ---- | ---- | ---- |
+| extract | 每条新闻 1 次（失败最多重试 1 次） | 单条标题 + 截断正文 | `StructuredNewsItem` JSON |
+| analyze | 共 1 次 | 全部 structured 摘要 + 统计（**无正文**） | `AnalysisResult` JSON |
+
+## Prompt
+
+- `pipeline/prompts/extract.*.md`：单条结构化抽取
+- `pipeline/prompts/analyze.*.md`：跨条热点/趋势/风险归纳
+- 均要求 `response_format: json_object`，再经 Zod 校验
+
+## 错误处理
+
+- 网络：最多 3 次重试；429 按 `Retry-After` 或 5s 退避
+- 业务：Zod 失败触发 `extract.retry.user.md` 再调 1 次；仍失败写入 `data/quarantine/`
+
+## 运行流水线
+
+在 `.env` 中配置 `DEEPSEEK_API_KEY` 后：
+
+```bash
+npm run pipeline
+# 或
+npm run dev   # 启动 API 后 POST /api/run
+```
+
+证据：`logs/<runId>/extract-*.json`、`analyze.json`。
+
+## 调用优化
+
+| 项 | 默认 |
+| ---- | ---- |
+| `INGEST_MAX_CHARS` | 2500 |
+| `EXTRACT_CONCURRENCY` | 3 |
+| `LLM_TEMPERATURE_EXTRACT` / `ANALYZE` | 0.2 / 0.4 |
+| `ENABLE_EXTRACT_CACHE` | 0 |
+
+合规：禁止多条正文合并为一次请求；禁止 analyze 输入含全文 `content`。

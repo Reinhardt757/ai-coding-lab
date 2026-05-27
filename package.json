@@ -7,6 +7,8 @@
   ],
   "scripts": {
     "prepare": "husky",
+    "pipeline:daily": "npm run pipeline -C daily-ai-insight",
+    "test:daily": "npm run test -C daily-ai-insight",
     "verify": "npm run verify -w 01-vibe-coding && npm run verify -w 02-spec-coding",
     "test:e2e": "npm run test:e2e -w 01-vibe-coding && npm run test:e2e -w 02-spec-coding",
     "test:e2e:install": "npm run test:e2e:install -w 01-vibe-coding && npm run test:e2e:install -w 02-spec-coding"

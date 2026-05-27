@@ -1,0 +1,9 @@
+node_modules
+.env
+logs/
+.cache/
+data/quarantine/
+data/raw/news_raw.json
+data/raw/news.json
+tests/.tmp-output/
+tests/.tmp-logs/

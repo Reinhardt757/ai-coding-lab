@@ -1,0 +1,404 @@
+{
+  "items": [
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126284",
+      "topics": [
+        "funding",
+        "product"
+      ],
+      "entities": [
+        "Cognition"
+      ],
+      "sentiment": "positive",
+      "eventType": "funding",
+      "oneLineSummary": "AI coding startup Cognition raises $1B at $25B pre-money valuation, doubling its valuation in eight months.",
+      "keyClaims": [
+        "Cognition raised $1 billion at a $25 billion pre-money valuation.",
+        "Cognition reached $492 million in annualized revenue run rate.",
+        "Cognition more than doubled its valuation in eight months."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+      "topics": [
+        "product",
+        "funding"
+      ],
+      "entities": [
+        "SOND",
+        "Bose"
+      ],
+      "sentiment": "positive",
+      "eventType": "funding",
+      "oneLineSummary": "SOND, a sleep tech startup led by Bose's former head of sleep, exits stealth with $7M in funding for AI-powered sleep earbuds.",
+      "keyClaims": [
+        "SOND emerged from stealth with $7M in funding.",
+        "The startup is led by Bose's former head of sleep products.",
+        "SOND develops AI-powered sleep earbuds."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126478",
+      "topics": [
+        "policy",
+        "other"
+      ],
+      "entities": [
+        "China",
+        "Beijing"
+      ],
+      "sentiment": "neutral",
+      "eventType": "opinion",
+      "oneLineSummary": "China is retaining its top AI talent due to government policies and domestic opportunities.",
+      "keyClaims": [
+        "China's AI boom is producing world-class talent.",
+        "Beijing is increasingly reluctant to let AI talent go abroad."
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
+      "topics": [
+        "policy",
+        "product"
+      ],
+      "entities": [
+        "YouTube"
+      ],
+      "sentiment": "neutral",
+      "eventType": "release",
+      "oneLineSummary": "YouTube will automatically label videos using significant photorealistic AI and make AI labels more prominent.",
+      "keyClaims": [
+        "YouTube will automatically label videos with significant photorealistic AI.",
+        "YouTube is making AI labels more prominent.",
+        "The change reduces reliance on creator self-disclosure."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+      "topics": [
+        "product",
+        "agent"
+      ],
+      "entities": [
+        "Robinhood"
+      ],
+      "sentiment": "neutral",
+      "eventType": "release",
+      "oneLineSummary": "Robinhood now allows users to create separate accounts for AI agents to trade stocks.",
+      "keyClaims": [
+        "Robinhood lets users create a separate account for AI agents.",
+        "The account has a pre-loaded balance for the agent to trade."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937650",
+      "topics": [
+        "policy",
+        "other"
+      ],
+      "entities": [
+        "Anthropic",
+        "OpenAI",
+        "New York's 12th congressional district"
+      ],
+      "sentiment": "neutral",
+      "eventType": "other",
+      "oneLineSummary": "Anthropic and OpenAI are spending millions on a political battle over AI regulation in a New York primary.",
+      "keyClaims": [
+        "Anthropic and OpenAI are spending millions on the Democratic primary for New York's 12th congressional district.",
+        "The battle is over who gets to regulate AI or who will be punished for trying to regulate it."
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_938095",
+      "topics": [
+        "agent",
+        "product",
+        "other"
+      ],
+      "entities": [
+        "Robinhood"
+      ],
+      "sentiment": "neutral",
+      "eventType": "release",
+      "oneLineSummary": "Robinhood now allows traders to create separate accounts for AI agents to autonomously trade stocks.",
+      "keyClaims": [
+        "Robinhood is opening its trading platform to AI agents.",
+        "Traders can create a separate account for an AI agent.",
+        "The AI agent can buy and sell stocks across the market."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425881",
+      "topics": [
+        "agent",
+        "product",
+        "other"
+      ],
+      "entities": [],
+      "sentiment": "neutral",
+      "eventType": "opinion",
+      "oneLineSummary": "文章探讨了大型科技公司押注Agent生态的新方向，认为流量护城河可能因1400亿Agent的入场而动摇。",
+      "keyClaims": [
+        "大厂正在押注Agent生态的新方向",
+        "1400亿Agent的入场可能削弱流量护城河"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425870",
+      "topics": [
+        "model",
+        "product"
+      ],
+      "entities": [
+        "北京大学",
+        "香港中文大学",
+        "上海人工智能实验室",
+        "VGGT-Edit"
+      ],
+      "sentiment": "positive",
+      "eventType": "release",
+      "oneLineSummary": "北大、港中文和上海AI Lab联合推出VGGT-Edit，实现5秒完成3D场景编辑，速度提升120倍。",
+      "keyClaims": [
+        "VGGT-Edit可在5秒内完成3D场景编辑",
+        "相比现有方法加速120倍",
+        "无需绕回2D处理"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937915",
+      "topics": [
+        "product",
+        "policy",
+        "safety"
+      ],
+      "entities": [
+        "YouTube",
+        "Google"
+      ],
+      "sentiment": "neutral",
+      "eventType": "other",
+      "oneLineSummary": "YouTube is moving AI labels to more visible locations and will automatically label AI-generated content.",
+      "keyClaims": [
+        "YouTube is relocating AI disclosures on Shorts and long-form videos.",
+        "YouTube will automatically identify and label AI-generated content.",
+        "This follows Google expanding its AI verification efforts at I/O."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937689",
+      "topics": [
+        "policy",
+        "other"
+      ],
+      "entities": [
+        "The New York Times"
+      ],
+      "sentiment": "neutral",
+      "eventType": "other",
+      "oneLineSummary": "The New York Times employees are preparing for union negotiations over AI usage rules in newsrooms.",
+      "keyClaims": [
+        "Debate over AI use in newsrooms is ongoing.",
+        "Rules are being set through union-publisher bargaining.",
+        "New York Times employees are preparing for negotiations."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937933",
+      "topics": [
+        "policy",
+        "safety",
+        "other"
+      ],
+      "entities": [
+        "Pope Leo XIV",
+        "Anthropic"
+      ],
+      "sentiment": "neutral",
+      "eventType": "opinion",
+      "oneLineSummary": "Pope Leo XIV released an encyclical letter warning about the societal implications of AI, emphasizing that its use affects rights and freedoms.",
+      "keyClaims": [
+        "Pope Leo XIV unveiled an encyclical letter on AI titled Magnifica Humanitas.",
+        "The letter warns that AI use is never purely technical and affects rights, opportunities, status, and freedom.",
+        "Anthropic cofounder was present alongside the Pope."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425857",
+      "topics": [
+        "other"
+      ],
+      "entities": [
+        "OpenAI",
+        "Salesforce"
+      ],
+      "sentiment": "neutral",
+      "eventType": "other",
+      "oneLineSummary": "OpenAI从Salesforce挖来一位有13年营销经验的高管负责公关。",
+      "keyClaims": [
+        "OpenAI挖来一位曾在Salesforce工作13年的营销高管。",
+        "该高管将负责OpenAI的公关工作。"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425660",
+      "topics": [
+        "funding",
+        "product",
+        "other"
+      ],
+      "entities": [
+        "复旦",
+        "梦之队"
+      ],
+      "sentiment": "positive",
+      "eventType": "funding",
+      "oneLineSummary": "复旦系具身智能初创公司完成近亿元天使轮融资，致力于让机器人具备触觉能力。",
+      "keyClaims": [
+        "公司由复旦系团队创立",
+        "天使轮融资近亿元",
+        "专注于触觉具身智能技术"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425810",
+      "topics": [
+        "model",
+        "product",
+        "other"
+      ],
+      "entities": [
+        "Codex",
+        "OpenAI"
+      ],
+      "sentiment": "positive",
+      "eventType": "research",
+      "oneLineSummary": "OpenAI员工介绍Codex自我蒸馏方法，通过简单提示词让AI自动消除重复劳动。",
+      "keyClaims": [
+        "Codex自我蒸馏玩法只需一段提示词即可实现",
+        "该方法由OpenAI员工亲授",
+        "可让AI消灭重复劳动"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425523",
+      "topics": [
+        "agent",
+        "product",
+        "other"
+      ],
+      "entities": [
+        "DeepSeek",
+        "陈德里"
+      ],
+      "sentiment": "positive",
+      "eventType": "release",
+      "oneLineSummary": "DeepSeek的陈德里开发了自动研究Agent，能自动撰写论文，人类仅需投入2小时思考。",
+      "keyClaims": [
+        "Agent自动完成99%的论文写作工作",
+        "人类只需2小时动脑思考",
+        "该Agent名为自动研究Skill"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "hn-47162581",
+      "topics": [
+        "product",
+        "opensource"
+      ],
+      "entities": [
+        "Context Harness"
+      ],
+      "sentiment": "neutral",
+      "eventType": "release",
+      "oneLineSummary": "Context Harness is a local-first context engine for AI tools, announced on Hacker News.",
+      "keyClaims": [
+        "Context Harness is a local-first context engine.",
+        "It is designed for AI tools."
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "hn-46974783",
+      "topics": [
+        "opensource",
+        "product"
+      ],
+      "entities": [
+        "Auditi"
+      ],
+      "sentiment": "positive",
+      "eventType": "release",
+      "oneLineSummary": "Auditi is an open-source platform for LLM tracing and evaluation.",
+      "keyClaims": [
+        "Auditi is an open-source platform.",
+        "It provides LLM tracing and evaluation capabilities."
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "hn-45168166",
+      "topics": [
+        "opensource",
+        "product",
+        "agent"
+      ],
+      "entities": [
+        "Pluely"
+      ],
+      "sentiment": "neutral",
+      "eventType": "release",
+      "oneLineSummary": "Pluely v0.1.3 is an open source AI assistant that operates invisibly with system audio access.",
+      "keyClaims": [
+        "Pluely is open source.",
+        "Pluely is an AI assistant.",
+        "Pluely operates invisibly.",
+        "Pluely has system audio access."
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "hn-44426643",
+      "topics": [
+        "product",
+        "other"
+      ],
+      "entities": [
+        "Apple",
+        "Anthropic",
+        "OpenAI",
+        "Siri"
+      ],
+      "sentiment": "neutral",
+      "eventType": "other",
+      "oneLineSummary": "Apple is considering using Anthropic or OpenAI to power Siri.",
+      "keyClaims": [
+        "Apple is weighing using Anthropic or OpenAI for Siri.",
+        "The discussion is from a Hacker News post."
+      ],
+      "confidence": 0.7
+    }
+  ],
+  "meta": {
+    "runId": "20260528-004356",
+    "itemCount": 20,
+    "quarantineCount": 0,
+    "generatedAt": "2026-05-27T16:45:14.946Z"
+  }
+}

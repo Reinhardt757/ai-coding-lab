@@ -1,0 +1,15 @@
+{
+  "newsId": "arxiv-2605.27360v1",
+  "retry": false,
+  "at": "2026-05-27T14:58:50.141Z",
+  "response": {
+    "id": "arxiv-2605.27360v1",
+    "topics": ["model"],
+    "entities": ["OpenAI"],
+    "sentiment": "neutral",
+    "eventType": "research",
+    "oneLineSummary": "示例：单条新闻经 DeepSeek 抽取后的结构化字段。",
+    "keyClaims": ["示例 claim，真跑日志见 logs/<runId>/"],
+    "confidence": 0.82
+  }
+}

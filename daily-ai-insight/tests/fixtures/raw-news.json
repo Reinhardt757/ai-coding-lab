@@ -1,0 +1,186 @@
+{
+  "fetched_at": "2026-05-27T14:51:31.432817+00:00",
+  "count": 20,
+  "items": [
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+      "title": "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
+      "content": "SOND, a startup led by Bose’s former head of sleep products, emerged from stealth with $7M in funding for its AI-powered sleep earbuds.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-05-27T14:00:00+00:00",
+      "url": "https://techcrunch.com/2026/05/27/sond-a-sleep-tech-startup-from-boses-former-head-of-sleep-exits-stealth-with-7m/",
+      "language": "en"
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126478",
+      "title": "China is increasingly keeping its best AI talent to itself",
+      "content": "China's AI boom is producing world-class talent, and Beijing is increasingly reluctant to let them go elsewhere.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-05-27T13:48:41+00:00",
+      "url": "https://techcrunch.com/2026/05/27/china-is-increasingly-keeping-its-best-ai-talent-to-itself/",
+      "language": "en"
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
+      "title": "YouTube will now automatically label AI videos",
+      "content": "YouTube will now automatically label videos that use significant photorealistic AI, instead of relying solely on creators to disclose AI-generated content themselves. It's also making AI labels more prominent.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-05-27T13:00:00+00:00",
+      "url": "https://techcrunch.com/2026/05/27/youtube-will-now-automatically-label-ai-videos/",
+      "language": "en"
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126156",
+      "title": "Tech CEOs are apparently suffering from AI psychosis",
+      "content": "\"CEOs are uniquely prone to AI psychosis,\" Box CEO Aaron Levie opines. Maybe that explains the almost religious belief in AI productivity gains.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-05-27T12:30:00+00:00",
+      "url": "https://techcrunch.com/2026/05/27/tech-ceos-are-apparently-suffering-from-ai-psychosis/",
+      "language": "en"
+    },
+    {
+      "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+      "title": "Robinhood now lets your AI agents trade stocks",
+      "content": "Robinhood will let users create a separate account with pre-loaded balance that an agent use to trade",
+      "source": "TechCrunch AI",
+      "published_at": "2026-05-27T12:30:00+00:00",
+      "url": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/",
+      "language": "en"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425881",
+      "title": "1400亿Agent入场，“流量”这条护城河要塌了",
+      "content": "看到大厂押注Agent生态的新方向",
+      "source": "量子位",
+      "published_at": "2026-05-27T09:31:05+00:00",
+      "url": "https://www.qbitai.com/2026/05/425881.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425870",
+      "title": "5秒完成3D场景编辑，北大&港中文&上海AI Lab搞出VGGT-Edit，120倍加速太炸了",
+      "content": "不再绕回2D",
+      "source": "量子位",
+      "published_at": "2026-05-27T09:01:54+00:00",
+      "url": "https://www.qbitai.com/2026/05/425870.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937915",
+      "title": "YouTube is putting AI labels where you’ll actually see them",
+      "content": "In the wake of Google expanding its AI verification efforts at I/O, YouTube is now finally going to start taking AI labeling seriously. YouTube has announced that it's relocating AI disclosures on Shorts and long-form videos to make them easier to spot and will start automatically identifying and labeling AI-generated content on the platform. For [&#8230;]",
+      "source": "The Verge AI",
+      "published_at": "2026-05-27T09:00:00-04:00",
+      "url": "https://www.theverge.com/streaming/937915/youtube-ai-labels-shorts-automatic-identification-updates",
+      "language": "en"
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937689",
+      "title": "The AI fight brewing inside The New York Times",
+      "content": "How newsrooms should use AI - or if they should at all - has been a recurrent debate within the media industry over the last several years. Increasingly, these rules are being hammered out at the bargaining table between unions and publishers. Right now, employees at The New York Times are gearing up for a [&#8230;]",
+      "source": "The Verge AI",
+      "published_at": "2026-05-27T08:00:00-04:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/937689/new-york-times-tech-guild-ai-monitoring-performance-union-contract",
+      "language": "en"
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937933",
+      "title": "The Pope isn’t AGI-pilled",
+      "content": "On Monday, Pope Leo XIV unveiled an encyclical letter addressing the societal implications of artificial intelligence. The letter, titled Magnifica Humanitas, warned that the \"use of AI is never a purely technical matter: when it enters processes that affect people's lives, it touches on rights, opportunities, status and freedom.\" Alongside him was Anthropic cofounder and [&#8230;]",
+      "source": "The Verge AI",
+      "published_at": "2026-05-27T08:00:00-04:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/937933/pope-ai-encyclical-tech-industry-reactions",
+      "language": "en"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425857",
+      "title": "OpenAI挖来了个F1级别车手搞公关",
+      "content": "曾在Salesforce干了13年营销",
+      "source": "量子位",
+      "published_at": "2026-05-27T06:55:44+00:00",
+      "url": "https://www.qbitai.com/2026/05/425857.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425660",
+      "title": "触觉具身来了个梦之队：天使轮近亿",
+      "content": "复旦系具身新星，想让机器人真正会“触摸”",
+      "source": "量子位",
+      "published_at": "2026-05-27T05:18:06+00:00",
+      "url": "https://www.qbitai.com/2026/05/425660.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425810",
+      "title": "Codex自我蒸馏玩法火了！OpenAI员工亲授：复制粘贴就能让AI消灭重复劳动",
+      "content": "只需一段提示词",
+      "source": "量子位",
+      "published_at": "2026-05-27T05:12:18+00:00",
+      "url": "https://www.qbitai.com/2026/05/425810.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-量子位-https___www_qbitai_com__p_425523",
+      "title": "DeepSeek陈德里开发自动研究Skill，写一篇论文人类只动脑2小时",
+      "content": "“1%是我写的，99%是Agent写的。”",
+      "source": "量子位",
+      "published_at": "2026-05-27T01:14:35+00:00",
+      "url": "https://www.qbitai.com/2026/05/425523.html",
+      "language": "zh"
+    },
+    {
+      "id": "rss-the-verge-ai-https___www_theverge_com__p_937801",
+      "title": "Did the Pope use AI to write about the dangers of AI?",
+      "content": "It's possible that AI was used to write parts of Pope Leo XIV's latest encyclical about AI's impact on humanity. An analysis by Linch Zhang posted on the forum LessWrong found certain paragraphs of Magnifica Humanitas to be between 40 percent and 100 percent written by AI, according to the popular AI detector Pangram. The [&#8230;]",
+      "source": "The Verge AI",
+      "published_at": "2026-05-26T20:38:11-04:00",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/937801/pope-leo-xiv-magnifica-humanitas-ai-pangram",
+      "language": "en"
+    },
+    {
+      "id": "arxiv-2605.27371v1",
+      "title": "Algorithmic Monocultures in Hiring",
+      "content": "Many employers screen job applicants with algorithms built by the same few algorithm vendors. We hypothesize that algorithmic monoculture leads to the same individuals and members of the same racial groups facing rejection. We acquire and analyze a novel dataset of 3 million applicants submitting 4 million applications where all the applications are screened by algorithms built by the same vendor. We find clear racial disparities in applicant outcomes. Of all applications submitted by Asian and Black applicants, 14.74% and 25.87% are submitted to positions that adversely impact Asian and Black applicants, respectively, according to U.S. employment discrimination standards. Individuals also receive homogeneous outcomes: 4% of all applicants who apply to 10 positions are recommended for rejection from all positions, a rate higher than expected by chance. To better understand this homogeneity, we leverage the deterministic replicability of hiring algorithms to generate the outcomes applicants would have received if they applied to all positions. We show that applicants would need to apply widely in order to ensure their applications are considered by a human",
+      "source": "arXiv (cs.AI)",
+      "published_at": "2026-05-26T17:59:55Z",
+      "url": "https://arxiv.org/abs/2605.27371v1",
+      "language": "en"
+    },
+    {
+      "id": "arxiv-2605.27366v1",
+      "title": "MUSE-Autoskill: Self-Evolving Agents via Skill Creation, Memory, Management, and Evaluation",
+      "content": "Large language model (LLM) agents rely on reusable skills to solve complex tasks. However, existing skill creation approaches treat skills as isolated and static artifacts, limiting their reusability, reliability, and long-term improvement. We propose MUSE-Autoskill Agent (Memory-Utilizing Skill Evolution), a skill-centric agent framework that lets agents continuously improve their task-solving capability by creating, reusing, and refining skills under a unified lifecycle (creation, memory, management, evaluation, and refinement). Our framework enables agents to create skills on demand, store and reuse them across tasks, organize and select them efficiently, and evaluate them through unit tests and runtime feedback for continuous refinement. We further introduce skill-level memory that accumulates experience for each skill across tasks, enabling more effective reuse and adaptation over time. Experiments on SkillsBench provide initial evidence that lifecycle-managed skills can improve task success, efficiency, reuse, and cross-agent transfer, highlighting the importance of treating skills as long-lived, experience-aware, and testable assets.",
+      "source": "arXiv (cs.AI)",
+      "published_at": "2026-05-26T17:59:19Z",
+      "url": "https://arxiv.org/abs/2605.27366v1",
+      "language": "en"
+    },
+    {
+      "id": "arxiv-2605.27365v1",
+      "title": "LocateAnything: Fast and High-Quality Vision-Language Grounding with Parallel Box Decoding",
+      "content": "Vision-language models (VLMs) commonly formulate visual grounding and detection as a coordinate-token generation problem, serializing each 2D box into multiple 1D tokens that are learned and decoded largely independently. This token-by-token decoding mismatches the coupled structure of box geometry and creates a practical inference bottleneck due to strictly sequential generation. We introduce LocateAnything, a unified generative grounding and detection framework based on Parallel Box Decoding (PBD). By decoding geometric elements such as bounding boxes and points as atomic units in a single step, LocateAnything preserves intra-box geometric coherence and unlocks substantial parallelism. We show that PBD improves both decoding throughput and localization accuracy. We further develop a scalable data engine and curate LocateAnything-Data, a large-scale dataset with more than 138 million training samples, substantially increasing data diversity for high-precision localization. Extensive evaluations show that LocateAnything advances the speed-accuracy frontier, achieving significantly higher decoding throughput while improving high-IoU localization quality across diverse benchmarks. The results highlight the complementary benefits of Parallel Box Decoding and large-scale training data in enabling efficient and precise unified visual grounding and detection.",
+      "source": "arXiv (cs.AI)",
+      "published_at": "2026-05-26T17:59:12Z",
+      "url": "https://arxiv.org/abs/2605.27365v1",
+      "language": "en"
+    },
+    {
+      "id": "arxiv-2605.27361v1",
+      "title": "Natural Language Query to Configuration for Retrieval Agents",
+      "content": "Modern retrieval agents expose many configuration choices -- LLM, retriever, number of documents, number of hops, and synthesis strategy -- each shaping both answer quality and serving cost. Today, these pipelines are typically hand-tuned once per workload, leaving substantial per-query optimization untapped. We formulate the problem: given a natural-language query and either an accuracy or a budget target, select from a predefined pipeline catalog the configuration that minimizes cost or maximizes accuracy at inference time. We propose **BRANE**, which uses an LLM to convert each query into workload-specific characteristics, then trains a lightweight per-configuration predictor that estimates whether the pipeline will answer the query correctly. At inference time, **BRANE** selects the configuration that maximizes predicted correctness penalized by cost, exposing a tunable cost-quality tradeoff without retraining. Across MuSiQue, BrowseComp-Plus, and FinanceBench, **BRANE** consistently pushes the cost-quality Pareto frontier, matches the best fixed configuration's accuracy at up to 89% lower cost, and outperforms LLM-routing, rule-based, and fine-tuned Qwen3-4B baselines. These results show that per-query configuration of the full retrieval pipeline is a practical alternative to static workload-level tuning.",
+      "source": "arXiv (cs.AI)",
+      "published_at": "2026-05-26T17:58:47Z",
+      "url": "https://arxiv.org/abs/2605.27361v1",
+      "language": "en"
+    },
+    {
+      "id": "arxiv-2605.27360v1",
+      "title": "GENESIS: Harnessing AI Agents for Autonomous 6G RAN Synthesis, Research, and Testing",
+      "content": "Cellular research and development (R&D) is throttled by six structural processes that each consume months of manual engineering work per iteration: (i) synthesizing new features from standards or research papers into production code; (ii) conformance and interoperability testing; (iii) hardening against field anomalies and diverse deployment environments; (iv) data-driven optimization of network functionalities; (v) discovering and prototyping novel waveforms, functionalities, and capabilities for future standards; and (vi) securing the stack against vulnerabilities. Although Large Language Models (LLMs) have compressed comparable R&D work in general software engineering from days to minutes, their known pitfalls worsen on Radio Access Network (RAN) use cases: they hallucinate Application Programming Interfaces (APIs) and mis-read specifications, which kills interoperability of RAN components at the first mistake, and they heavily rely on simulations for designing algorithms, which is notorious for breaking when transferred to real hardware. To address these challenges, we present GENESIS, an agentic Artificial Intelligence (AI) framework that converts intents (e.g., a specification clause, a telemetry anomaly, or a research hypothesis) into solutions validated with over-the-air experiments, fed back into a persistent knowledge base. GENESIS is built on three composable primitives (agents, skills, hooks) and a knowledge layer (SYNAPSE) that doubles as the source of ground truth and the recipient of every artifact the framework produces, making capabilities compound across runs.",
+      "source": "arXiv (cs.AI)",
+      "published_at": "2026-05-26T17:58:43Z",
+      "url": "https://arxiv.org/abs/2605.27360v1",
+      "language": "en"
+    }
+  ]
+}
