@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './LabShell.css';
 
 type Paradigm = 'vibe' | 'spec';
 

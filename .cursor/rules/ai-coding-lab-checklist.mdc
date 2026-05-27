@@ -3,4 +3,6 @@ description: ai-coding-lab monorepo — 根编码清单与各包 AGENTS
 globs: packages/*/src/**/*.{ts,tsx},ui-components/src/**/*.{ts,tsx}
 ---
 
+每轮先检查 applicable skills（Superpowers）；可能适用时先读对应 skill 再回复或改代码。
+
 修改或新增上述路径下的 TS/TSX 前，阅读仓库根 **`AGENT-CODING-CHECKLIST.md`**，并对照**当前所在 package** 的 **`AGENTS.md`**（以及 02 包下的 `spec/constitution.md`）。

@@ -11,7 +11,7 @@
 | ----------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | [packages/01-vibe-coding](./packages/01-vibe-coding/) | Vibe Coding                              | `AGENTS.md`、七模块 Prompt、`# TODO(agent)`；即兴迭代                         |
 | [packages/02-spec-coding](./packages/02-spec-coding/) | Spec Coding（SDD）                       | `AGENTS.md`、`spec/` 步序文件（`01`～`05`）、`04-specs`（AC）、`constitution` |
-| [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `LabShell` 与壳样式；两子应用通过 `@ai-coding-lab/ui-components` 引用  |
+| [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `LabShell` 等；每组件独立目录，见 [ui-components/README](./ui-components/README.md) |
 
 本仓库为 **npm workspaces** monorepo：根目录 [`package.json`](./package.json) 声明 `packages/*` 与 **`ui-components`**，**单一** [`package-lock.json`](./package-lock.json)。
 
@@ -24,7 +24,7 @@ src/
   features/
     scenarios/          # 场景题 UI 与业务逻辑（按题目再分子目录）
   shared/               # 纯函数、类型、轻量工具（无业务）
-tests/                  # Vitest（如 tests/App.test.tsx）；Playwright E2E 在 tests/e2e/（如 tests/e2e/app.spec.ts），均与 src/ 镜像
+tests/                  # Vitest（如 tests/App.test.tsx）；E2E 在 tests/e2e/；Playwright 产物在 tests/test-results/（已 gitignore）
 ```
 
 **模块边界**：场景实现只在 `src/features/scenarios/`；每道场景的题目说明与验收口径写在 **`src/features/scenarios/<场景 id>/README.md`**（与同目录源码内聚）。`src/shared` 不依赖具体场景目录。测试代码只放在各子包的 `tests/`，不混在 `src/`。

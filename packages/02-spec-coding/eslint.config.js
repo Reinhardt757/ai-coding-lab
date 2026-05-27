@@ -6,7 +6,15 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'test-results', 'playwright-report', 'blob-report', '.playwright']),
+  globalIgnores([
+    'dist',
+    'coverage',
+    'tests/test-results',
+    'test-results',
+    'playwright-report',
+    'blob-report',
+    '.playwright',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -17,6 +25,15 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+        project: [
+          './tsconfig.app.json',
+          './tsconfig.test.json',
+          './tsconfig.e2e.json',
+          './tsconfig.node.json',
+        ],
+      },
     },
   },
 ])

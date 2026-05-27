@@ -6,10 +6,11 @@ test.describe('App shell', () => {
     await expect(page.getByText('Vibe Coding')).toBeVisible();
   });
 
-  test('renders empty scenario outlet without mounted scenario', async ({
+  test('renders shell placeholder when no scenario is mounted', async ({
     page,
   }) => {
     await page.goto('/');
+    await expect(page.getByText(/场景题 UI 挂载区/i)).toBeVisible();
     await expect(
       page.getByRole('region', { name: /场景题挂载区/i }),
     ).toBeVisible();

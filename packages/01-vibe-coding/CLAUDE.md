@@ -46,7 +46,7 @@ npm run test:e2e                # Playwright E2E (run after verify when changing
 |------|---------|
 | `src/features/scenarios/<name>/` | Scenario implementations (UI and logic); each scenario dir should include **`README.md`** (problem + acceptance) |
 | `src/shared/` | Reusable code without business logic |
-| `../../ui-components/` | Shared shell (`LabShell`) and styles (npm workspace package at monorepo root) |
+| `../../ui-components/` | Shared shell (`LabShell`)；样式在各组件 tsx 内 import 同名 css |
 | `docs/prompt/TEMPLATE-seven-modules.md` | Prompt assembly template for coding tasks |
 | `docs/prompt/` | Complex problems: add `NN-<module>-Prompt.md` files alongside the template |
 

@@ -9,7 +9,7 @@
 - **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<LabShell />`，无 `children`；接题后再挂场景组件）
 - **场景实现**：`src/features/scenarios/<场景名>/`（业务 UI 与逻辑）
 - **可复用无业务代码**：`src/shared/`
-- **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
+- **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式随组件 import 一并打入（各组件 tsx 内引入同名 css）
 - **组件/逻辑测试（Vitest）**：[`tests/`](./tests/) 与 `src/` 目录镜像；配置见 [`vite.config.ts`](./vite.config.ts)；纳入 monorepo 根 **`npm run verify`**（含 `typecheck:app`（[`tsconfig.app.json`](./tsconfig.app.json)）与 `typecheck:test`（[`tsconfig.test.json`](./tsconfig.test.json)））。
 - **浏览器 E2E（Playwright）**：本包 `devDependencies` 含 `@playwright/test`；[`tests/e2e/`](./tests/e2e/) 与 `src/` 目录镜像（首版 [`tests/e2e/app.spec.ts`](./tests/e2e/app.spec.ts)）；配置见 [`playwright.config.ts`](./playwright.config.ts)；**不在** `verify` 内。
 - **Agent 写测/改测后必跑**（在 monorepo 根 `ai-coding-lab/`）：改了 `tests/`（不含 `tests/e2e/`）或影响 UI/挂载的 `src/` → 先 **`npm run verify`**；改了 `tests/e2e/` 或需真实浏览器验证的场景 UI → 再 **`npm run test:e2e -w 01-vibe-coding`**（或根目录 **`npm run test:e2e`** 跑两包）；首次环境 **`npm run test:e2e:install -w 01-vibe-coding`** 或在本包目录 **`npm run test:e2e:install`**。
