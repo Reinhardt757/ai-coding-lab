@@ -1,0 +1,15 @@
+{
+  "name": "ai-coding-lab",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "ui-components"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "verify": "npm run verify -w 01-vibe-coding && npm run verify -w 02-spec-coding"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

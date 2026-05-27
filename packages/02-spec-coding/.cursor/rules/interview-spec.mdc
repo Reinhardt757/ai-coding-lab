@@ -1,0 +1,10 @@
+---
+description: Spec 范式包 — 编码清单与 spec 流程轻量提醒
+globs: src/**/*.{ts,tsx}
+---
+
+发码或改码前阅读：**仓库根** `AGENT-CODING-CHECKLIST.md`、本包 `AGENTS.md`、`spec/constitution.md`。
+
+- 新场景：`spec/scenarios/<id>/` 与 `src/features/scenarios/<id>/` 对齐。
+- 不在 `02-requirements.md` / `04-specs/` 写实现细节（实现写在 `03-design.md` 与代码）。
+- 不引入第二套 UI 库；场景业务逻辑不堆在 `App.tsx` 根组件。

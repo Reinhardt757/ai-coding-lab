@@ -1,0 +1,69 @@
+.interview-shell {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.interview-shell__header {
+  margin-bottom: 1.5rem;
+}
+
+.interview-shell__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.interview-shell__badge--vibe {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.interview-shell__badge--spec {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.interview-shell__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.interview-shell__subtitle {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.interview-shell__outlet {
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  min-height: 6rem;
+  background: #f8fafc;
+}
+
+.interview-shell__placeholder {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.interview-shell__placeholder code {
+  font-size: 0.82rem;
+  background: #e2e8f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.2rem;
+}

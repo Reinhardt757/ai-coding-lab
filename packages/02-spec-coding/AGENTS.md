@@ -1,0 +1,50 @@
+# AGENTS — 导航（本仓库约定入口）
+
+> **短导航、按需深入**：新会话先读本文件，再 `@spec/` 下具体场景文件；不把整份 spec 塞进一轮对话。  
+> **Git**：未经维护者明确确认，**不要**执行 `git commit`（可先汇总变更并给出建议的提交说明）。
+
+## 你在哪
+
+- **技术栈**：Vite + React + TypeScript（见 `package.json`）
+- **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<InterviewShell />`，无 `children`；接题后再挂场景组件）
+- **场景实现**：`src/features/scenarios/<场景 id>/`
+- **可复用无业务代码**：`src/shared/`
+- **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
+- **自动化测试**：[`tests/`](./tests/) 与 `src/` 目录镜像；Vitest 配置见 [`vite.config.ts`](./vite.config.ts)；`npm run verify` 含 `typecheck:app`（[`tsconfig.app.json`](./tsconfig.app.json)）与 `typecheck:test`（[`tsconfig.test.json`](./tsconfig.test.json)）
+- **模块边界**：场景耦合代码放在 `src/features/scenarios/<场景 id>/`；`src/shared` 仅放无业务场景名的复用逻辑，**不得**从 `shared` import 某一具体场景子路径。
+
+## 规范工作区
+
+| 路径                        | 用途                                                      |
+| --------------------------- | --------------------------------------------------------- |
+| `spec/README.md`            | 五步流程、目录表、层间隔离规则                            |
+| `spec/constitution.md`      | 项目级边界（技术栈、场景实现结构、注释、禁止项）；所有场景不得违反 |
+| `spec/scenarios/_template/` | 新场景：整夹复制为 `spec/scenarios/<id>/`                 |
+| `spec/scenarios/<id>/`      | 单场景步序与文件：见 `spec/README.md` 中的「步 ↔ 文件」表 |
+| `spec/archive/README.md`    | 可选：合并后快照归档                                      |
+| `.cursor/rules/interview-spec.mdc` | 作用于 `src/**/*.{ts,tsx}`：Spec 轻量提醒；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
+
+**路径对照（无包根 `scenarios/` 目录）**：规范与 AC 在 **`spec/scenarios/<场景 id>/`**；实现与可选题目摘要在 **`src/features/scenarios/<场景 id>/`**（建议同目录 `README.md`，与 `spec` 中 WHAT 互补、**不替代** `04-specs` 的 AC）；测试在包根 **`tests/`** 且与 `src/` 镜像；新规范场景复制 **`spec/scenarios/_template/`** → `spec/scenarios/<你的场景 id>/`。
+
+## 编码清单（全仓）
+
+实现或审阅代码前阅读仓库根 **[`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md)**（与本文件、`spec/constitution.md` 配合）。
+
+## 接到新场景题时
+
+1. 读 `spec/constitution.md` 与本文件。
+2. 复制 `spec/scenarios/_template/` → `spec/scenarios/<场景 id>/`。
+3. 按 `spec/README.md` 五步填写：**人工确认后再进入下一步**；`05-tasks.md` 每条须引用 `04-specs/` 中的 **AC**。
+4. 在 `src/features/scenarios/<场景 id>/` 实现（建议同目录维护 **`README.md`**：题目摘要与验收口径，可与 spec 中 WHAT 互补、**不替代** `04-specs` 的 AC）；目录拆分、视图内聚、业务注释与测试布局见 **`spec/constitution.md`「场景实现结构（锁定）」**。
+5. 在 `src/App.tsx` 将新场景**并列**挂载到 `<InterviewShell>` 的 `children`（与已有场景并存，例如用 `app-scenarios` 容器包裹多个场景根）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
+
+## 反馈环
+
+提交或合并前在 **monorepo 根目录**（`ai-coding-lab/`）执行 **`npm run verify`**（`lint` + `typecheck:app` + `typecheck:test` + `test` + `build`，依次覆盖 `01-vibe-coding` 与本 workspace）。
+
+## 不要做的事
+
+- 不在 `02-proposal.md` / `02-requirements.md` 写技术栈与实现细节（见层间隔离）。
+- 不在 `04-specs/` 写实现方式；实现写在 `03-design.md` 与代码。
+- 不把密钥、内网地址写入仓库。
+- 不把场景实现堆在 `App.tsx` 根里；保持 `src/features/scenarios/<场景 id>/` 分层。

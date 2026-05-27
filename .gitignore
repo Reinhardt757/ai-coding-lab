@@ -1,5 +1,6 @@
 # Local / tooling (not part of interview demos)
 .claude
+.review
 
 # Dependencies & build
 node_modules
