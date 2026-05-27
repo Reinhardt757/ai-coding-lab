@@ -7,6 +7,10 @@ node_modules
 dist
 dist-ssr
 coverage
+test-results
+playwright-report
+blob-report
+.playwright
 *.local
 
 # Logs

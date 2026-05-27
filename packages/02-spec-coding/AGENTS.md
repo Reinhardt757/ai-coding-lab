@@ -10,7 +10,9 @@
 - **场景实现**：`src/features/scenarios/<场景 id>/`
 - **可复用无业务代码**：`src/shared/`
 - **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
-- **自动化测试**：[`tests/`](./tests/) 与 `src/` 目录镜像；Vitest 配置见 [`vite.config.ts`](./vite.config.ts)；`npm run verify` 含 `typecheck:app`（[`tsconfig.app.json`](./tsconfig.app.json)）与 `typecheck:test`（[`tsconfig.test.json`](./tsconfig.test.json)）
+- **组件/逻辑测试（Vitest）**：[`tests/`](./tests/) 与 `src/` 目录镜像；配置见 [`vite.config.ts`](./vite.config.ts)；纳入 monorepo 根 **`npm run verify`**（含 `typecheck:app`（[`tsconfig.app.json`](./tsconfig.app.json)）与 `typecheck:test`（[`tsconfig.test.json`](./tsconfig.test.json)））。
+- **浏览器 E2E（Playwright）**：[`tests/e2e/`](./tests/e2e/) 与 `src/` 目录镜像（首版 [`tests/e2e/app.spec.ts`](./tests/e2e/app.spec.ts)）；配置见 [`playwright.config.ts`](./playwright.config.ts)；**不在** `verify` / pre-commit 内。
+- **Agent 写测/改测后必跑**（在 monorepo 根 `ai-coding-lab/`）：改了 `tests/`（不含 `tests/e2e/`）或影响 UI/挂载的 `src/` → 先 **`npm run verify`**；改了 `tests/e2e/` 或需真实浏览器验证的场景 UI → 再 **`npm run test:e2e -w 02-spec-coding`**（或根目录 **`npm run test:e2e`** 跑两包）；首次环境执行 **`npm run test:e2e:install`**（安装 Chromium）。
 - **模块边界**：场景耦合代码放在 `src/features/scenarios/<场景 id>/`；`src/shared` 仅放无业务场景名的复用逻辑，**不得**从 `shared` import 某一具体场景子路径。
 
 ## 规范工作区
@@ -24,7 +26,7 @@
 | `spec/archive/README.md`    | 可选：合并后快照归档                                      |
 | `.cursor/rules/spec-coding.mdc` | 作用于 `src/**/*.{ts,tsx}`：Spec 轻量提醒；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
 
-**路径对照（无包根 `scenarios/` 目录）**：规范与 AC 在 **`spec/scenarios/<场景 id>/`**；实现与可选题目摘要在 **`src/features/scenarios/<场景 id>/`**（建议同目录 `README.md`，与 `spec` 中 WHAT 互补、**不替代** `04-specs` 的 AC）；测试在包根 **`tests/`** 且与 `src/` 镜像；新规范场景复制 **`spec/scenarios/_template/`** → `spec/scenarios/<你的场景 id>/`。
+**路径对照（无包根 `scenarios/` 目录）**：规范与 AC 在 **`spec/scenarios/<场景 id>/`**；实现与可选题目摘要在 **`src/features/scenarios/<场景 id>/`**（建议同目录 `README.md`，与 `spec` 中 WHAT 互补、**不替代** `04-specs` 的 AC）；Vitest 在 **`tests/`**（不含 `tests/e2e/`）、Playwright E2E 在 **`tests/e2e/`**，均与 `src/` 镜像；新规范场景复制 **`spec/scenarios/_template/`** → `spec/scenarios/<你的场景 id>/`。
 
 ## 编码清单（全仓）
 
@@ -40,7 +42,9 @@
 
 ## 反馈环
 
-提交或合并前在 **monorepo 根目录**（`ai-coding-lab/`）执行 **`npm run verify`**（`lint` + `typecheck:app` + `typecheck:test` + `test` + `build`，依次覆盖 `01-vibe-coding` 与本 workspace）。
+- **默认门禁**：在 **monorepo 根目录**（`ai-coding-lab/`）执行 **`npm run verify`**（`lint` + `typecheck:app` + `typecheck:test` + Vitest + `build`；根脚本依次覆盖 `01-vibe-coding` 与本 workspace）。
+- **涉及测试或 E2E 时**：`verify` 通过后，**必须**对本包执行 **`npm run test:e2e -w 02-spec-coding`**（或根目录 **`npm run test:e2e`**）；仅改与 DOM/路由无关的注释等可说明跳过理由。
+- **新场景题**：在 `tests/features/scenarios/<场景 id>/` 与 `tests/e2e/features/scenarios/<场景 id>/` 按 `src/` 镜像补充用例（布局见 **`spec/constitution.md`「场景实现结构（锁定）」**）。
 
 ## 不要做的事
 

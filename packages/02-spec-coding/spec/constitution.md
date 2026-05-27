@@ -71,7 +71,7 @@ export function applySearch(items: Order[], searchQuery: string): Order[] { ... 
 | **组件 / hook** | export 的组件或 hook 至少一行 JSDoc（文件顶或符号上）：一句话说明用途；props 类型复杂或非直观时，在类型或 JSDoc 中注明关键字段含义。 |
 | **文件内逻辑** | 组件内较长 `useEffect`、分支或业务校验处，用简短行内注释标出**业务原因**（与全仓「业务注释」一致）。 |
 
-**测试**：`tests/` 与 `src/` 镜像；领域纯函数测在对应领域路径下（如 `tests/.../<领域目录>/<与源文件同名>.test.ts`），`lib/` 工具单独测。
+**测试**：`tests/` 与 `src/` 镜像（Vitest，不含 `tests/e2e/`）；Playwright E2E 在 `tests/e2e/` 同样镜像。领域纯函数测在对应领域路径下（如 `tests/.../<领域目录>/<与源文件同名>.test.ts`），`lib/` 工具单独测。
 
 ## 禁止项
 

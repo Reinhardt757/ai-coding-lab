@@ -17,6 +17,8 @@ npm install
 
 npm run dev -w 01-vibe-coding   # Vibe app
 npm run verify                  # lint + typecheck + test + build for all packages
+npm run test:e2e:install        # first-time Chromium for Playwright
+npm run test:e2e                # Playwright E2E for both workspaces (not in verify)
 ```
 
 From this package directory (`packages/01-vibe-coding/`):
@@ -29,6 +31,7 @@ npx vitest run tests/path/to/specific.test.ts   # run a single test file
 npm run typecheck:app           # typecheck src/ (tsconfig.app.json)
 npm run typecheck:test          # typecheck tests/ (tsconfig.test.json)
 npm run verify                  # lint + typecheck:app + typecheck:test + test + build
+npm run test:e2e                # Playwright E2E (run after verify when changing tests/e2e/UI)
 ```
 
 ## Project Architecture
@@ -44,8 +47,8 @@ npm run verify                  # lint + typecheck:app + typecheck:test + test +
 | `src/features/scenarios/<name>/` | Scenario implementations (UI and logic); each scenario dir should include **`README.md`** (problem + acceptance) |
 | `src/shared/` | Reusable code without business logic |
 | `../../ui-components/` | Shared shell (`LabShell`) and styles (npm workspace package at monorepo root) |
-| `prompts/TEMPLATE-seven-modules.md` | Prompt assembly template for coding tasks |
-| `sub-prompt/` | Complex problems broken into independent prompts |
+| `docs/prompt/TEMPLATE-seven-modules.md` | Prompt assembly template for coding tasks |
+| `docs/prompt/` | Complex problems: add `NN-<module>-Prompt.md` files alongside the template |
 
 ### LabShell Component
 
@@ -58,17 +61,15 @@ New scenario components should be mounted as children of `LabShell` in `App.tsx`
 1. Create or update `src/features/scenarios/<scenario-id>/README.md` (problem description and acceptance criteria)
 2. Implement in the same `src/features/scenarios/<scenario-id>/` directory
 3. Mount component in `src/App.tsx` as child of `LabShell`
-4. Fill out `prompts/TEMPLATE-seven-modules.md` with Key Code Paths before coding
-5. For complex problems, split work into `sub-prompt/` as needed
+4. Fill out `docs/prompt/TEMPLATE-seven-modules.md` with Key Code Paths before coding
+5. For complex problems, add multiple `NN-<module>-Prompt.md` files under `docs/prompt/` as needed
 
 ## Testing Setup
 
-- **Framework**: Vitest with jsdom environment
-- **Testing Library**: `@testing-library/react` + `@testing-library/jest-dom`
-- **Config**: `vite.config.ts` (test section)
-- **Setup file**: [`tests/setupTests.ts`](tests/setupTests.ts)
+- **Unit/component (Vitest)**: jsdom; `@testing-library/react` + `@testing-library/jest-dom`; config in `vite.config.ts` (`test` section); setup [`tests/setupTests.ts`](tests/setupTests.ts). Tests in [`tests/`](tests/) mirror `src/` (e.g. `tests/App.test.tsx`). Covered by `npm run verify`.
+- **E2E (Playwright)**: [`tests/e2e/`](tests/e2e/) mirrors `src/`; config [`playwright.config.ts`](playwright.config.ts). Run `npm run test:e2e` from this package or `npm run test:e2e -w 01-vibe-coding` from monorepo root **after** `verify` when changing `tests/e2e/` or UI. Not in `verify` / pre-commit. First time: `npm run test:e2e:install` at repo root.
 
-Tests live under package root [`tests/`](tests/), mirroring `src/` (e.g. `src/App.tsx` → `tests/App.test.tsx`). Imports into production code use relative paths such as `../src/...`. Typecheck tests with `npm run typecheck:test` (`tsconfig.test.json`); `npm run verify` runs lint, typecheck, test, and build.
+Imports in tests use relative paths such as `../src/...`. Typecheck tests with `npm run typecheck:test` (`tsconfig.test.json`).
 
 ## Scenario Internal Structure
 

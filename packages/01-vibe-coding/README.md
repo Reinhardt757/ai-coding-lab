@@ -9,10 +9,11 @@
 | 路径                                | 说明                                                                       |
 | ----------------------------------- | -------------------------------------------------------------------------- |
 | `AGENTS.md`                         | 全仓库约定导航（新 Agent / 新会话优先读）                                  |
-| `docs/scenario-implementation.md` | 场景目录拆分、视图内聚、业务注释（实现阶段细则）                           |
-| `prompts/TEMPLATE-seven-modules.md` | 结构化编码 Prompt（Role / Task / Background / … / Attention）模板          |
+| [`docs/`](./docs/)                  | 实现细则与 Prompt（见 [`docs/README.md`](./docs/README.md)）                 |
+| [`docs/prompt/`](./docs/prompt/) | 七模块 Prompt 模板；复杂题在同目录拆为多份 `NN-<模块名>-Prompt.md`      |
 | `src/features/scenarios/<题>/README.md` | 该场景**题目描述与验收口径**（Given-When-Then）；实现与同目录源码并列；（可选）`fixtures/` |
 | `tests/`                            | Vitest 测试，与 `src/` 目录镜像（如 `tests/App.test.tsx`）                 |
+| `tests/e2e/`                        | Playwright E2E，与 `src/` 目录镜像（如 `tests/e2e/app.spec.ts`）           |
 | `.cursor/rules/vibe-coding.mdc`  | 轻量 Cursor 规则（可选覆盖）                                               |
 
 ## 源码挂载点
@@ -31,6 +32,8 @@ cd ../..
 npm install
 npm run dev -w 01-vibe-coding
 npm run verify
+npm run test:e2e:install   # 首次安装 Chromium
+npm run test:e2e
 
 # 在本包目录（packages/01-vibe-coding）也可：
 npm run dev
@@ -39,9 +42,10 @@ npm run lint
 npm run test
 npm run typecheck:test
 npm run verify
+npm run test:e2e
 ```
 
 ## 与 Spec 对照
 
-- **不写**固定三层规范目录；需要时用 `prompts/` 单次装配上下文。
+- **不写**固定三层规范目录；需要时用 [`docs/prompt/`](./docs/prompt/) 单次装配上下文。
 - 适合演示「七模块 Prompt + Key Code Paths + Attention 自检」。

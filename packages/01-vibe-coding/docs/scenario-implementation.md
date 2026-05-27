@@ -71,4 +71,4 @@ export function applySearch(items: Order[], searchQuery: string): Order[] { ... 
 
 ## 测试
 
-`tests/` 与 `src/` 镜像；领域纯函数测在对应领域路径下（如 `tests/.../<领域目录>/<与源文件同名>.test.ts`），`lib/` 工具单独测。
+`tests/` 与 `src/` 镜像（Vitest，不含 `tests/e2e/`）；浏览器 E2E 在 `tests/e2e/` 同样镜像。领域纯函数测在对应领域路径下（如 `tests/.../<领域目录>/<与源文件同名>.test.ts`），`lib/` 工具单独测。

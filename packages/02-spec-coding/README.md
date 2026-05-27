@@ -13,9 +13,11 @@ cd ../..   # 到 ai-coding-lab 根目录
 npm install
 npm run dev -w 02-spec-coding
 npm run verify
+npm run test:e2e:install   # 首次安装 Chromium
+npm run test:e2e
 ```
 
-或在根目录直接 `npm run dev -w 02-spec-coding` / `npm run verify`。
+或在根目录直接 `npm run dev -w 02-spec-coding` / `npm run verify` / `npm run test:e2e`。
 
 ## 关键路径
 
@@ -28,11 +30,12 @@ npm run verify
 | `src/App.tsx`               | 默认仅空壳 `LabShell`；实现后把场景根组件挂入 `children`                                        |
 | `src/features/scenarios/`   | 实现代码；每场景目录内 **`README.md`** 写题目摘要与验收（与 `spec` WHAT 互补、不替代 AC） |
 | `tests/`                    | Vitest 测试，与 `src/` 目录镜像（见 `vite.config.ts`）                                                |
+| `tests/e2e/`                | Playwright E2E，与 `src/` 目录镜像（见 `playwright.config.ts`）                                       |
 
 ## 与 Vibe 对照
 
 |            | Vibe（`01-vibe-coding`）                              | Spec（本项目）                                        |
 | ---------- | ----------------------------------------------------- | ----------------------------------------------------- |
-| 上下文载体 | 会话 + `prompts/`                                     | `AGENTS.md` + `spec/**/*.md`                          |
+| 上下文载体 | 会话 + `docs/prompt/`（仅 01 包）                     | `AGENTS.md` + `spec/**/*.md`                          |
 | 文档门禁   | 轻量；无固定三层 spec                                 | `spec/` 步序 + `04-specs`（AC）+ `constitution`       |
 | 机器反馈   | 在 monorepo 根执行 **`npm run verify`**（与 01 相同） | 在 monorepo 根执行 **`npm run verify`**（与 01 相同） |

@@ -24,7 +24,7 @@ src/
   features/
     scenarios/          # 场景题 UI 与业务逻辑（按题目再分子目录）
   shared/               # 纯函数、类型、轻量工具（无业务）
-tests/                  # Vitest：与 src/ 镜像（如 tests/App.test.tsx）
+tests/                  # Vitest（如 tests/App.test.tsx）；Playwright E2E 在 tests/e2e/（如 tests/e2e/app.spec.ts），均与 src/ 镜像
 ```
 
 **模块边界**：场景实现只在 `src/features/scenarios/`；每道场景的题目说明与验收口径写在 **`src/features/scenarios/<场景 id>/README.md`**（与同目录源码内聚）。`src/shared` 不依赖具体场景目录。测试代码只放在各子包的 `tests/`，不混在 `src/`。
@@ -42,6 +42,7 @@ tests/                  # Vitest：与 src/ 镜像（如 tests/App.test.tsx）
 1. `npm install`（安装全部 workspace，含共享壳包）
 2. 开发：在根执行 `npm run dev -w 01-vibe-coding` / `npm run dev -w 02-spec-coding`，或 `cd packages/<子项目>` 后 `npm run dev`
 3. **`git commit` 前会自动执行 `npm run verify`**（Husky `pre-commit`；与手动在根目录执行等价）。紧急跳过：`git commit --no-verify`
+4. **E2E（Playwright，可选）**：首次 `npm run test:e2e:install`；改测或改 UI 后 `npm run test:e2e`（或 `npm run test:e2e -w 01-vibe-coding` / `-w 02-spec-coding`）。**不**纳入 `verify` / pre-commit。
 
 ## 本地验证（结构调整后建议跑一遍）
 
@@ -49,6 +50,7 @@ tests/                  # Vitest：与 src/ 镜像（如 tests/App.test.tsx）
 | ------------- | ------------------------------------------- | -------------------------------------------------------- |
 | 安装依赖      | `npm install`                               | 成功                                                     |
 | 门禁          | `npm run verify`                            | 两子包 `lint` + `typecheck:test` + `test` + `build` 全过 |
+| E2E           | `npm run test:e2e:install` 后 `npm run test:e2e` | 两子包 Playwright 壳层冒烟全过（Chromium）              |
 | 根目录启动 01 | `npm run dev -w 01-vibe-coding`             | Vite 就绪，页面为 Vibe 壳                                |
 | 根目录启动 02 | `npm run dev -w 02-spec-coding`             | 同上，Spec 壳                                            |
 | 子包目录启动  | `cd packages/01-vibe-coding && npm run dev` | 与根目录 `-w 01-vibe-coding` 等价，无模块解析错误        |

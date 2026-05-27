@@ -10,6 +10,8 @@ All commands run from the **monorepo root** (`ai-coding-lab/`):
 npm install                          # install all workspace dependencies once
 npm run dev -w 02-spec-coding        # start dev server
 npm run verify -w 02-spec-coding     # lint + typecheck:app + typecheck:test + test + build (verify gate)
+npm run test:e2e:install             # first-time Chromium for Playwright
+npm run test:e2e                     # Playwright E2E for both workspaces (not in verify)
 ```
 
 Or from this package directory:
@@ -23,6 +25,7 @@ npm run typecheck:app   # tsc against tsconfig.app.json
 npm run typecheck:test  # tsc against tsconfig.test.json
 npm run lint         # ESLint
 npm run verify       # full verify gate (lint + both typechecks + test + build)
+npm run test:e2e     # Playwright E2E (run after verify when changing tests/e2e/UI)
 ```
 
 ## Architecture
