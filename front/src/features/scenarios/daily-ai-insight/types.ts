@@ -1,22 +1,20 @@
 /**
  * 与后端 schema、API 响应字段对齐的类型（前端独立维护，不跨包 import）。
  * DashboardData 对应一次流水线完成后的三件套。
+ *
+ * GET /api/structured 经后端 enrich：`topics`、`sentiment` 为中文展示值；
+ * `sentimentKey` 供样式；`title` 为新闻标题。
  */
-export type Topic =
-  | 'model'
-  | 'agent'
-  | 'policy'
-  | 'funding'
-  | 'product'
-  | 'safety'
-  | 'opensource'
-  | 'other';
-
 export type StructuredNewsItem = {
   id: string;
-  topics: Topic[];
+  title: string;
+  /** 中文话题标签（API enrich 后） */
+  topics: string[];
   entities: string[];
-  sentiment: 'positive' | 'neutral' | 'negative';
+  /** 中文情感文案（API enrich 后） */
+  sentiment: string;
+  /** 原始情感枚举，供 CSS modifier */
+  sentimentKey: 'positive' | 'neutral' | 'negative';
   eventType:
     | 'release'
     | 'funding'
@@ -30,6 +28,7 @@ export type StructuredNewsItem = {
 };
 
 export type ChartsData = {
+  /** 中文标签（后端 charts.json / enrich 后） */
   topicDistribution: { label: string; count: number }[];
   sentimentBreakdown: { label: string; count: number }[];
   sourceCount?: number;

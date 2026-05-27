@@ -1,11 +1,12 @@
 import type { AnalysisResult } from '../../schema/analysis-result.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
+import {
+  labelSentiment,
+  labelTopic,
+  type ChartsOutput,
+} from '../util/reportLabels.js';
 
-export type ChartsOutput = {
-  topicDistribution: { label: string; count: number }[];
-  sentimentBreakdown: { label: string; count: number }[];
-  sourceCount?: number;
-};
+export type { ChartsOutput };
 
 /** 由 structured 条目的 topics/sentiment 计数，与前端 ChartsSection 字段对齐 */
 export function buildCharts(
@@ -25,10 +26,10 @@ export function buildCharts(
 
   return {
     topicDistribution: Object.entries(topicMap)
-      .map(([label, count]) => ({ label, count }))
+      .map(([key, count]) => ({ label: labelTopic(key), count }))
       .sort((a, b) => b.count - a.count),
-    sentimentBreakdown: Object.entries(sentimentMap).map(([label, count]) => ({
-      label,
+    sentimentBreakdown: Object.entries(sentimentMap).map(([key, count]) => ({
+      label: labelSentiment(key),
       count,
     })),
     sourceCount: sources.size || structured.length,

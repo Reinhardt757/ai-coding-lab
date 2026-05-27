@@ -1,45 +1,45 @@
 {
   "topicDistribution": [
     {
-      "label": "product",
+      "label": "产品",
       "count": 15
     },
     {
-      "label": "other",
+      "label": "其他",
       "count": 11
     },
     {
-      "label": "policy",
+      "label": "政策",
       "count": 6
     },
     {
-      "label": "agent",
+      "label": "智能体",
       "count": 5
     },
     {
-      "label": "funding",
+      "label": "融资",
       "count": 3
     },
     {
-      "label": "opensource",
+      "label": "开源",
       "count": 3
     },
     {
-      "label": "model",
+      "label": "大模型",
       "count": 2
     },
     {
-      "label": "safety",
+      "label": "安全",
       "count": 2
     }
   ],
   "sentimentBreakdown": [
     {
-      "label": "positive",
+      "label": "正面",
       "count": 7
     },
     {
-      "label": "neutral",
+      "label": "中性",
       "count": 13
     }
   ],

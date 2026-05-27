@@ -1,4 +1,4 @@
-import { runPipeline } from './runPipeline.js';
+import { runPipeline } from './index.js';
 
 runPipeline({
   onProgress: (p) => {

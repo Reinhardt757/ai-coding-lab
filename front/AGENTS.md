@@ -41,6 +41,12 @@
 4. 在 `src/features/scenarios/<场景 id>/` 实现（建议同目录维护 **`README.md`**：题目摘要与验收口径，可与 spec 中 WHAT 互补、**不替代** `04-specs` 的 AC）；目录拆分、视图内聚、业务注释与测试布局见 **`spec/constitution.md`「场景实现结构（锁定）」**。
 5. 在 `src/App.tsx` 将新场景**并列**挂载到 `<LabShell>` 的 `children`（与已有场景并存，例如用 `app-scenarios` 容器包裹多个场景根）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
 
+## Daily AI Insight：展示 vs 数据处理
+
+- **后端**（`backend/pipeline` + `GET /api/*`）：id→标题、`relatedTitles`/`evidenceTitles`、话题/情感/图表 **中文标签**；`GET /api/structured` 返回 enrich 后的 `title`、`topics`（中文）、`sentiment`（中文）、`sentimentKey`（仅样式）。
+- **前端**（`src/features/scenarios/daily-ai-insight/`）：**只绑定 API 字段**，不做枚举映射、不解析新闻 id；`id` 仅作 React `key`，UI 不展示。
+- 契约细节见 [`spec/scenarios/daily-ai-insight/03-design.md`](spec/scenarios/daily-ai-insight/03-design.md)。
+
 ## 反馈环
 
 - **默认门禁**：在仓库根执行 **`npm run verify`**（含本包 `lint` + typecheck + Vitest + `build`，以及 `backend` 测试）。

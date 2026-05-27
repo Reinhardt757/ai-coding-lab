@@ -5,17 +5,14 @@
     {
       "title": "AI编程初创公司Cognition估值250亿美元",
       "summary": "Cognition以250亿美元估值融资10亿美元，估值八个月内翻倍，显示AI编程工具市场热度极高。",
-      "relatedTitles": [
-        "rss-techcrunch-ai-https___techcrunch_com__p_3…"
-      ],
+      "relatedTitles": [],
       "impactLevel": "high"
     },
     {
       "title": "Robinhood允许AI代理自主交易股票",
       "summary": "Robinhood推出为AI代理开设独立账户的功能，引发对金融自动化与风险控制的讨论。",
       "relatedTitles": [
-        "Robinhood now lets your AI agents trade stocks",
-        "rss-the-verge-ai-https___www_theverge_com__p_…"
+        "Robinhood now lets your AI agents trade stocks"
       ],
       "impactLevel": "high"
     },
@@ -66,8 +63,7 @@
       "insight": "AI Agent正从概念走向实际应用，如Robinhood的AI交易代理和DeepSeek的自动研究Agent，且开源Agent工具（如Pluely）涌现。",
       "evidenceTitles": [
         "Robinhood now lets your AI agents trade stocks",
-        "DeepSeek陈德里开发自动研究Skill，写一篇论文人类只动脑2小时",
-        "hn-45168166"
+        "DeepSeek陈德里开发自动研究Skill，写一篇论文人类只动脑2小时"
       ]
     },
     {
@@ -75,9 +71,9 @@
       "dimensionLabel": "应用",
       "insight": "AI在垂直领域加速落地：编程（Cognition）、睡眠科技（SOND）、3D场景编辑（VGGT-Edit）等，且模型自我蒸馏方法（Codex）提升效率。",
       "evidenceTitles": [
-        "rss-techcrunch-ai-https___techcrunch_com__p_3…",
         "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
-        "5秒完成3D场景编辑，北大&港中文&上海AI Lab搞出VGGT-Edit，120倍加速太炸了"
+        "5秒完成3D场景编辑，北大&港中文&上海AI Lab搞出VGGT-Edit，120倍加速太炸了",
+        "Codex自我蒸馏玩法火了！OpenAI员工亲授：复制粘贴就能让AI消灭重复劳动"
       ]
     },
     {
@@ -86,8 +82,7 @@
       "insight": "AI监管与伦理讨论升温：教皇警告AI社会影响，纽约时报工会谈判AI使用规则，YouTube加强AI标签，显示政策关注度上升。",
       "evidenceTitles": [
         "The Pope isn’t AGI-pilled",
-        "The AI fight brewing inside The New York Times",
-        "rss-techcrunch-ai-https___www_theverge_com__p…"
+        "The AI fight brewing inside The New York Times"
       ]
     },
     {
@@ -95,7 +90,6 @@
       "dimensionLabel": "资本",
       "insight": "AI领域融资活跃，但分化明显：Cognition获10亿美元巨资，而SOND仅700万美元，同时触觉具身等早期项目获天使轮融资。",
       "evidenceTitles": [
-        "rss-techcrunch-ai-https___techcrunch_com__p_3…",
         "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
         "触觉具身来了个梦之队：天使轮近亿"
       ]
@@ -107,19 +101,14 @@
       "typeLabel": "风险",
       "description": "AI代理自主交易可能带来金融风险，若缺乏监管，可能导致市场波动或用户损失。",
       "evidenceTitles": [
-        "Robinhood now lets your AI agents trade stocks",
-        "rss-the-verge-ai-https___www_theverge_com__p_…"
+        "Robinhood now lets your AI agents trade stocks"
       ]
     },
     {
       "type": "opportunity",
       "typeLabel": "机会",
       "description": "开源AI工具（如Auditi、Pluely）和本地优先引擎（Context Harness）降低了AI开发门槛，促进创新。",
-      "evidenceTitles": [
-        "hn-47162581",
-        "hn-46974783",
-        "hn-45168166"
-      ]
+      "evidenceTitles": []
     },
     {
       "type": "opportunity",

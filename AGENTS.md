@@ -9,7 +9,7 @@
 
 | 包 | 路径 | 职责 |
 | -- | ---- | ---- |
-| 后端 | [`backend/`](backend/) | 抓取、`runPipeline`、DeepSeek、写 `logs/<runId>/`、Hono REST **3920** |
+| 后端 | [`backend/`](backend/) | 抓取、[`pipeline/index`](backend/pipeline/index.ts)（`runPipeline`）、DeepSeek、写 `logs/<runId>/`、Hono REST **3920** |
 | 前端 | [`front/`](front/) | Spec 场景 + Dashboard + `LabShell`；**仅** 通过 `/api` 访问后端，**不持有** API Key |
 
 ## 数据流与边界
@@ -55,7 +55,7 @@ flowchart TB
 
 | 路径 | 职责 | 何时改 |
 | ---- | ---- | ------ |
-| [`backend/pipeline/`](backend/pipeline/) | ingest、extract、analyze、charts、report、`runPipeline` | 改流水线步骤、并发、缓存 |
+| [`backend/pipeline/`](backend/pipeline/) | **`index.ts`** 入口、`runPipeline`；ingest、extract、analyze、charts、report | 改流水线步骤、并发、缓存 |
 | [`backend/pipeline/llm/`](backend/pipeline/llm/) | `deepseekClient`、Prompt 组装 | 改模型调用、重试、JSON 解析 |
 | [`backend/pipeline/prompts/`](backend/pipeline/prompts/) | extract/analyze 系统与用户 Prompt | 改提示词 |
 | [`backend/http/`](backend/http/) | Hono `routes`、`runState` | 改 API 契约或进程内状态 |

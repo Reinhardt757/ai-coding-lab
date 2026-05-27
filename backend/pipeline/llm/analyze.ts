@@ -13,7 +13,7 @@ import type { AnalyzePayload } from './assembleAnalyzePayload.js';
 
 /**
  * 全批 structured 聚合分析（整轮流水线仅 1 次 DeepSeek）。
- * 业务 analysis.json 由 runPipeline 写入 run 根目录；此处仅写 llm/analyze-trace.json。
+ * 业务 analysis.json 由 pipeline/index（runPipeline）写入 run 根目录；此处仅写 llm/analyze-trace.json。
  */
 export async function callAnalyze(
   payload: AnalyzePayload,

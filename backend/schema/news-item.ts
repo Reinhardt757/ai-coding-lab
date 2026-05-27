@@ -59,6 +59,8 @@ export const EventTypeEnum = z.enum([
 export const StructuredNewsItemSchema = z.object({
   /** 新闻唯一 id，与 raw/normalized 及 analyze 引用一致 */
   id: z.string().min(1),
+  /** 新闻标题（pipeline 写入；旧 run 可由 API enrich 补全） */
+  title: z.string().min(1).optional(),
   /** 话题标签，1～5 个 */
   topics: z.array(TopicEnum).min(1).max(5),
   /** 提及实体（公司、产品、人物等），最多 10 个 */

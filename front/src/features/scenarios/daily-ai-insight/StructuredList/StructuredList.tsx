@@ -7,7 +7,7 @@ type StructuredListProps = {
   itemCount: number;
 };
 
-/** 左侧：单条 extract 结果（情感、话题、一行摘要） */
+/** 左侧：单条结构化结果（标题、摘要、中文话题与情感，由 API enrich） */
 export function StructuredList({ items, itemCount }: StructuredListProps) {
   return (
     <section className="daily-insight__structured" aria-label="结构化新闻列表">
@@ -18,16 +18,20 @@ export function StructuredList({ items, itemCount }: StructuredListProps) {
         {items.map((item) => (
           <li key={item.id} className="daily-insight__structured-item">
             <div className="daily-insight__structured-meta">
-              <span className="daily-insight__structured-id">{item.id}</span>
-              <span className={`daily-insight__sentiment daily-insight__sentiment--${item.sentiment}`}>
+              <h3 className="daily-insight__structured-title">{item.title}</h3>
+              <span
+                className={`daily-insight__sentiment daily-insight__sentiment--${item.sentimentKey}`}
+              >
                 {item.sentiment}
               </span>
             </div>
-            <p className="daily-insight__structured-summary">{item.oneLineSummary}</p>
+            <p className="daily-insight__structured-summary">
+              {item.oneLineSummary}
+            </p>
             <div className="daily-insight__topics">
-              {item.topics.map((t) => (
-                <span key={t} className="daily-insight__topic-tag">
-                  {t}
+              {item.topics.map((topicLabel) => (
+                <span key={topicLabel} className="daily-insight__topic-tag">
+                  {topicLabel}
                 </span>
               ))}
             </div>

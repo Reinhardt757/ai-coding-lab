@@ -4,6 +4,8 @@
 
 面向「单条新闻可检索、可聚合」的结构化抽取，而非整段摘要：
 
+- `title`（可选落盘）：**原文标题**，来自 ingest/RSS；由 pipeline 写入，**不得**用大模型 `oneLineSummary` 顶替
+- `oneLineSummary`：**大模型单行摘要**（展示为「描述」）
 - `topics` / `eventType`：便于统计分布与筛选
 - `entities` / `keyClaims`：保留可验证的事实点
 - `sentiment` / `confidence`：支持图表与风险判断

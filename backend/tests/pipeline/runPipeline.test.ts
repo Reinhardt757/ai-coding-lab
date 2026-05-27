@@ -7,7 +7,7 @@ process.env.PIPELINE_LOGS_DIR = 'tests/.tmp-logs';
 
 import type { ChatMessage } from '../../pipeline/llm/deepseekClient.js';
 import { PATHS } from '../../pipeline/config.js';
-import { runPipeline } from '../../pipeline/runPipeline.js';
+import { runPipeline } from '../../pipeline/index.js';
 import { getLlmLogDir, getRunDir } from '../../pipeline/util/resolveRunDir.js';
 
 vi.mock('../../pipeline/llm/deepseekClient.js', () => ({

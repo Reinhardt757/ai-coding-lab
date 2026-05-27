@@ -1,7 +1,17 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Hono } from 'hono';
-import { runPipeline } from '../pipeline/runPipeline.js';
+import { AnalysisResultSchema } from '../schema/analysis-result.js';
+import { StructuredNewsItemSchema } from '../schema/news-item.js';
+import { runPipeline } from '../pipeline/index.js';
+import { buildReportView } from '../pipeline/steps/buildReportView.js';
+import {
+  buildTitleById,
+  enrichChartsForApi,
+  enrichStructuredForApi,
+  mergeStructuredTitles,
+  type ChartsOutput,
+} from '../pipeline/util/reportLabels.js';
 import { createRunIdFromTimestamp } from '../pipeline/util/formatRunId.js';
 import {
   getRunDir,
@@ -68,7 +78,12 @@ app.get('/api/structured', (c) => {
     join(runDir, 'structured.json'),
   );
   if (!data) return c.json({ error: 'not found' }, 404);
-  return c.json({ items: data.items, meta: data.meta });
+  const items = data.items.map((raw) => StructuredNewsItemSchema.parse(raw));
+  const titleById = mergeStructuredTitles(buildTitleById(), items);
+  return c.json({
+    items: enrichStructuredForApi(items, titleById),
+    meta: data.meta,
+  });
 });
 
 /** GET /api/charts — ?runId= 必填 */
@@ -77,9 +92,9 @@ app.get('/api/charts', (c) => {
   if (!runId) return c.json({ error: 'runId required' }, 400);
   const runDir = resolveRunDirForArtifact(runId);
   if (!runDir) return c.json({ error: 'not found' }, 404);
-  const data = readJsonFile<unknown>(join(runDir, 'charts.json'));
+  const data = readJsonFile<ChartsOutput>(join(runDir, 'charts.json'));
   if (!data) return c.json({ error: 'not found' }, 404);
-  return c.json(data);
+  return c.json(enrichChartsForApi(data));
 });
 
 /** GET /api/report — ?runId= 必填 */
@@ -88,8 +103,26 @@ app.get('/api/report', (c) => {
   if (!runId) return c.json({ error: 'runId required' }, 400);
   const runDir = resolveRunDirForArtifact(runId);
   if (!runDir) return c.json({ error: 'not found' }, 404);
-  const report = readJsonFile<Record<string, unknown>>(join(runDir, 'report.json'));
-  if (!report) return c.json({ error: 'not found' }, 404);
+  const analysis = readJsonFile<unknown>(join(runDir, 'analysis.json'));
+  const meta = readJsonFile<{
+    runId?: string;
+    generatedAt?: string;
+  }>(join(runDir, 'meta.json'));
+  if (!analysis || !meta) return c.json({ error: 'not found' }, 404);
+  const parsed = AnalysisResultSchema.parse(analysis);
+  const structuredOnDisk = readJsonFile<{ items: { id: string; title?: string; oneLineSummary?: string }[] }>(
+    join(runDir, 'structured.json'),
+  );
+  const titleById = mergeStructuredTitles(
+    buildTitleById(),
+    structuredOnDisk?.items ?? [],
+  );
+  const report = buildReportView(
+    parsed,
+    titleById,
+    meta.runId ?? runId,
+    meta.generatedAt ?? '',
+  );
   return c.json(report);
 });
 

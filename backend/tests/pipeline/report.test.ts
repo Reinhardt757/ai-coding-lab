@@ -62,4 +62,25 @@ describe('buildReportView', () => {
     expect(view.risksEmpty).toBe(true);
     expect(view.deepDives.length).toBe(view.hotspots.length);
   });
+
+  it('does not expose raw news ids when title is missing', () => {
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(readFileSync(fixturePath, 'utf-8')),
+    );
+    const emptyMap = new Map<string, string>();
+    const view = buildReportView(
+      analysis,
+      emptyMap,
+      'run-test',
+      '2026-05-27 12:00:00',
+    );
+    const allTitles = [
+      ...view.hotspots.flatMap((h) => h.relatedTitles),
+      ...view.trends.flatMap((t) => t.evidenceTitles),
+      ...view.risksOrOpportunities.flatMap((r) => r.evidenceTitles),
+    ];
+    for (const title of allTitles) {
+      expect(title).not.toMatch(/^(rss-|hn-)/);
+    }
+  });
 });

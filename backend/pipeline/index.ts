@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CONFIG, PATHS } from './config.js';
+import { CONFIG } from './config.js';
 import { ingestAll } from './steps/01-ingest.js';
 import { extractAndValidate } from './llm/extract.js';
 import { assembleAnalyzePayload } from './llm/assembleAnalyzePayload.js';
@@ -15,6 +15,7 @@ import { formatGeneratedAt } from './util/formatGeneratedAt.js';
 import { createRunIdFromTimestamp } from './util/formatRunId.js';
 import { getLlmLogDir, getRunDir } from './util/resolveRunDir.js';
 import { writeExtractFailureLog } from './util/writeExtractFailureLog.js';
+import { buildTitleById, mergeStructuredTitles } from './util/reportLabels.js';
 
 export type PipelineProgress = {
   phase: 'extract' | 'analyze';
@@ -37,7 +38,7 @@ export type RunPipelineResult = {
 };
 
 /**
- * 笔试流水线主入口：ingest → 逐条 extract+validate → structured → analyze → charts → report → meta。
+ * 流水线主入口（`pipeline/index.ts`）：ingest → 逐条 extract+validate → structured → analyze → charts → report → meta。
  * 产物写入 logs/<runId>/；runId 默认由当前时间戳生成；失败条目写入 llm/extract-failed-*.json。
  */
 export async function runPipeline(
@@ -78,7 +79,7 @@ export async function runPipeline(
 
   for (const { item, result } of results) {
     if (result.ok) {
-      structured.push(result.data);
+      structured.push({ ...result.data, title: item.title });
     } else {
       quarantineCount += 1;
       writeExtractFailureLog(runId, item, result.reason);
@@ -105,7 +106,7 @@ export async function runPipeline(
   );
 
   opts.onProgress?.({ phase: 'analyze', current: 0, total: 1 });
-  const titleById = new Map(normalized.map((n) => [n.id, n.title]));
+  const titleById = mergeStructuredTitles(buildTitleById(normalized), structured);
   const payload = assembleAnalyzePayload(structured, titleById);
   const analysis = await callAnalyze(payload, runId);
   writeFileSync(

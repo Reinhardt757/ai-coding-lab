@@ -1,6 +1,6 @@
 # 核心流程
 
-## 流水线（`runPipeline`）
+## 流水线（[`pipeline/index.ts`](../pipeline/index.ts) · `runPipeline`）
 
 0. **fetch**（抓取，默认开启）— 从多源 RSS/API 拉新闻，写入 `data/raw/news_raw.json`（见 [data/raw/DATA_SOURCES.md](../data/raw/DATA_SOURCES.md)）  
 1. **ingest**（入库清洗）— 读 raw，去 HTML、截断正文至 `INGEST_MAX_CHARS`，得到逐条可送模型的标准形态  
@@ -22,13 +22,14 @@
 
 ## 与 API 关系
 
-| 文件 | GET 接口 |
-| ---- | -------- |
-| `structured.json` | `/api/structured?runId=` |
-| `charts.json` | `/api/charts?runId=` |
-| `report.json` | `/api/report?runId=` |
-| `report.md` | （仅落盘样例，API 不读） |
-| `meta.json` | `/api/meta`（可无 runId，回退最新完整 run） |
-| `analysis.json` | `/api/analysis?runId=` |
+| 文件 | GET 接口 | 说明 |
+| ---- | -------- | ---- |
+| `structured.json` | `/api/structured?runId=` | 返回前 `enrichStructuredForApi`（补 `title`、中文 `topics`/`sentiment`） |
+| `charts.json` | `/api/charts?runId=` | 返回前 `enrichChartsForApi`（中文 `label`，兼容旧英文落盘） |
+| `analysis.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（`relatedTitles`/`evidenceTitles` 为标题，过滤 raw id） |
+| `report.json` | （落盘样例） | 与 `/api/report` 同源写入，调试/演示用 |
+| `report.md` | （仅落盘样例，API 不读） | |
+| `meta.json` | `/api/meta`（可无 runId，回退最新完整 run） | |
+| `analysis.json` | `/api/analysis?runId=` | 原始 analyze 结果 |
 
 运行状态：`GET /api/run/status` 的 `progress` 在 extract 阶段递增 `current/total`。

@@ -41,7 +41,7 @@ describe('buildCharts', () => {
       risksOrOpportunities: [],
     });
     const charts = buildCharts(items, analysis);
-    const modelCount = charts.topicDistribution.find((t) => t.label === 'model');
+    const modelCount = charts.topicDistribution.find((t) => t.label === '大模型');
     expect(modelCount?.count).toBe(2);
     expect(charts.sentimentBreakdown.length).toBeGreaterThan(0);
   });

@@ -1,4 +1,4 @@
-import type { PipelineProgress } from '../pipeline/runPipeline.js';
+import type { PipelineProgress } from '../pipeline/index.js';
 
 export type RunStatus = 'idle' | 'running' | 'failed' | 'done';
 
