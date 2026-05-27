@@ -25,7 +25,7 @@ npm run verify
 | `spec/constitution.md`      | 项目级边界（栈、禁止项）                                                                              |
 | `spec/scenarios/<id>/`      | 单道场景：`01-explore` → `02-proposal`+`02-requirements` → `03-design` → `04-specs`+`05-tasks` → 实现 |
 | `spec/scenarios/_template/` | 复制为新场景起点                                                                                      |
-| `src/App.tsx`               | 默认仅空壳 `InterviewShell`；实现后把场景根组件挂入 `children`                                        |
+| `src/App.tsx`               | 默认仅空壳 `LabShell`；实现后把场景根组件挂入 `children`                                        |
 | `src/features/scenarios/`   | 实现代码；每场景目录内 **`README.md`** 写题目摘要与验收（与 `spec` WHAT 互补、不替代 AC） |
 | `tests/`                    | Vitest 测试，与 `src/` 目录镜像（见 `vite.config.ts`）                                                |
 

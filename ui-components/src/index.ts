@@ -1,1 +1,1 @@
-export { InterviewShell } from './InterviewShell';
+export { LabShell } from './LabShell';

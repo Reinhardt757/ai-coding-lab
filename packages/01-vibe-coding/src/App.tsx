@@ -1,8 +1,8 @@
-import { InterviewShell } from '@ai-coding-lab/ui-components';
+import { LabShell } from '@ai-coding-lab/ui-components';
 import '@ai-coding-lab/ui-components/styles.css';
 
 function App() {
-  return <InterviewShell paradigm="vibe" title="" subtitle="" />;
+  return <LabShell paradigm="vibe" title="" subtitle="" />;
 }
 
 export default App;

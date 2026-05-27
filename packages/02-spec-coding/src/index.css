@@ -16,21 +16,21 @@
     background-color: #0f172a;
   }
 
-  .interview-shell {
+  .lab-shell {
     color: #e2e8f0;
   }
 
-  .interview-shell__subtitle,
-  .interview-shell__placeholder {
+  .lab-shell__subtitle,
+  .lab-shell__placeholder {
     color: #94a3b8;
   }
 
-  .interview-shell__outlet {
+  .lab-shell__outlet {
     border-color: #334155;
     background: #1e293b;
   }
 
-  .interview-shell__placeholder code {
+  .lab-shell__placeholder code {
     background: #334155;
     color: #e2e8f0;
   }

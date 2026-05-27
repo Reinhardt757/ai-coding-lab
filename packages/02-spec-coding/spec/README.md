@@ -44,8 +44,3 @@
 - `04-specs/` **不出现**实现方式；实现写在代码与 `03-design.md`。
 - `03-design.md` 不写未在 `02-proposal.md` / `02-requirements.md` 中约定的「新需求」。
 - `05-tasks.md` 不与 `03-design.md` / `04-specs/` 冲突；接口或行为变更先改 `03-design.md` 或 `04-specs/`，再改 `05-tasks.md`。
-
-## 与纯 Kiro / 纯 OpenSpec 的关系
-
-- **Kiro 部分**：`02-requirements` + `03-design` + `05-tasks` 角色保留，便于对照教材与考点。
-- **OpenSpec 增强**：`02-proposal` ≈ 变更动机与范围；`04-specs/` ≈ 可测试契约；`05-tasks` 显式链接 **AC**；`archive/` 可选保存决策快照（不必安装 `openspec` CLI）。

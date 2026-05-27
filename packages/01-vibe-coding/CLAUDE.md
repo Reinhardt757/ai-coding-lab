@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an interview demonstration project showcasing "Vibe Coding" (即兴对话驱动开发) — a rapid iteration development style where context lives primarily in conversation, emphasizing quick experimentation and prompt assembly.
+This is an **ai-coding-lab** demonstration project showcasing "Vibe Coding" (即兴对话驱动开发) — a rapid iteration development style where context lives primarily in conversation, emphasizing quick experimentation and prompt assembly.
 
 Built with **Vite + React + TypeScript**.
 
@@ -35,7 +35,7 @@ npm run verify                  # lint + typecheck:app + typecheck:test + test +
 
 ### Entry Points
 
-- `src/main.tsx` → `src/App.tsx` → renders `InterviewShell` from **`@ai-coding-lab/ui-components`** (default no `children`; mount scenario components when adding exercises)
+- `src/main.tsx` → `src/App.tsx` → renders `LabShell` from **`@ai-coding-lab/ui-components`** (default no `children`; mount scenario components when adding exercises)
 
 ### Directory Conventions
 
@@ -43,21 +43,21 @@ npm run verify                  # lint + typecheck:app + typecheck:test + test +
 |------|---------|
 | `src/features/scenarios/<name>/` | Scenario implementations (UI and logic); each scenario dir should include **`README.md`** (problem + acceptance) |
 | `src/shared/` | Reusable code without business logic |
-| `../../ui-components/` | Shared shell (`InterviewShell`) and styles (npm workspace package at monorepo root) |
+| `../../ui-components/` | Shared shell (`LabShell`) and styles (npm workspace package at monorepo root) |
 | `prompts/TEMPLATE-seven-modules.md` | Prompt assembly template for coding tasks |
 | `sub-prompt/` | Complex problems broken into independent prompts |
 
-### InterviewShell Component
+### LabShell Component
 
 The layout comes from workspace package **`@ai-coding-lab/ui-components`** (folder `ui-components/` at monorepo root, sibling to `packages/`). It supports two paradigms: `vibe` and `spec`.
 
-New scenario components should be mounted as children of `InterviewShell` in `App.tsx`, alongside existing scenarios (do not replace unless explicitly requested).
+New scenario components should be mounted as children of `LabShell` in `App.tsx`, alongside existing scenarios (do not replace unless explicitly requested).
 
 ## Adding a New Scenario
 
 1. Create or update `src/features/scenarios/<scenario-id>/README.md` (problem description and acceptance criteria)
 2. Implement in the same `src/features/scenarios/<scenario-id>/` directory
-3. Mount component in `src/App.tsx` as child of `InterviewShell`
+3. Mount component in `src/App.tsx` as child of `LabShell`
 4. Fill out `prompts/TEMPLATE-seven-modules.md` with Key Code Paths before coding
 5. For complex problems, split work into `sub-prompt/` as needed
 

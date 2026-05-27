@@ -13,12 +13,12 @@
 | `prompts/TEMPLATE-seven-modules.md` | 结构化编码 Prompt（Role / Task / Background / … / Attention）模板          |
 | `src/features/scenarios/<题>/README.md` | 该场景**题目描述与验收口径**（Given-When-Then）；实现与同目录源码并列；（可选）`fixtures/` |
 | `tests/`                            | Vitest 测试，与 `src/` 目录镜像（如 `tests/App.test.tsx`）                 |
-| `.cursor/rules/interview-vibe.mdc`  | 轻量 Cursor 规则（可选覆盖）                                               |
+| `.cursor/rules/vibe-coding.mdc`  | 轻量 Cursor 规则（可选覆盖）                                               |
 
 ## 源码挂载点
 
 - `src/features/scenarios/`：按题目建子目录（例：`src/features/scenarios/payment-flow/`），并在该目录下放 **`README.md`**（题目与验收）。
-- `src/App.tsx`：默认仅 `<InterviewShell paradigm="vibe" … />`；接题后把题目入口组件挂到 `<InterviewShell>` 的 `children`
+- `src/App.tsx`：默认仅 `<LabShell paradigm="vibe" … />`；接题后把题目入口组件挂到 `<LabShell>` 的 `children`
 
 ## 命令
 

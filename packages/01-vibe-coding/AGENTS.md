@@ -6,7 +6,7 @@
 ## 你在哪
 
 - **技术栈**：Vite + React + TypeScript（见 `package.json`）
-- **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<InterviewShell />`，无 `children`；接题后再挂场景组件）
+- **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<LabShell />`，无 `children`；接题后再挂场景组件）
 - **场景实现**：`src/features/scenarios/<场景名>/`（业务 UI 与逻辑）
 - **可复用无业务代码**：`src/shared/`
 - **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
@@ -22,7 +22,7 @@
 | `prompts/TEMPLATE-seven-modules.md` | 单次编码任务的 Prompt 装配模板 |
 | `sub-prompt/` | 复杂题拆成多份独立 Prompt |
 | `src/features/scenarios/<题>/README.md` | 该场景题目描述、验收口径；（可选）同目录 `fixtures/` |
-| `.cursor/rules/interview-vibe.mdc` | 作用于 `src/**/*.{ts,tsx}`：Vibe 即兴约束；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
+| `.cursor/rules/vibe-coding.mdc` | 作用于 `src/**/*.{ts,tsx}`：Vibe 即兴约束；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
 
 ## 编码清单（全仓）
 
@@ -32,7 +32,7 @@
 
 1. 读或编写 `src/features/scenarios/<题>/README.md`（题目、验收口径；复杂题在同文件补充目录树与依赖关系）。
 2. 在 `src/features/scenarios/<题>/` 实现代码；目录拆分、视图内聚、业务注释见 **[`docs/scenario-implementation.md`](./docs/scenario-implementation.md)**。
-3. 在 `src/App.tsx` 将新场景**并列**挂到 `<InterviewShell>` 的 `children`（与已有场景组件并存，例如用片段或 `app-scenarios` 容器包裹多个根节点）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
+3. 在 `src/App.tsx` 将新场景**并列**挂到 `<LabShell>` 的 `children`（与已有场景组件并存，例如用片段或 `app-scenarios` 容器包裹多个根节点）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
 4. 用 `prompts/TEMPLATE-seven-modules.md` 填一版 **Key Code Paths**（本仓库须先读的文件列表），再让 AI 改代码。
 5. 复杂题可拆入 `sub-prompt/` 多份独立 Prompt。
 

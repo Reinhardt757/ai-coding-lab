@@ -11,7 +11,7 @@
 | ----------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | [packages/01-vibe-coding](./packages/01-vibe-coding/) | Vibe Coding                              | `AGENTS.md`、七模块 Prompt、`# TODO(agent)`；即兴迭代                         |
 | [packages/02-spec-coding](./packages/02-spec-coding/) | Spec Coding（SDD）                       | `AGENTS.md`、`spec/` 步序文件（`01`～`05`）、`04-specs`（AC）、`constitution` |
-| [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `InterviewShell` 与壳样式；两子应用通过 `@ai-coding-lab/ui-components` 引用  |
+| [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `LabShell` 与壳样式；两子应用通过 `@ai-coding-lab/ui-components` 引用  |
 
 本仓库为 **npm workspaces** monorepo：根目录 [`package.json`](./package.json) 声明 `packages/*` 与 **`ui-components`**，**单一** [`package-lock.json`](./package-lock.json)。
 
@@ -29,7 +29,7 @@ tests/                  # Vitest：与 src/ 镜像（如 tests/App.test.tsx）
 
 **模块边界**：场景实现只在 `src/features/scenarios/`；每道场景的题目说明与验收口径写在 **`src/features/scenarios/<场景 id>/README.md`**（与同目录源码内聚）。`src/shared` 不依赖具体场景目录。测试代码只放在各子包的 `tests/`，不混在 `src/`。
 
-**默认运行态**：两个子项目的 `App.tsx` 仅渲染 `<InterviewShell … />`、不传 `children`，主区为占位文案；接新场景题后再把场景根组件作为 `InterviewShell` 的 `children` 挂入（与各自 `AGENTS.md` 一致）。
+**默认运行态**：两个子项目的 `App.tsx` 仅渲染 `<LabShell … />`、不传 `children`，主区为占位文案；接新场景题后再把场景根组件作为 `LabShell` 的 `children` 挂入（与各自 `AGENTS.md` 一致）。
 
 ## 协作者 / Agent 编码清单
 

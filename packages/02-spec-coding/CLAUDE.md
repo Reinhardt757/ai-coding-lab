@@ -9,7 +9,7 @@ All commands run from the **monorepo root** (`ai-coding-lab/`):
 ```bash
 npm install                          # install all workspace dependencies once
 npm run dev -w 02-spec-coding        # start dev server
-npm run verify -w 02-spec-coding     # lint + typecheck:app + typecheck:test + test + build (CI gate)
+npm run verify -w 02-spec-coding     # lint + typecheck:app + typecheck:test + test + build (verify gate)
 ```
 
 Or from this package directory:
@@ -22,14 +22,14 @@ npm run coverage     # coverage report
 npm run typecheck:app   # tsc against tsconfig.app.json
 npm run typecheck:test  # tsc against tsconfig.test.json
 npm run lint         # ESLint
-npm run verify       # full CI gate (lint + both typechecks + test + build)
+npm run verify       # full verify gate (lint + both typechecks + test + build)
 ```
 
 ## Architecture
 
 **Stack**: Vite + React 19 + TypeScript. The only UI library is `@ai-coding-lab/ui-components` (workspace package from `ui-components/`). No second component library.
 
-**Entry**: `src/main.tsx` → `src/App.tsx`. `App.tsx` mounts `<InterviewShell>` with scenario root components as `children`. New scenarios are appended alongside existing ones — never replace an existing mount.
+**Entry**: `src/main.tsx` → `src/App.tsx`. `App.tsx` mounts `<LabShell>` with scenario root components as `children`. New scenarios are appended alongside existing ones — never replace an existing mount.
 
 **Source layout**:
 - `src/features/scenarios/<scene-id>/` — all scene-specific implementation
@@ -88,4 +88,4 @@ Before implementing or reviewing code:
 
 ## Domain Code Comments
 
-Exported pure functions in `pipeline.ts`, `derive*.ts`, `select*.ts` etc. require at least one JSDoc line: business semantics, pipeline stage order, non-obvious boundaries (empty search, nullable sort fields). Business components and hooks require a JSDoc describing their role in the flow and any non-obvious interactions.
+Exported pure functions in the scene domain directory (named by business semantics; do not use fixed names like `pipeline.ts` / `derive*.ts` / `select*.ts`) require at least one JSDoc line: business semantics, pipeline stage order, non-obvious boundaries (empty search, nullable sort fields). Business components and hooks require a JSDoc describing their role in the flow and any non-obvious interactions.

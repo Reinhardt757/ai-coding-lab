@@ -6,7 +6,7 @@
 ## 你在哪
 
 - **技术栈**：Vite + React + TypeScript（见 `package.json`）
-- **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<InterviewShell />`，无 `children`；接题后再挂场景组件）
+- **应用入口**：`src/main.tsx` → `src/App.tsx`（默认只挂空壳 `<LabShell />`，无 `children`；接题后再挂场景组件）
 - **场景实现**：`src/features/scenarios/<场景 id>/`
 - **可复用无业务代码**：`src/shared/`
 - **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
@@ -22,7 +22,7 @@
 | `spec/scenarios/_template/` | 新场景：整夹复制为 `spec/scenarios/<id>/`                 |
 | `spec/scenarios/<id>/`      | 单场景步序与文件：见 `spec/README.md` 中的「步 ↔ 文件」表 |
 | `spec/archive/README.md`    | 可选：合并后快照归档                                      |
-| `.cursor/rules/interview-spec.mdc` | 作用于 `src/**/*.{ts,tsx}`：Spec 轻量提醒；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
+| `.cursor/rules/spec-coding.mdc` | 作用于 `src/**/*.{ts,tsx}`：Spec 轻量提醒；**完整可兼容条目**见仓库根 [`AGENT-CODING-CHECKLIST.md`](../../AGENT-CODING-CHECKLIST.md) |
 
 **路径对照（无包根 `scenarios/` 目录）**：规范与 AC 在 **`spec/scenarios/<场景 id>/`**；实现与可选题目摘要在 **`src/features/scenarios/<场景 id>/`**（建议同目录 `README.md`，与 `spec` 中 WHAT 互补、**不替代** `04-specs` 的 AC）；测试在包根 **`tests/`** 且与 `src/` 镜像；新规范场景复制 **`spec/scenarios/_template/`** → `spec/scenarios/<你的场景 id>/`。
 
@@ -36,7 +36,7 @@
 2. 复制 `spec/scenarios/_template/` → `spec/scenarios/<场景 id>/`。
 3. 按 `spec/README.md` 五步填写：**人工确认后再进入下一步**；`05-tasks.md` 每条须引用 `04-specs/` 中的 **AC**。
 4. 在 `src/features/scenarios/<场景 id>/` 实现（建议同目录维护 **`README.md`**：题目摘要与验收口径，可与 spec 中 WHAT 互补、**不替代** `04-specs` 的 AC）；目录拆分、视图内聚、业务注释与测试布局见 **`spec/constitution.md`「场景实现结构（锁定）」**。
-5. 在 `src/App.tsx` 将新场景**并列**挂载到 `<InterviewShell>` 的 `children`（与已有场景并存，例如用 `app-scenarios` 容器包裹多个场景根）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
+5. 在 `src/App.tsx` 将新场景**并列**挂载到 `<LabShell>` 的 `children`（与已有场景并存，例如用 `app-scenarios` 容器包裹多个场景根）。**除非维护者明确要求替换入口，否则不得删除或替换已有场景的挂载。**
 
 ## 反馈环
 

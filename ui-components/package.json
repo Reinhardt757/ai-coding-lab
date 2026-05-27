@@ -8,7 +8,7 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
-    "./styles.css": "./src/interview-shell.css"
+    "./styles.css": "./src/lab-shell.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",
