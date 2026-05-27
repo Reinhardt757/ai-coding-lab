@@ -8,11 +8,20 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3920',
+        changeOrigin: true,
+      },
+    },
   },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './tests/setupTests.ts',
+    env: {
+      VITE_DAILY_API_BASE: 'http://127.0.0.1:3920',
+    },
     include: ['tests/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['tests/e2e/**'],
     coverage: {

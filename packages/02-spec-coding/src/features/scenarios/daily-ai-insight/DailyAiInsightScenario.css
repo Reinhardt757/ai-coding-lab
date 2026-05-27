@@ -1,0 +1,69 @@
+.daily-insight {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0.5rem 2rem;
+}
+
+.daily-insight__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.daily-insight__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.daily-insight__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.daily-insight__btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.daily-insight__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.daily-insight__btn--primary {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+}
+
+.daily-insight__status {
+  padding: 0.75rem 1rem;
+  background: #f5f7fa;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.daily-insight__status--error {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.daily-insight__section-title {
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+}
+
+.daily-insight__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

@@ -1,0 +1,55 @@
+.daily-insight__charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .daily-insight__charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.daily-insight__chart-card {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.daily-insight__chart-title {
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.daily-insight__bar-chart {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.daily-insight__bar-row {
+  display: grid;
+  grid-template-columns: 5rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.daily-insight__bar-fill {
+  display: block;
+  height: 0.5rem;
+  background: #4a90d9;
+  border-radius: 4px;
+  min-width: 4px;
+}
+
+.daily-insight__bar-fill--sentiment {
+  background: #6b8e23;
+}
+
+.daily-insight__bar-value {
+  text-align: right;
+  color: #666;
+}
