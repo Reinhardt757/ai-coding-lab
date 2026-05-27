@@ -1,0 +1,23 @@
+{
+  "newsId": "hn-46974783",
+  "retry": false,
+  "at": "2026-05-27T16:45:13.435Z",
+  "response": {
+    "id": "hn-46974783",
+    "topics": [
+      "opensource",
+      "product"
+    ],
+    "entities": [
+      "Auditi"
+    ],
+    "sentiment": "positive",
+    "eventType": "release",
+    "oneLineSummary": "Auditi is an open-source platform for LLM tracing and evaluation.",
+    "keyClaims": [
+      "Auditi is an open-source platform.",
+      "It provides LLM tracing and evaluation capabilities."
+    ],
+    "confidence": 0.9
+  }
+}

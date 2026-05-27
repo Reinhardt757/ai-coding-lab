@@ -1,0 +1,25 @@
+{
+  "newsId": "rss-the-verge-ai-https___www_theverge_com__p_937650",
+  "retry": false,
+  "at": "2026-05-27T16:45:07.245Z",
+  "response": {
+    "id": "rss-the-verge-ai-https___www_theverge_com__p_937650",
+    "topics": [
+      "policy",
+      "other"
+    ],
+    "entities": [
+      "Anthropic",
+      "OpenAI",
+      "New York's 12th congressional district"
+    ],
+    "sentiment": "neutral",
+    "eventType": "other",
+    "oneLineSummary": "Anthropic and OpenAI are spending millions on a political battle over AI regulation in a New York primary.",
+    "keyClaims": [
+      "Anthropic and OpenAI are spending millions on the Democratic primary for New York's 12th congressional district.",
+      "The battle is over who gets to regulate AI or who will be punished for trying to regulate it."
+    ],
+    "confidence": 0.8
+  }
+}

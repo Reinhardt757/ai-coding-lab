@@ -1,0 +1,26 @@
+{
+  "newsId": "rss-the-verge-ai-https___www_theverge_com__p_937933",
+  "retry": false,
+  "at": "2026-05-27T16:45:10.816Z",
+  "response": {
+    "id": "rss-the-verge-ai-https___www_theverge_com__p_937933",
+    "topics": [
+      "policy",
+      "safety",
+      "other"
+    ],
+    "entities": [
+      "Pope Leo XIV",
+      "Anthropic"
+    ],
+    "sentiment": "neutral",
+    "eventType": "opinion",
+    "oneLineSummary": "Pope Leo XIV released an encyclical letter warning about the societal implications of AI, emphasizing that its use affects rights and freedoms.",
+    "keyClaims": [
+      "Pope Leo XIV unveiled an encyclical letter on AI titled Magnifica Humanitas.",
+      "The letter warns that AI use is never purely technical and affects rights, opportunities, status, and freedom.",
+      "Anthropic cofounder was present alongside the Pope."
+    ],
+    "confidence": 0.9
+  }
+}

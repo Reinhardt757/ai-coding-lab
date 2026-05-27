@@ -1,0 +1,24 @@
+{
+  "newsId": "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
+  "retry": false,
+  "at": "2026-05-27T16:45:06.575Z",
+  "response": {
+    "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
+    "topics": [
+      "policy",
+      "product"
+    ],
+    "entities": [
+      "YouTube"
+    ],
+    "sentiment": "neutral",
+    "eventType": "release",
+    "oneLineSummary": "YouTube will automatically label videos using significant photorealistic AI and make AI labels more prominent.",
+    "keyClaims": [
+      "YouTube will automatically label videos with significant photorealistic AI.",
+      "YouTube is making AI labels more prominent.",
+      "The change reduces reliance on creator self-disclosure."
+    ],
+    "confidence": 0.9
+  }
+}

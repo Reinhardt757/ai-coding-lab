@@ -1,0 +1,25 @@
+{
+  "newsId": "rss-the-verge-ai-https___www_theverge_com__p_938095",
+  "retry": false,
+  "at": "2026-05-27T16:45:07.975Z",
+  "response": {
+    "id": "rss-the-verge-ai-https___www_theverge_com__p_938095",
+    "topics": [
+      "agent",
+      "product",
+      "other"
+    ],
+    "entities": [
+      "Robinhood"
+    ],
+    "sentiment": "neutral",
+    "eventType": "release",
+    "oneLineSummary": "Robinhood now allows traders to create separate accounts for AI agents to autonomously trade stocks.",
+    "keyClaims": [
+      "Robinhood is opening its trading platform to AI agents.",
+      "Traders can create a separate account for an AI agent.",
+      "The AI agent can buy and sell stocks across the market."
+    ],
+    "confidence": 0.9
+  }
+}

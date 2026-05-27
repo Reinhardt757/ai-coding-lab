@@ -1,0 +1,26 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425810",
+  "retry": false,
+  "at": "2026-05-27T16:45:12.306Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425810",
+    "topics": [
+      "model",
+      "product",
+      "other"
+    ],
+    "entities": [
+      "Codex",
+      "OpenAI"
+    ],
+    "sentiment": "positive",
+    "eventType": "research",
+    "oneLineSummary": "OpenAI员工介绍Codex自我蒸馏方法，通过简单提示词让AI自动消除重复劳动。",
+    "keyClaims": [
+      "Codex自我蒸馏玩法只需一段提示词即可实现",
+      "该方法由OpenAI员工亲授",
+      "可让AI消灭重复劳动"
+    ],
+    "confidence": 0.85
+  }
+}

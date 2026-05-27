@@ -1,0 +1,23 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425857",
+  "retry": false,
+  "at": "2026-05-27T16:45:11.107Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425857",
+    "topics": [
+      "other"
+    ],
+    "entities": [
+      "OpenAI",
+      "Salesforce"
+    ],
+    "sentiment": "neutral",
+    "eventType": "other",
+    "oneLineSummary": "OpenAI从Salesforce挖来一位有13年营销经验的高管负责公关。",
+    "keyClaims": [
+      "OpenAI挖来一位曾在Salesforce工作13年的营销高管。",
+      "该高管将负责OpenAI的公关工作。"
+    ],
+    "confidence": 0.8
+  }
+}

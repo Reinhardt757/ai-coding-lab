@@ -1,0 +1,26 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425523",
+  "retry": true,
+  "at": "2026-05-27T16:45:14.876Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425523",
+    "topics": [
+      "agent",
+      "product",
+      "other"
+    ],
+    "entities": [
+      "DeepSeek",
+      "陈德里"
+    ],
+    "sentiment": "positive",
+    "eventType": "release",
+    "oneLineSummary": "DeepSeek的陈德里开发了自动研究Agent，能自动撰写论文，人类仅需投入2小时思考。",
+    "keyClaims": [
+      "Agent自动完成99%的论文写作工作",
+      "人类只需2小时动脑思考",
+      "该Agent名为自动研究Skill"
+    ],
+    "confidence": 0.85
+  }
+}

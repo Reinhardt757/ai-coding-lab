@@ -1,0 +1,26 @@
+{
+  "newsId": "hn-45168166",
+  "retry": false,
+  "at": "2026-05-27T16:45:14.476Z",
+  "response": {
+    "id": "hn-45168166",
+    "topics": [
+      "opensource",
+      "product",
+      "agent"
+    ],
+    "entities": [
+      "Pluely"
+    ],
+    "sentiment": "neutral",
+    "eventType": "release",
+    "oneLineSummary": "Pluely v0.1.3 is an open source AI assistant that operates invisibly with system audio access.",
+    "keyClaims": [
+      "Pluely is open source.",
+      "Pluely is an AI assistant.",
+      "Pluely operates invisibly.",
+      "Pluely has system audio access."
+    ],
+    "confidence": 0.8
+  }
+}

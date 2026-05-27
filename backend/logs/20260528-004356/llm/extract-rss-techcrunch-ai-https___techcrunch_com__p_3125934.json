@@ -1,0 +1,25 @@
+{
+  "newsId": "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+  "retry": false,
+  "at": "2026-05-27T16:45:05.445Z",
+  "response": {
+    "id": "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+    "topics": [
+      "product",
+      "funding"
+    ],
+    "entities": [
+      "SOND",
+      "Bose"
+    ],
+    "sentiment": "positive",
+    "eventType": "funding",
+    "oneLineSummary": "SOND, a sleep tech startup led by Bose's former head of sleep, exits stealth with $7M in funding for AI-powered sleep earbuds.",
+    "keyClaims": [
+      "SOND emerged from stealth with $7M in funding.",
+      "The startup is led by Bose's former head of sleep products.",
+      "SOND develops AI-powered sleep earbuds."
+    ],
+    "confidence": 0.9
+  }
+}

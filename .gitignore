@@ -16,14 +16,15 @@ blob-report
 # 本地笔试题说明（不纳入仓库）
 AI应用笔试题.md
 
-# Daily AI Insight（后端独立包）
-daily-ai-insight/.env
-daily-ai-insight/logs/
-daily-ai-insight/.cache/
-daily-ai-insight/node_modules/
+# Daily AI Insight 后端
+backend/.env
+backend/logs/*
+!backend/logs/20260528-004356/
+backend/.cache/
+backend/node_modules/
 
-# Logs
-logs
+# Logs（仅仓库根目录；后端见 backend/logs/ 规则）
+/logs
 *.log
 npm-debug.log*
 yarn-debug.log*

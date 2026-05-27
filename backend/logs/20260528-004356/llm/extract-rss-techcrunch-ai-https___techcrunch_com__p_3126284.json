@@ -1,0 +1,24 @@
+{
+  "newsId": "rss-techcrunch-ai-https___techcrunch_com__p_3126284",
+  "retry": false,
+  "at": "2026-05-27T16:45:05.188Z",
+  "response": {
+    "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126284",
+    "topics": [
+      "funding",
+      "product"
+    ],
+    "entities": [
+      "Cognition"
+    ],
+    "sentiment": "positive",
+    "eventType": "funding",
+    "oneLineSummary": "AI coding startup Cognition raises $1B at $25B pre-money valuation, doubling its valuation in eight months.",
+    "keyClaims": [
+      "Cognition raised $1 billion at a $25 billion pre-money valuation.",
+      "Cognition reached $492 million in annualized revenue run rate.",
+      "Cognition more than doubled its valuation in eight months."
+    ],
+    "confidence": 0.9
+  }
+}

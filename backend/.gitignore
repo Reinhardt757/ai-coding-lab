@@ -1,0 +1,10 @@
+node_modules
+.env
+logs/*
+!logs/20260528-004356/
+data/quarantine/
+.cache/
+data/raw/news_raw.json
+data/raw/news.json
+tests/.tmp-logs/
+tests/.tmp-resolve-logs/

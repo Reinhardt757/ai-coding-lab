@@ -1,0 +1,22 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425881",
+  "retry": false,
+  "at": "2026-05-27T16:45:08.085Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425881",
+    "topics": [
+      "agent",
+      "product",
+      "other"
+    ],
+    "entities": [],
+    "sentiment": "neutral",
+    "eventType": "opinion",
+    "oneLineSummary": "文章探讨了大型科技公司押注Agent生态的新方向，认为流量护城河可能因1400亿Agent的入场而动摇。",
+    "keyClaims": [
+      "大厂正在押注Agent生态的新方向",
+      "1400亿Agent的入场可能削弱流量护城河"
+    ],
+    "confidence": 0.7
+  }
+}

@@ -1,14 +1,8 @@
 # Agent 编码清单（与本仓库可兼容）
 
-面向 **Agent / 协作者**：在 `packages/01-vibe-coding`、`packages/02-spec-coding`、`ui-components` 中手写或修改 **TypeScript / TSX** 时对照本清单。本文件**不**替代 Spec 工作流里 **WHAT 层**（`02-requirements` / `04-specs`）的职责边界。
+面向 **Agent / 协作者**：在 `front/`、`backend/` 中手写或修改 **TypeScript / TSX** 时对照本清单。本文件**不**替代 Spec 工作流里 **WHAT 层**（`02-requirements` / `04-specs`）的职责边界。
 
-## 优先顺序（冲突时）
-
-**以当前包为准**：`spec/constitution.md`（仅 02 包）与各包 **`AGENTS.md`** **高于**用户全局规则里与本仓库技术选型冲突的条目（例如：强制使用 `@roo/roo`、强制全局 `zustand`、强制 `@yyfe/boc-shared-lib` 的 HTTP 封装等）。本栈为 **Vite + React + TypeScript** + **`@ai-coding-lab/ui-components`**，**不**引入第二套 UI 组件库。
-
-## 本仓库不适用（不必落实）
-
-以下在用户全局规则中可能出现，但**不在本 monorepo 落实**：第二套组件库、Roo 专有 API、全局 zustand 必选、特定中台请求库封装等。
+本栈为 **Vite + React + TypeScript**（场景 UI 为原生 HTML/CSS，壳组件 `LabShell` 在 `front/src/shared/`），**不**引入第三方 UI 组件库。
 
 ---
 
@@ -17,7 +11,7 @@
 1. **场景目录**：业务 UI 与场景逻辑只在 `src/features/scenarios/<场景 id>/`；题目与验收口径写在同目录 **`README.md`**；不在 `App.tsx` 根里堆场景实现（`App` 只做挂载与壳参数）。
 2. **依赖方向**：`src/shared` 只放与具体题目解耦的复用代码；**禁止**从 `shared` import 某一具体场景子路径。
 3. **组件形态**：使用函数式组件；避免仅为组织代码而引入 class。
-4. **命名**：组件与类型用 PascalCase；变量与函数用 camelCase；模块级常量用 UPPER_SNAKE；事件处理函数用 `handle` 前缀；未使用参数以 `_` 开头。
+4. **命名**：组件与类型用 PascalCase；变量与函数用 camelCase；模块级常量用 UPPER*SNAKE；事件处理函数用 `handle` 前缀；未使用参数以 `*` 开头。
 5. **业务语义**：命名与题目、接口字段或界面用词一致；避免用 `data`、`item`、`temp`、`handler1` 等无法表达领域含义的泛名。
 6. **TypeScript**：不使用 `any`；有限状态优先字面量联合、`as const` 映射或枚举等可读形式。
 7. **控制流**：错误与边界条件优先处理，倾向早返回；避免过深嵌套。

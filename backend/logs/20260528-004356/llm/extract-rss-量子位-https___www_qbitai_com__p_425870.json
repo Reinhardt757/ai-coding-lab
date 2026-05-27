@@ -1,0 +1,27 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425870",
+  "retry": false,
+  "at": "2026-05-27T16:45:08.925Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425870",
+    "topics": [
+      "model",
+      "product"
+    ],
+    "entities": [
+      "北京大学",
+      "香港中文大学",
+      "上海人工智能实验室",
+      "VGGT-Edit"
+    ],
+    "sentiment": "positive",
+    "eventType": "release",
+    "oneLineSummary": "北大、港中文和上海AI Lab联合推出VGGT-Edit，实现5秒完成3D场景编辑，速度提升120倍。",
+    "keyClaims": [
+      "VGGT-Edit可在5秒内完成3D场景编辑",
+      "相比现有方法加速120倍",
+      "无需绕回2D处理"
+    ],
+    "confidence": 0.9
+  }
+}

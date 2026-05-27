@@ -1,0 +1,106 @@
+{
+  "at": "2026-05-27T16:45:24.217Z",
+  "response": {
+    "hotspots": [
+      {
+        "title": "AI编程初创公司Cognition估值250亿美元",
+        "summary": "Cognition以250亿美元估值融资10亿美元，估值八个月内翻倍，显示AI编程工具市场热度极高。",
+        "relatedNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126284"
+        ],
+        "impactLevel": "high"
+      },
+      {
+        "title": "Robinhood允许AI代理自主交易股票",
+        "summary": "Robinhood推出为AI代理开设独立账户的功能，引发对金融自动化与风险控制的讨论。",
+        "relatedNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+          "rss-the-verge-ai-https___www_theverge_com__p_938095"
+        ],
+        "impactLevel": "high"
+      },
+      {
+        "title": "YouTube加强AI生成内容标签",
+        "summary": "YouTube将AI标签移至更显眼位置，并自动标记AI生成内容，提升透明度。",
+        "relatedNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
+          "rss-the-verge-ai-https___www_theverge_com__p_937915"
+        ],
+        "impactLevel": "medium"
+      },
+      {
+        "title": "中国AI人才外流趋势逆转",
+        "summary": "由于政策支持和国内机会，中国正越来越多地留住顶尖AI人才，可能改变全球AI人才格局。",
+        "relatedNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126478"
+        ],
+        "impactLevel": "medium"
+      }
+    ],
+    "trends": [
+      {
+        "dimension": "technology",
+        "insight": "AI Agent正从概念走向实际应用，如Robinhood的AI交易代理和DeepSeek的自动研究Agent，且开源Agent工具（如Pluely）涌现。",
+        "evidenceNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+          "rss-量子位-https___www_qbitai_com__p_425523",
+          "hn-45168166"
+        ]
+      },
+      {
+        "dimension": "application",
+        "insight": "AI在垂直领域加速落地：编程（Cognition）、睡眠科技（SOND）、3D场景编辑（VGGT-Edit）等，且模型自我蒸馏方法（Codex）提升效率。",
+        "evidenceNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126284",
+          "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+          "rss-量子位-https___www_qbitai_com__p_425870",
+          "rss-量子位-https___www_qbitai_com__p_425810"
+        ]
+      },
+      {
+        "dimension": "policy",
+        "insight": "AI监管与伦理讨论升温：教皇警告AI社会影响，纽约时报工会谈判AI使用规则，YouTube加强AI标签，显示政策关注度上升。",
+        "evidenceNewsIds": [
+          "rss-the-verge-ai-https___www_theverge_com__p_937933",
+          "rss-the-verge-ai-https___www_theverge_com__p_937689",
+          "rss-techcrunch-ai-https___www_theverge_com__p_937650"
+        ]
+      },
+      {
+        "dimension": "capital",
+        "insight": "AI领域融资活跃，但分化明显：Cognition获10亿美元巨资，而SOND仅700万美元，同时触觉具身等早期项目获天使轮融资。",
+        "evidenceNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126284",
+          "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
+          "rss-量子位-https___www_qbitai_com__p_425660"
+        ]
+      }
+    ],
+    "risksOrOpportunities": [
+      {
+        "type": "risk",
+        "description": "AI代理自主交易可能带来金融风险，若缺乏监管，可能导致市场波动或用户损失。",
+        "evidenceNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+          "rss-the-verge-ai-https___www_theverge_com__p_938095"
+        ]
+      },
+      {
+        "type": "opportunity",
+        "description": "开源AI工具（如Auditi、Pluely）和本地优先引擎（Context Harness）降低了AI开发门槛，促进创新。",
+        "evidenceNewsIds": [
+          "hn-47162581",
+          "hn-46974783",
+          "hn-45168166"
+        ]
+      },
+      {
+        "type": "opportunity",
+        "description": "中国AI人才回流为国内企业提供人才红利，可能加速本土AI技术突破。",
+        "evidenceNewsIds": [
+          "rss-techcrunch-ai-https___techcrunch_com__p_3126478"
+        ]
+      }
+    ]
+  }
+}

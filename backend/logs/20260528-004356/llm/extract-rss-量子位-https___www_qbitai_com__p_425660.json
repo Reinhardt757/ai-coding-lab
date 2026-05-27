@@ -1,0 +1,26 @@
+{
+  "newsId": "rss-量子位-https___www_qbitai_com__p_425660",
+  "retry": false,
+  "at": "2026-05-27T16:45:11.626Z",
+  "response": {
+    "id": "rss-量子位-https___www_qbitai_com__p_425660",
+    "topics": [
+      "funding",
+      "product",
+      "other"
+    ],
+    "entities": [
+      "复旦",
+      "梦之队"
+    ],
+    "sentiment": "positive",
+    "eventType": "funding",
+    "oneLineSummary": "复旦系具身智能初创公司完成近亿元天使轮融资，致力于让机器人具备触觉能力。",
+    "keyClaims": [
+      "公司由复旦系团队创立",
+      "天使轮融资近亿元",
+      "专注于触觉具身智能技术"
+    ],
+    "confidence": 0.9
+  }
+}

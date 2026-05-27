@@ -2,16 +2,18 @@
   "name": "ai-coding-lab",
   "private": true,
   "workspaces": [
-    "packages/*",
-    "ui-components"
+    "front",
+    "backend"
   ],
   "scripts": {
     "prepare": "husky",
-    "pipeline:daily": "npm run pipeline -C daily-ai-insight",
-    "test:daily": "npm run test -C daily-ai-insight",
-    "verify": "npm run verify -w 01-vibe-coding && npm run verify -w 02-spec-coding",
-    "test:e2e": "npm run test:e2e -w 01-vibe-coding && npm run test:e2e -w 02-spec-coding",
-    "test:e2e:install": "npm run test:e2e:install -w 01-vibe-coding && npm run test:e2e:install -w 02-spec-coding"
+    "pipeline:daily": "npm run pipeline -C backend",
+    "test:daily": "npm run test -C backend",
+    "dev:backend": "npm run dev -C backend",
+    "dev:front": "npm run dev -w front",
+    "verify": "npm run verify -w front && npm run test -C backend",
+    "test:e2e": "npm run test:e2e -w front",
+    "test:e2e:install": "npm run test:e2e:install -w front"
   },
   "devDependencies": {
     "husky": "^9.1.7"

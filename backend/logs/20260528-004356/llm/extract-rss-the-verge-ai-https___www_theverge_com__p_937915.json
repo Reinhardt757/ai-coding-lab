@@ -1,0 +1,26 @@
+{
+  "newsId": "rss-the-verge-ai-https___www_theverge_com__p_937915",
+  "retry": false,
+  "at": "2026-05-27T16:45:09.505Z",
+  "response": {
+    "id": "rss-the-verge-ai-https___www_theverge_com__p_937915",
+    "topics": [
+      "product",
+      "policy",
+      "safety"
+    ],
+    "entities": [
+      "YouTube",
+      "Google"
+    ],
+    "sentiment": "neutral",
+    "eventType": "other",
+    "oneLineSummary": "YouTube is moving AI labels to more visible locations and will automatically label AI-generated content.",
+    "keyClaims": [
+      "YouTube is relocating AI disclosures on Shorts and long-form videos.",
+      "YouTube will automatically identify and label AI-generated content.",
+      "This follows Google expanding its AI verification efforts at I/O."
+    ],
+    "confidence": 0.9
+  }
+}

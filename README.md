@@ -1,59 +1,89 @@
-# ai-coding-lab — 两种 AI 编码范式对照仓库
+# Daily AI Insight Engine
 
-本目录包含 **同一技术栈**（Vite + React + TypeScript）下的两套 **专用初始化工程**，分别对应 **Vibe Coding** 与 **Spec Coding（SDD）**。两者均提供 **`npm run verify`**（lint + 测试 TS 工程 + test + build），用于演示 **Harness 中的反馈环**（不再单独维护第三个子项目）。
+多源 AI 资讯 → 结构化抽取 → 聚合日报 → Web 看板。本仓库为 **前后端分离** 的笔试 MVP：`backend/` 负责抓取与 DeepSeek 流水线 + REST API；`front/` 负责 Spec 驱动场景与 Dashboard 展示。
 
-## Git 约定（给维护者与 Agent）
+## 能做什么
 
-- **`git commit` 前须由你本人确认**：助手/Agent 默认**不**代你提交；完成改动后应展示 `git status`、diff 要点与**建议的 commit 说明**，待你明确同意后再执行 `git commit`。
-- 若你未回复「可以提交」类确认，则**只保留工作区与暂存区变更**，不写入新 commit。
+- **数据采集**：Python 脚本从 Hacker News、arXiv、Reddit、TechCrunch/The Verge、量子位等拉取 AI 相关条目，合并去重后默认保留最新 **20** 条，写入 `backend/data/raw/news_raw.json`（本地生成，不入库）。
+- **分批 LLM**：对每条新闻做 **extract**（结构化字段 + Zod 校验，失败可重试后记入 `logs/<runId>/llm/extract-failed-*.json`），再 **一次 analyze** 生成热点、趋势与风险/机会；禁止把全文一次性塞进模型。
+- **产出物**：`backend/logs/<runId>/` 下的 `structured.json`、`charts.json`、`report.json`（API 用）、`report.md`（人工/样例）、`meta.json`（及 `analysis.json`）；LLM 审计在同级 `llm/` 目录。
+- **Web 看板**：结构化列表、话题/情感分布图、四节结构化日报（今日热点、深度总结、趋势判断、风险与机会）。
 
-| 目录                                                  | 范式                                     | 用途                                                                          |
-| ----------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| [packages/01-vibe-coding](./packages/01-vibe-coding/) | Vibe Coding                              | `AGENTS.md`、七模块 Prompt、`# TODO(agent)`；即兴迭代                         |
-| [packages/02-spec-coding](./packages/02-spec-coding/) | Spec Coding（SDD）                       | `AGENTS.md`、`spec/` 步序文件（`01`～`05`）、`04-specs`（AC）、`constitution` |
-| [daily-ai-insight](./daily-ai-insight/)               | Daily AI Insight（笔试场景后端）         | 流水线 + REST **3920**；前端场景在 `02-spec-coding` |
-| [ui-components](./ui-components/)                     | 共享 workspace 包（与 `packages/` 平级） | `LabShell` 等；每组件独立目录，见 [ui-components/README](./ui-components/README.md) |
+## 使用路径（进入场景）
 
-本仓库为 **npm workspaces** monorepo：根目录 [`package.json`](./package.json) 声明 `packages/*` 与 **`ui-components`**，**单一** [`package-lock.json`](./package-lock.json)。
+1. **已有产出**：`GET /api/meta` 能解析到最新完整 run 时，前端 **只读** `GET /api/*?runId=`，不重复调用 DeepSeek。
+2. **无产出或强制重跑**：进入页面后触发 `POST /api/run`，轮询 `GET /api/run/status` 直至 `done`，再加载 Dashboard。
+3. **刷新时后端仍在跑**：仅轮询状态，不重复 POST（409 表示已有流水线在跑）。
 
-## 统一扩展约定（对接后续场景题）
+## 快速开始
 
-两个子项目采用相同源码分层，便于同一道场景题分别接入两种 workflow：
+**环境**：Node 18+（推荐 22）、Python 3（抓取脚本）、可访问外网；在 `backend/.env` 配置 `DEEPSEEK_API_KEY`（见 [backend/docs/ai-usage.md](backend/docs/ai-usage.md)）。
 
-```
-src/
-  features/
-    scenarios/          # 场景题 UI 与业务逻辑（按题目再分子目录）
-  shared/               # 纯函数、类型、轻量工具（无业务）
-tests/                  # Vitest（如 tests/App.test.tsx）；E2E 在 tests/e2e/；Playwright 产物在 tests/test-results/（已 gitignore）
+在仓库根目录安装依赖（`front`、`backend` workspace）：
+
+```bash
+npm install
 ```
 
-**模块边界**：场景实现只在 `src/features/scenarios/`；每道场景的题目说明与验收口径写在 **`src/features/scenarios/<场景 id>/README.md`**（与同目录源码内聚）。`src/shared` 不依赖具体场景目录。测试代码只放在各子包的 `tests/`，不混在 `src/`。
+**终端 1 — 后端 API（3920）**
 
-**默认运行态**：两个子项目的 `App.tsx` 仅渲染 `<LabShell … />`、不传 `children`，主区为占位文案；接新场景题后再把场景根组件作为 `LabShell` 的 `children` 挂入（与各自 `AGENTS.md` 一致）。
+```bash
+npm run dev:backend
+# 或：cd backend && npm run dev
+```
 
-## 协作者 / Agent 编码清单
+**终端 2 — 前端（5174，/api 代理到 3920）**
 
-跨两子包与 `ui-components` 的**可兼容**编码约定（与 constitution 对齐、可逐项自检）见仓库根 **[`AGENT-CODING-CHECKLIST.md`](./AGENT-CODING-CHECKLIST.md)**。`packages/01-vibe-coding` 与 `packages/02-spec-coding` 各自另有 **`.cursor/rules/*.mdc`**（作用于该包 `src/`）；monorepo 根另有 [`.cursor/rules/ai-coding-lab-checklist.mdc`](./.cursor/rules/ai-coding-lab-checklist.mdc) 覆盖子包与壳包 `src/`，与清单配合使用。
+```bash
+npm run dev:front
+# 或：cd front && npm run dev
+```
 
-## 命令
+浏览器打开 [http://localhost:5174](http://localhost:5174)。
 
-在 **`ai-coding-lab` 仓库根目录**：
+**可选 — 命令行跑一整轮流水线**（先抓取再调 DeepSeek，耗时较长）：
 
-1. `npm install`（安装全部 workspace，含共享壳包）
-2. 开发：在根执行 `npm run dev -w 01-vibe-coding` / `npm run dev -w 02-spec-coding`，或 `cd packages/<子项目>` 后 `npm run dev`
-3. **`git commit` 前会自动执行 `npm run verify`**（Husky `pre-commit`；在任意子目录提交也会从仓库根跑完整门禁，与手动在根目录执行等价）。紧急跳过：`git commit --no-verify`
-4. **E2E（Playwright，可选）**：依赖声明在各子包 `devDependencies`；首次 `npm run test:e2e:install`（或 `npm run test:e2e:install -w 01-vibe-coding` 只装当前包）；改测或改 UI 后 `npm run test:e2e`（或 `-w 01-vibe-coding` / `-w 02-spec-coding`）。**不**纳入 `verify`。
+```bash
+npm run pipeline:daily
+# 或：cd backend && npm run fetch:news && npm run pipeline
+```
 
-## 本地验证（结构调整后建议跑一遍）
+## 数据与条数说明
 
-| 步骤          | 命令                                        | 期望                                                     |
-| ------------- | ------------------------------------------- | -------------------------------------------------------- |
-| 安装依赖      | `npm install`                               | 成功                                                     |
-| 门禁          | `npm run verify`                            | 两子包 `lint` + `typecheck:test` + `test` + `build` 全过 |
-| E2E           | `npm run test:e2e:install` 后 `npm run test:e2e` | 两子包 Playwright 壳层冒烟全过（Chromium）              |
-| 根目录启动 01 | `npm run dev -w 01-vibe-coding`             | Vite 就绪，页面为 Vibe 壳                                |
-| 根目录启动 02 | `npm run dev -w 02-spec-coding`             | 同上，Spec 壳；挂载 Daily AI Insight 场景                  |
-| Daily 后端    | `cd daily-ai-insight && npm run dev`        | API `http://localhost:3920`；须与 02 前端同时开          |
-| Daily 流水线  | `npm run pipeline:daily`（根目录）          | 须配置 `DEEPSEEK_API_KEY`，见 `daily-ai-insight/README.md` |
-| 子包目录启动  | `cd packages/01-vibe-coding && npm run dev` | 与根目录 `-w 01-vibe-coding` 等价，无模块解析错误        |
+| 阶段 | 说明 |
+| ---- | ---- |
+| 抓取上限 | `backend/data/scripts/fetch_news.py` 中 `target_count = 20` |
+| 结构化条数 | 等于 extract 成功条数；校验仍失败计入 `quarantineCount`，不计入 Dashboard |
+| 样例产出 | 仓库可含 `backend/logs/<runId>/` demo，便于无 Key 时预览 UI |
+
+详情见 [backend/docs/data-source.md](backend/docs/data-source.md)。
+
+## API 一览（端口 3920）
+
+| 方法 | 路径 | 用途 |
+| ---- | ---- | ---- |
+| GET | `/api/health` | 存活探针 |
+| GET | `/api/meta` | 最近一次 runId、条数、时间 |
+| GET | `/api/structured` | 逐条结构化结果 |
+| GET | `/api/charts` | 图表聚合数据 |
+| GET | `/api/report` | 四节结构化日报 JSON（`ReportView`） |
+| GET | `/api/analysis` | 原始分析 JSON（Dashboard 未直接使用） |
+| GET | `/api/run/status` | 流水线状态与进度 |
+| POST | `/api/run` | 异步触发整轮流水线（202） |
+| POST | `/api/run/sync` | 同步跑完（调试用） |
+
+## 文档索引
+
+| 文档 | 内容 |
+| ---- | ---- |
+| [backend/docs/architecture.md](backend/docs/architecture.md) | 模块划分与前后端边界 |
+| [backend/docs/pipeline.md](backend/docs/pipeline.md) | 流水线步骤与触发方式 |
+| [backend/docs/ai-usage.md](backend/docs/ai-usage.md) | DeepSeek、Prompt、重试与优化 |
+| [backend/docs/data-source.md](backend/docs/data-source.md) | 数据源与选取理由 |
+| [backend/README.md](backend/README.md) | 后端包内快速命令 |
+| [AGENTS.md](AGENTS.md) | **Agent / 协作者项目地图**（目录、任务导航、测试与 Git 约定） |
+
+## 维护者
+
+- 提交前门禁：`npm run verify`（Husky `pre-commit`；详见 [AGENTS.md](AGENTS.md)）。
+- **Git**：助手默认不代你 `git commit`；需你明确确认后再提交。

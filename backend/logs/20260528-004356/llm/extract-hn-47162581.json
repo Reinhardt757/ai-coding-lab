@@ -1,0 +1,23 @@
+{
+  "newsId": "hn-47162581",
+  "retry": false,
+  "at": "2026-05-27T16:45:12.816Z",
+  "response": {
+    "id": "hn-47162581",
+    "topics": [
+      "product",
+      "opensource"
+    ],
+    "entities": [
+      "Context Harness"
+    ],
+    "sentiment": "neutral",
+    "eventType": "release",
+    "oneLineSummary": "Context Harness is a local-first context engine for AI tools, announced on Hacker News.",
+    "keyClaims": [
+      "Context Harness is a local-first context engine.",
+      "It is designed for AI tools."
+    ],
+    "confidence": 0.8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "newsId": "rss-techcrunch-ai-https___techcrunch_com__p_3126478",
+  "retry": false,
+  "at": "2026-05-27T16:45:05.146Z",
+  "response": {
+    "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126478",
+    "topics": [
+      "policy",
+      "other"
+    ],
+    "entities": [
+      "China",
+      "Beijing"
+    ],
+    "sentiment": "neutral",
+    "eventType": "opinion",
+    "oneLineSummary": "China is retaining its top AI talent due to government policies and domestic opportunities.",
+    "keyClaims": [
+      "China's AI boom is producing world-class talent.",
+      "Beijing is increasingly reluctant to let AI talent go abroad."
+    ],
+    "confidence": 0.8
+  }
+}

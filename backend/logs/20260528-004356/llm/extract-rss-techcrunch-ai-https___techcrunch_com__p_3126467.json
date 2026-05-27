@@ -1,0 +1,23 @@
+{
+  "newsId": "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+  "retry": false,
+  "at": "2026-05-27T16:45:06.508Z",
+  "response": {
+    "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
+    "topics": [
+      "product",
+      "agent"
+    ],
+    "entities": [
+      "Robinhood"
+    ],
+    "sentiment": "neutral",
+    "eventType": "release",
+    "oneLineSummary": "Robinhood now allows users to create separate accounts for AI agents to trade stocks.",
+    "keyClaims": [
+      "Robinhood lets users create a separate account for AI agents.",
+      "The account has a pre-loaded balance for the agent to trade."
+    ],
+    "confidence": 0.9
+  }
+}

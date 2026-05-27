@@ -1,0 +1,26 @@
+{
+  "newsId": "hn-44426643",
+  "retry": false,
+  "at": "2026-05-27T16:45:14.945Z",
+  "response": {
+    "id": "hn-44426643",
+    "topics": [
+      "product",
+      "other"
+    ],
+    "entities": [
+      "Apple",
+      "Anthropic",
+      "OpenAI",
+      "Siri"
+    ],
+    "sentiment": "neutral",
+    "eventType": "other",
+    "oneLineSummary": "Apple is considering using Anthropic or OpenAI to power Siri.",
+    "keyClaims": [
+      "Apple is weighing using Anthropic or OpenAI for Siri.",
+      "The discussion is from a Hacker News post."
+    ],
+    "confidence": 0.7
+  }
+}
