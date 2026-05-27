@@ -41,8 +41,8 @@ tests/                  # Vitest（如 tests/App.test.tsx）；Playwright E2E �
 
 1. `npm install`（安装全部 workspace，含共享壳包）
 2. 开发：在根执行 `npm run dev -w 01-vibe-coding` / `npm run dev -w 02-spec-coding`，或 `cd packages/<子项目>` 后 `npm run dev`
-3. **`git commit` 前会自动执行 `npm run verify`**（Husky `pre-commit`；与手动在根目录执行等价）。紧急跳过：`git commit --no-verify`
-4. **E2E（Playwright，可选）**：首次 `npm run test:e2e:install`；改测或改 UI 后 `npm run test:e2e`（或 `npm run test:e2e -w 01-vibe-coding` / `-w 02-spec-coding`）。**不**纳入 `verify` / pre-commit。
+3. **`git commit` 前会自动执行 `npm run verify`**（Husky `pre-commit`；在任意子目录提交也会从仓库根跑完整门禁，与手动在根目录执行等价）。紧急跳过：`git commit --no-verify`
+4. **E2E（Playwright，可选）**：依赖声明在各子包 `devDependencies`；首次 `npm run test:e2e:install`（或 `npm run test:e2e:install -w 01-vibe-coding` 只装当前包）；改测或改 UI 后 `npm run test:e2e`（或 `-w 01-vibe-coding` / `-w 02-spec-coding`）。**不**纳入 `verify`。
 
 ## 本地验证（结构调整后建议跑一遍）
 

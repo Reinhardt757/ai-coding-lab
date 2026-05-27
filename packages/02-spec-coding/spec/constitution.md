@@ -82,7 +82,7 @@ export function applySearch(items: Order[], searchQuery: string): Order[] { ... 
 ## 质量门禁（本地 `npm run verify`）
 
 - Spec 仓库本身以 **评审与同步** 为主；**自动化门禁**与 `01-vibe-coding` 相同：在 monorepo 根目录执行 `npm run verify`。
-- `git commit` 前由 Husky `pre-commit` 自动执行同一套校验（见仓库根 `README.md`）；紧急跳过：`git commit --no-verify`。
+- `git commit` 前由 Husky `pre-commit` 自动执行同一套校验（见仓库根 `README.md`）；在子包目录提交同样生效。紧急跳过：`git commit --no-verify`。
 - 合并前自检：`requirements` ↔ `design` ↔ `tasks` ↔ `src` 一致。
 
 ## 原理（为何需要宪法）

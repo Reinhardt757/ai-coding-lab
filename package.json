@@ -9,10 +9,9 @@
     "prepare": "husky",
     "verify": "npm run verify -w 01-vibe-coding && npm run verify -w 02-spec-coding",
     "test:e2e": "npm run test:e2e -w 01-vibe-coding && npm run test:e2e -w 02-spec-coding",
-    "test:e2e:install": "playwright install chromium"
+    "test:e2e:install": "npm run test:e2e:install -w 01-vibe-coding && npm run test:e2e:install -w 02-spec-coding"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
     "husky": "^9.1.7"
   }
 }

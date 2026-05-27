@@ -13,7 +13,7 @@ cd ../..   # 到 ai-coding-lab 根目录
 npm install
 npm run dev -w 02-spec-coding
 npm run verify
-npm run test:e2e:install   # 首次安装 Chromium
+npm run test:e2e:install -w 02-spec-coding   # 首次安装 Chromium（或在本包目录 npm run test:e2e:install）
 npm run test:e2e
 ```
 

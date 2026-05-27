@@ -32,7 +32,7 @@ cd ../..
 npm install
 npm run dev -w 01-vibe-coding
 npm run verify
-npm run test:e2e:install   # 首次安装 Chromium
+npm run test:e2e:install -w 01-vibe-coding   # 首次安装 Chromium（或见下方本包命令）
 npm run test:e2e
 
 # 在本包目录（packages/01-vibe-coding）也可：
@@ -42,6 +42,7 @@ npm run lint
 npm run test
 npm run typecheck:test
 npm run verify
+npm run test:e2e:install   # 本包 devDependencies 含 Playwright
 npm run test:e2e
 ```
 

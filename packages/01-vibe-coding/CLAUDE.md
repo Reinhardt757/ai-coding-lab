@@ -67,7 +67,7 @@ New scenario components should be mounted as children of `LabShell` in `App.tsx`
 ## Testing Setup
 
 - **Unit/component (Vitest)**: jsdom; `@testing-library/react` + `@testing-library/jest-dom`; config in `vite.config.ts` (`test` section); setup [`tests/setupTests.ts`](tests/setupTests.ts). Tests in [`tests/`](tests/) mirror `src/` (e.g. `tests/App.test.tsx`). Covered by `npm run verify`.
-- **E2E (Playwright)**: [`tests/e2e/`](tests/e2e/) mirrors `src/`; config [`playwright.config.ts`](playwright.config.ts). Run `npm run test:e2e` from this package or `npm run test:e2e -w 01-vibe-coding` from monorepo root **after** `verify` when changing `tests/e2e/` or UI. Not in `verify` / pre-commit. First time: `npm run test:e2e:install` at repo root.
+- **E2E (Playwright)**: `@playwright/test` in this package's `devDependencies`; [`tests/e2e/`](tests/e2e/) mirrors `src/`; config [`playwright.config.ts`](playwright.config.ts). Run `npm run test:e2e` here or `npm run test:e2e -w 01-vibe-coding` from monorepo root **after** `verify` when changing `tests/e2e/` or UI. Not in `verify`. First time: `npm run test:e2e:install` in this package or `npm run test:e2e:install -w 01-vibe-coding` from root.
 
 Imports in tests use relative paths such as `../src/...`. Typecheck tests with `npm run typecheck:test` (`tsconfig.test.json`).
 

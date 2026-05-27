@@ -11,8 +11,8 @@
 - **可复用无业务代码**：`src/shared/`
 - **壳组件**：workspace 包 **`@ai-coding-lab/ui-components`**（源码在仓库根 [`ui-components/`](../../ui-components/)）；样式 `import '@ai-coding-lab/ui-components/styles.css'`
 - **组件/逻辑测试（Vitest）**：[`tests/`](./tests/) 与 `src/` 目录镜像；配置见 [`vite.config.ts`](./vite.config.ts)；纳入 monorepo 根 **`npm run verify`**（含 `typecheck:app`（[`tsconfig.app.json`](./tsconfig.app.json)）与 `typecheck:test`（[`tsconfig.test.json`](./tsconfig.test.json)））。
-- **浏览器 E2E（Playwright）**：[`tests/e2e/`](./tests/e2e/) 与 `src/` 目录镜像（首版 [`tests/e2e/app.spec.ts`](./tests/e2e/app.spec.ts)）；配置见 [`playwright.config.ts`](./playwright.config.ts)；**不在** `verify` / pre-commit 内。
-- **Agent 写测/改测后必跑**（在 monorepo 根 `ai-coding-lab/`）：改了 `tests/`（不含 `tests/e2e/`）或影响 UI/挂载的 `src/` → 先 **`npm run verify`**；改了 `tests/e2e/` 或需真实浏览器验证的场景 UI → 再 **`npm run test:e2e -w 02-spec-coding`**（或根目录 **`npm run test:e2e`** 跑两包）；首次环境执行 **`npm run test:e2e:install`**（安装 Chromium）。
+- **浏览器 E2E（Playwright）**：本包 `devDependencies` 含 `@playwright/test`；[`tests/e2e/`](./tests/e2e/) 与 `src/` 目录镜像（首版 [`tests/e2e/app.spec.ts`](./tests/e2e/app.spec.ts)）；配置见 [`playwright.config.ts`](./playwright.config.ts)；**不在** `verify` 内。
+- **Agent 写测/改测后必跑**（在 monorepo 根 `ai-coding-lab/`）：改了 `tests/`（不含 `tests/e2e/`）或影响 UI/挂载的 `src/` → 先 **`npm run verify`**；改了 `tests/e2e/` 或需真实浏览器验证的场景 UI → 再 **`npm run test:e2e -w 02-spec-coding`**（或根目录 **`npm run test:e2e`** 跑两包）；首次环境 **`npm run test:e2e:install -w 02-spec-coding`** 或在本包目录 **`npm run test:e2e:install`**。
 - **模块边界**：场景耦合代码放在 `src/features/scenarios/<场景 id>/`；`src/shared` 仅放无业务场景名的复用逻辑，**不得**从 `shared` import 某一具体场景子路径。
 
 ## 规范工作区
