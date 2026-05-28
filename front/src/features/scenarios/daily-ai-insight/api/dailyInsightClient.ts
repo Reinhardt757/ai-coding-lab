@@ -104,9 +104,17 @@ export async function fetchDashboard(runId: string): Promise<DashboardData> {
   return { structured, charts, report };
 }
 
-export async function pollUntilDone(runId: string): Promise<RunStatusResponse> {
+export type PollUntilDoneOptions = {
+  onProgress?: (status: RunStatusResponse) => void;
+};
+
+export async function pollUntilDone(
+  runId: string,
+  options?: PollUntilDoneOptions,
+): Promise<RunStatusResponse> {
   for (;;) {
     const status = await fetchRunStatus(runId);
+    options?.onProgress?.(status);
     if (status.status === 'done' || status.status === 'failed') {
       return status;
     }
@@ -114,12 +122,19 @@ export async function pollUntilDone(runId: string): Promise<RunStatusResponse> {
   }
 }
 
+export type StartOrResumeDailyRunOptions = {
+  forceRegenerate?: boolean;
+  onProgress?: (status: RunStatusResponse) => void;
+};
+
 /**
  * 进入场景：有最新完整 run 则只读；否则 POST 拿 runId → 轮询 status → 拉三件套。
  */
 export async function startOrResumeDailyRun(
-  options?: { forceRegenerate?: boolean },
+  options?: StartOrResumeDailyRunOptions,
 ): Promise<DashboardData> {
+  const onProgress = options?.onProgress;
+  const pollOpts = onProgress ? { onProgress } : undefined;
   if (!options?.forceRegenerate) {
     try {
       const meta = await fetchMeta();
@@ -137,7 +152,8 @@ export async function startOrResumeDailyRun(
     try {
       const status = await fetchRunStatus(runId);
       if (status.status === 'running') {
-        const final = await pollUntilDone(runId);
+        onProgress?.(status);
+        const final = await pollUntilDone(runId, pollOpts);
         if (final.status === 'failed' && !(await hasValidOutput(runId))) {
           throw new Error(final.error ?? 'Pipeline failed');
         }
@@ -170,7 +186,7 @@ export async function startOrResumeDailyRun(
     }
   }
 
-  const final = await pollUntilDone(runId);
+  const final = await pollUntilDone(runId, pollOpts);
   if (final.status === 'failed') {
     throw new Error(final.error ?? 'Pipeline failed');
   }

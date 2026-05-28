@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  fetchRunStatus,
-  readStoredRunId,
-  startOrResumeDailyRun,
-} from './api/dailyInsightClient';
+import { startOrResumeDailyRun } from './api/dailyInsightClient';
 import type { DashboardData, RunStatusResponse } from './types';
+import {
+  formatRunStatusDisplay,
+  getPipelineStepInfo,
+  PIPELINE_STEP_COUNT,
+  RUN_STATUS_LOADING_RESULT,
+} from './runStatusDisplay';
 import { StructuredList } from './StructuredList/StructuredList';
 import { ChartsSection } from './ChartsSection/ChartsSection';
 import { ReportSection } from './ReportSection/ReportSection';
@@ -14,51 +16,72 @@ import './StructuredList/StructuredList.css';
 /** 页面态：与后端 runState + 本地拉取三件套进度对应 */
 type ViewState = 'loading' | 'running' | 'ready' | 'error';
 
-/** 将后端 progress 映射为产品文案（extract 条数 / analyze 阶段） */
-function formatProgress(status: RunStatusResponse): string {
-  const p = status.progress;
-  if (!p) return '流水线运行中…';
-  if (p.phase === 'extract') {
-    return `结构化抽取 ${p.current}/${p.total} 条…`;
-  }
-  return '聚合分析中…';
-}
-
 /** Daily AI Insight 场景根组件：自动编排 API、展示三列 Dashboard */
 export function DailyAiInsightScenario() {
   const [viewState, setViewState] = useState<ViewState>('loading');
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [progressText, setProgressText] = useState('正在加载…');
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
 
-  /** forceRegenerate=true 时走 POST /api/run，否则有 output 则只读 GET 三件套 */
-  const load = useCallback(async (forceRegenerate = false) => {
-    setViewState(forceRegenerate ? 'running' : 'loading');
-    setErrorMessage(null);
-    setProgressText(forceRegenerate ? '重新生成日报…' : '正在加载…');
-
-    try {
-      const data = await startOrResumeDailyRun({ forceRegenerate });
-      setDashboard(data);
-      setViewState('ready');
-    } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : '加载失败，请检查后端服务';
-      if (msg.includes('fetch') || msg.includes('Failed')) {
-        setErrorMessage(
-          '无法连接后端，请在 backend 目录执行 npm run dev（端口 3920）',
-        );
-      } else {
-        setErrorMessage(msg);
-      }
-      setViewState('error');
+  const handleRunProgress = useCallback((status: RunStatusResponse) => {
+    if (status.status === 'running') {
+      setViewState('running');
+      setProgressText(formatRunStatusDisplay(status));
+      setActiveStepIndex(getPipelineStepInfo(status.progress?.phase).stepIndex);
+      return;
+    }
+    if (status.status === 'done') {
+      setProgressText(RUN_STATUS_LOADING_RESULT);
+      setActiveStepIndex(PIPELINE_STEP_COUNT);
+      return;
+    }
+    if (status.status === 'failed') {
+      setProgressText(formatRunStatusDisplay(status));
     }
   }, []);
 
-  // 进入场景自动编排：有磁盘产出则秒开，否则触发后端流水线（用户无感一次 POST）
+  /** forceRegenerate=true 时走 POST /api/run，否则有 output 则只读 GET 三件套 */
+  const load = useCallback(
+    async (forceRegenerate = false) => {
+      setErrorMessage(null);
+      if (forceRegenerate) {
+        setViewState('running');
+        setProgressText('状态：进行中 · 第 1 步 / 共 2 步：准备中…');
+        setActiveStepIndex(1);
+      } else {
+        setViewState('loading');
+        setProgressText('正在加载结果…');
+        setActiveStepIndex(0);
+      }
+
+      try {
+        const data = await startOrResumeDailyRun({
+          forceRegenerate,
+          onProgress: handleRunProgress,
+        });
+        setDashboard(data);
+        setViewState('ready');
+        setActiveStepIndex(0);
+      } catch (err) {
+        const msg =
+          err instanceof Error ? err.message : '加载失败，请检查后端服务';
+        if (msg.includes('fetch') || msg.includes('Failed')) {
+          setErrorMessage(
+            '无法连接后端，请在 backend 目录执行 npm run dev（端口 3920）',
+          );
+        } else {
+          setErrorMessage(msg);
+        }
+        setViewState('error');
+        setActiveStepIndex(0);
+      }
+    },
+    [handleRunProgress],
+  );
+
   useEffect(() => {
     let cancelled = false;
-    // 避免在 effect 内同步 setState 触发 eslint react-hooks 规则
     queueMicrotask(() => {
       if (!cancelled) void load();
     });
@@ -67,34 +90,18 @@ export function DailyAiInsightScenario() {
     };
   }, [load]);
 
-  // running 期间每 2s 拉 status；结束后再次 load 拉取 structured/charts/report
-  useEffect(() => {
-    if (viewState !== 'running') return undefined;
-    const timer = window.setInterval(async () => {
-      const runId = readStoredRunId();
-      if (!runId) return;
-      try {
-        const status = await fetchRunStatus(runId);
-        setProgressText(formatProgress(status));
-        if (status.status === 'done' || status.status === 'failed') {
-          window.clearInterval(timer);
-          await load(false);
-        }
-      } catch {
-        /* 轮询失败时保持当前文案 */
-      }
-    }, 2000);
-    return () => window.clearInterval(timer);
-  }, [viewState, load]);
-
-  /** 用户点击「重新生成」：强制 POST 流水线 */
   const handleRegenerate = () => {
-    setViewState('running');
     void load(true);
   };
 
+  const showProgress = viewState === 'loading' || viewState === 'running';
+  const showStepBar = viewState === 'running';
+
   return (
-    <div className="daily-insight">
+    <div
+      className="daily-insight"
+      aria-busy={viewState === 'running' ? true : undefined}
+    >
       <header className="daily-insight__header">
         <h1 className="daily-insight__title">Daily AI Insight · AI 舆情日报</h1>
         <div className="daily-insight__actions">
@@ -109,10 +116,36 @@ export function DailyAiInsightScenario() {
         </div>
       </header>
 
-      {(viewState === 'loading' || viewState === 'running') && (
-        <p className="daily-insight__status" role="status">
-          {progressText}
-        </p>
+      {showProgress && (
+        <div className="daily-insight__status-panel" role="status">
+          {showStepBar && (
+            <ol
+              className="daily-insight__step-bar"
+              aria-label={`流水线共 ${PIPELINE_STEP_COUNT} 步`}
+            >
+              {Array.from({ length: PIPELINE_STEP_COUNT }, (_, i) => {
+                const stepNum = i + 1;
+                const isActive = stepNum === activeStepIndex;
+                const isDone = stepNum < activeStepIndex;
+                return (
+                  <li
+                    key={stepNum}
+                    className={[
+                      'daily-insight__step-bar-item',
+                      isActive ? 'daily-insight__step-bar-item--active' : '',
+                      isDone ? 'daily-insight__step-bar-item--done' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                  >
+                    第 {stepNum} 步
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          <p className="daily-insight__status">{progressText}</p>
+        </div>
       )}
 
       {viewState === 'error' && errorMessage && (
