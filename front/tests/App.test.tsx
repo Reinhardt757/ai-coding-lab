@@ -19,7 +19,7 @@ describe('App shell (integration)', () => {
     if (!apiUp || !outputReady) skip();
     render(<App />);
     expect(screen.getByText('Spec Coding')).toBeInTheDocument();
-    expect(screen.getByText(/Daily AI Insight Engine/)).toBeInTheDocument();
+    expect(screen.getByText(/AI 舆情日报/)).toBeInTheDocument();
   });
 
   it('mounts daily insight scenario with real backend data', async ({ skip }) => {

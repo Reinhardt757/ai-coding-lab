@@ -6,7 +6,7 @@
 ## 你在哪
 
 - **栈**：Vite + React + TS（`package.json`）
-- **入口**：`src/main.tsx` → `App.tsx` → `<LabShell>` + 场景子组件
+- **入口**：`src/main.tsx` → `App.tsx` → `DailyAiInsightScenario`（场景自持页面壳）
 - **本场景实现**：[`src/features/scenarios/daily-ai-insight/`](src/features/scenarios/daily-ai-insight/)
 - **规范**：[`spec/`](spec/)（五步流程见 [`spec/README.md`](spec/README.md)）
 - **测试**：[`tests/`](tests/)（Vitest）；[`tests/e2e/`](tests/e2e/)（Playwright，不在 `verify` 内）
@@ -16,7 +16,7 @@
 
 - **只消费 API 字段**，不做枚举→中文映射；`id` 仅作 React `key`。
 - **轮询**：`runProgressiveDashboard`（1s）— status + structured / charts / report 独立就绪。
-- **UI**：双 Tab（结构化 + ECharts 筛选列表 / 分析日报卡片）；日报 Tab 未就绪置灰 + `title` 提示。
+- **UI**：双 Tab（结构化 + ECharts 筛选列表 / 分析日报展板）；日报 Tab 未就绪置灰 + `title` 提示。日报版式约束见 03-design「日报 Tab 版式」。
 
 后端 enrich 规则见 [`backend/AGENTS.md`](../backend/AGENTS.md) 与 03-design。
 

@@ -1,0 +1,97 @@
+.daily-insight__report-row {
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  background: var(--report-surface, #f8fafc);
+}
+
+.daily-insight__report-row-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.daily-insight__report-row-rank {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--report-accent, #1a73e8);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.daily-insight__report-row-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-insight__report-row-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.35;
+}
+
+.daily-insight__report-row--risk .daily-insight__report-row-title,
+.daily-insight__report-row--opportunity .daily-insight__report-row-title {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.daily-insight__report-row--risk .daily-insight__report-row-title {
+  color: var(--report-risk, #b3261e);
+  background: #fdecea;
+  border: 1px solid #f9dedc;
+}
+
+.daily-insight__report-row--opportunity .daily-insight__report-row-title {
+  color: var(--report-opportunity, #137333);
+  background: #e6f4ea;
+  border: 1px solid #ceead6;
+}
+
+.daily-insight__report-row-meta {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: #5f6368;
+}
+
+.daily-insight__report-row-body {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #333;
+}
+
+.daily-insight__report-row-body p {
+  margin: 0.25rem 0;
+}
+
+.daily-insight__report-row-footer {
+  margin-top: 0;
+}
+
+.daily-insight__report-field-label {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5f6368;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.daily-insight__report-field-label:first-child {
+  margin-top: 0;
+}

@@ -1,35 +1,153 @@
-.daily-insight__report-entries {
+.daily-insight__report {
+  --report-accent: #1a73e8;
+  --report-surface: #f8fafc;
+  --report-risk: #b3261e;
+  --report-opportunity: #137333;
+  --report-section-gap: 2rem;
+  --report-hero-scroll-height: 22rem;
+  --report-trend-cell-max-height: 16rem;
+}
+
+/* 纵向堆叠用 flex+gap，避免 grid 行高与 height:100% 叠层 */
+.daily-insight__report-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--report-section-gap);
+}
+
+.daily-insight__report-grid-header,
+.daily-insight__report-grid-hero,
+.daily-insight__report-grid-trends,
+.daily-insight__report-grid-risk {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.daily-insight__report-grid-header .daily-insight__report-dashboard {
+  margin-bottom: 0;
+}
+
+.daily-insight__report-grid-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.daily-insight__report-grid-hero > .daily-insight__report-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: calc(
+    var(--report-hero-scroll-height) + 3.25rem
+  );
+  max-height: calc(
+    var(--report-hero-scroll-height) + 3.25rem
+  );
+}
+
+.daily-insight__report-grid-hero .daily-insight__report-card-title {
+  flex-shrink: 0;
+}
+
+.daily-insight__report-grid-hero .daily-insight__report-card-body {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-height: 0;
+  height: var(--report-hero-scroll-height);
+  max-height: var(--report-hero-scroll-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-right: 0.15rem;
 }
 
-.daily-insight__report-entry {
-  border: 1px solid #e0e0e0;
+.daily-insight__report-grid-trends .daily-insight__report-card,
+.daily-insight__report-grid-risk .daily-insight__report-card {
+  margin-bottom: 0;
+}
+
+.daily-insight__report-trend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.daily-insight__report-trend-grid .daily-insight__report-row {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--report-trend-cell-max-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.daily-insight__report-trend-grid .daily-insight__report-row-body {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.daily-insight__report-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #5f6368;
+  background: var(--report-surface, #f8fafc);
+  border: 1px dashed #e8eaed;
   border-radius: 8px;
-  padding: 0.85rem 1rem;
-  background: #fafafa;
 }
 
-.daily-insight__report-entry-title {
-  font-size: 0.95rem;
-  margin: 0 0 0.5rem;
-  color: #1a1a1a;
+.daily-insight__report-empty-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+  color: #9aa0a6;
 }
 
-.daily-insight__report-deep-label {
-  margin: 0.5rem 0 0.15rem;
-  font-size: 0.875rem;
+.daily-insight__report-empty p {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
-.daily-insight__report-meta {
-  font-size: 0.875rem;
-  color: #666;
-  margin-top: 0.5rem;
+.daily-insight__report-card--trend .daily-insight__report-row-title::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #00897b;
+  margin-right: 0.4rem;
+  vertical-align: middle;
 }
 
-.daily-insight__report-entry p {
-  margin: 0.25rem 0;
-  line-height: 1.55;
-  color: #333;
+@media (max-width: 960px) {
+  .daily-insight__report-grid-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-insight__report-grid-hero > .daily-insight__report-card {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .daily-insight__report-grid-hero .daily-insight__report-card-body {
+    height: auto;
+    max-height: var(--report-hero-scroll-height);
+  }
+
+  .daily-insight__report-trend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-insight__report-trend-grid .daily-insight__report-row {
+    max-height: none;
+    overflow-y: visible;
+  }
 }

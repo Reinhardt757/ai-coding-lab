@@ -1,0 +1,48 @@
+.daily-insight__report-evidence-list {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #e8eaed;
+}
+
+.daily-insight__report-evidence-list-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5f6368;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.daily-insight__report-evidence-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.daily-insight__report-evidence-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
+  color: #444;
+}
+
+.daily-insight__report-evidence-chip-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.daily-insight__report .daily-insight__source-link {
+  color: var(--report-accent, #1a73e8);
+  text-decoration: none;
+  font-size: 0.8125rem;
+}
+
+.daily-insight__report .daily-insight__source-link:hover {
+  text-decoration: underline;
+}

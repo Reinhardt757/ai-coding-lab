@@ -2,7 +2,7 @@
 
 面向 **Agent / 协作者**：在 `front/`、`backend/` 中手写或修改 **TypeScript / TSX** 时对照本清单。本文件**不**替代 Spec 工作流里 **WHAT 层**（`02-requirements` / `04-specs`）的职责边界。
 
-本栈为 **Vite + React + TypeScript**（场景 UI 为原生 HTML/CSS，壳组件 `LabShell` 在 `front/src/shared/`），**不**引入第三方 UI 组件库。
+本栈为 **Vite + React + TypeScript**（场景 UI 为原生 HTML/CSS），**不**引入第三方 UI 组件库。
 
 ---
 

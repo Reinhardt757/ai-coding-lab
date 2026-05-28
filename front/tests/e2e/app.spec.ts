@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('App shell', () => {
-  test('renders Spec Coding paradigm badge', async ({ page }) => {
+  test('renders scenario page header', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByText('Spec Coding')).toBeVisible();
-    await expect(page.getByText(/Daily AI Insight Engine/)).toBeVisible();
+    await expect(page.getByText(/AI 舆情日报/)).toBeVisible();
   });
 
   test('loads daily insight from real API when backend has output', async ({

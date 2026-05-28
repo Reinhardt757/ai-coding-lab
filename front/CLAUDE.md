@@ -31,9 +31,9 @@ npm run test:e2e     # Playwright E2E (run after verify when changing tests/e2e/
 
 ## Architecture
 
-**Stack**: Vite + React 19 + TypeScript. Layout shell is `src/shared/LabShell/` (native HTML/CSS). No third-party UI component library.
+**Stack**: Vite + React 19 + TypeScript. Native HTML/CSS only; no third-party UI component library.
 
-**Entry**: `src/main.tsx` → `src/App.tsx`. `App.tsx` mounts `<LabShell>` with scenario root components as `children`. New scenarios are appended alongside existing ones — never replace an existing mount.
+**Entry**: `src/main.tsx` → `src/App.tsx` → `DailyAiInsightScenario` (scene owns page chrome).
 
 **Source layout**:
 - `src/features/scenarios/<scene-id>/` — all scene-specific implementation

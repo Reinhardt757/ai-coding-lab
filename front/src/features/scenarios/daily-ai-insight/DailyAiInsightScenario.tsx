@@ -179,7 +179,13 @@ export function DailyAiInsightScenario() {
       aria-busy={viewState === 'running' ? true : undefined}
     >
       <header className="daily-insight__header">
-        <h1 className="daily-insight__title">Daily AI Insight · AI 舆情日报</h1>
+        <div className="daily-insight__header-text">
+          <span className="daily-insight__badge">Spec Coding</span>
+          <h1 className="daily-insight__title">Daily AI Insight · AI 舆情日报</h1>
+          <p className="daily-insight__subtitle">
+            进入场景自动编排流水线，展示结构化结果与分析日报
+          </p>
+        </div>
         <div className="daily-insight__actions">
           <button
             type="button"
