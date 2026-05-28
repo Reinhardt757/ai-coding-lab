@@ -1,0 +1,28 @@
+.daily-insight__tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 1rem;
+}
+
+.daily-insight__tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #444;
+}
+
+.daily-insight__tab--active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+  font-weight: 600;
+}
+
+.daily-insight__tab--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

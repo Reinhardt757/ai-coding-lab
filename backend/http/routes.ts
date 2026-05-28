@@ -6,12 +6,9 @@ import { StructuredNewsItemSchema } from '../schema/news-item.js';
 import { runPipeline } from '../pipeline/index.js';
 import { buildReportView } from '../pipeline/steps/buildReportView.js';
 import {
-  buildTitleById,
-  buildUrlById,
+  buildEvidenceMapsForRun,
   enrichChartsForApi,
   enrichStructuredForApi,
-  mergeStructuredTitles,
-  mergeStructuredUrls,
   type ChartsOutput,
 } from '../pipeline/util/reportLabels.js';
 import { createRunIdFromTimestamp } from '../pipeline/util/formatRunId.js';
@@ -72,8 +69,7 @@ app.get('/api/structured', (c) => {
   );
   if (!data) return c.json({ error: 'not found' }, 404);
   const items = data.items.map((raw) => StructuredNewsItemSchema.parse(raw));
-  const titleById = mergeStructuredTitles(buildTitleById(), items);
-  const urlById = mergeStructuredUrls(buildUrlById(), items);
+  const { titleById, urlById } = buildEvidenceMapsForRun(runDir, items);
   return c.json({
     items: enrichStructuredForApi(items, titleById, urlById),
     meta: data.meta,
@@ -108,8 +104,10 @@ app.get('/api/report', (c) => {
     items: { id: string; title?: string; url?: string; oneLineSummary?: string }[];
   }>(join(runDir, 'structured.json'));
   const structuredItems = structuredOnDisk?.items ?? [];
-  const titleById = mergeStructuredTitles(buildTitleById(), structuredItems);
-  const urlById = mergeStructuredUrls(buildUrlById(), structuredItems);
+  const { titleById, urlById } = buildEvidenceMapsForRun(
+    runDir,
+    structuredItems,
+  );
   const report = buildReportView(
     parsed,
     titleById,

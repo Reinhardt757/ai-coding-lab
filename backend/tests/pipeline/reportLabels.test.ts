@@ -1,8 +1,12 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { StructuredNewsItemSchema } from '../../schema/news-item.js';
 import {
   buildTitleById,
+  buildEvidenceMapsForRun,
   enrichChartsForApi,
+  resolveStructuredDiskTitle,
   buildUrlById,
   enrichStructuredItem,
   isLikelySummaryAsTitle,
@@ -65,6 +69,7 @@ describe('reportLabels', () => {
     expect(view.topics).toEqual(['大模型']);
     expect(view.sentiment).toBe('中性');
     expect(view.sentimentKey).toBe('neutral');
+    expect(view.eventTypeLabel).toBe('其他');
   });
 
   it('enrichChartsForApi localizes English labels', () => {
@@ -132,6 +137,50 @@ describe('reportLabels', () => {
       },
     ]);
     expect(map.get('only-in-run')).toBe('https://example.com/run');
+  });
+
+  it('resolveStructuredDiskTitle keeps disk title when map misses', () => {
+    const item = StructuredNewsItemSchema.parse({
+      id: 'orphan',
+      title: 'Disk Title Kept',
+      topics: ['other'],
+      entities: [],
+      sentiment: 'neutral',
+      eventType: 'other',
+      oneLineSummary: '这是一条足够长的测试摘要用于展示落盘标题保留逻辑。',
+      keyClaims: ['c1'],
+      confidence: 0.8,
+    });
+    expect(resolveStructuredDiskTitle(item, new Map())).toBe('Disk Title Kept');
+  });
+
+  it('buildEvidenceMapsForRun prefers normalized snapshot', () => {
+    const runDir = join(
+      import.meta.dirname,
+      '../../logs/evidence-maps-test-run',
+    );
+    mkdirSync(runDir, { recursive: true });
+    writeFileSync(
+      join(runDir, 'normalized.json'),
+      JSON.stringify({
+        items: [
+          {
+            id: 'snap-1',
+            title: 'Snapshot Title',
+            source: 'x',
+            publishedAt: '2026-01-01T00:00:00.000Z',
+            contentTruncated: 'body',
+          },
+        ],
+      }),
+    );
+    const { titleById } = buildEvidenceMapsForRun(runDir, [
+      {
+        id: 'snap-1',
+        oneLineSummary: '摘要足够长用于测试快照标题映射优先级。',
+      },
+    ]);
+    expect(titleById.get('snap-1')).toBe('Snapshot Title');
   });
 
   it('buildTitleById merges normalized over ingest', () => {

@@ -2,8 +2,8 @@
  * 与后端 schema、API 响应字段对齐的类型（前端独立维护，不跨包 import）。
  * DashboardData 对应一次流水线完成后的三件套。
  *
- * GET /api/structured 经后端 enrich：`topics`、`sentiment` 为中文展示值；
- * `sentimentKey` 供样式；`title` 为新闻标题。
+ * GET /api/structured 经后端 enrich：`topics`、`sentiment`、`eventTypeLabel` 为中文展示值；
+ * `sentimentKey`、`eventType` 供筛选与样式；`title` 为新闻标题。
  */
 export type NewsReference = {
   title: string;
@@ -29,6 +29,8 @@ export type StructuredNewsItem = {
     | 'research'
     | 'opinion'
     | 'other';
+  /** 中文事件类型（API enrich 后，与图表 label 一致） */
+  eventTypeLabel: string;
   oneLineSummary: string;
   keyClaims: string[];
   confidence: number;

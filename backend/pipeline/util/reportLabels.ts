@@ -6,11 +6,14 @@
  *   - relatedNewsIds / evidenceNewsIds 由 analyze 产出，此处映射为标题
  *   - 过滤形如 rss-/hn- 的内部 id，避免 Dashboard 展示脏数据
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { z } from 'zod';
 import { ingestAll } from '../steps/01-ingest.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 import {
   EventTypeEnum,
+  NormalizedNewsItemSchema,
   SentimentEnum,
   TopicEnum,
   type NormalizedNewsItem,
@@ -92,17 +95,67 @@ export function resolveOriginalTitle(
   return ORIGINAL_TITLE_MISSING;
 }
 
-/** 由全量 raw 构建 id→标题；可叠加当次 normalized 覆盖 */
+/** 读取当次 run 落盘的 ingest 快照（避免 API 用「当前 raw」解析历史 run） */
+export function loadNormalizedSnapshot(
+  runDir: string,
+): NormalizedNewsItem[] | undefined {
+  const path = join(runDir, 'normalized.json');
+  if (!existsSync(path)) return undefined;
+  const doc = JSON.parse(readFileSync(path, 'utf-8')) as {
+    items?: unknown[];
+  };
+  return (doc.items ?? []).map((item) => NormalizedNewsItemSchema.parse(item));
+}
+
+/** 由全量 raw 构建 id→标题；当次 run 的 normalized 快照优先覆盖 */
 export function buildTitleById(
   normalized?: NormalizedNewsItem[],
 ): Map<string, string> {
-  const map = new Map(ingestAll().map((n) => [n.id, n.title]));
+  const map = new Map<string, string>();
   if (normalized) {
     for (const n of normalized) {
       map.set(n.id, n.title);
     }
   }
+  for (const n of ingestAll()) {
+    if (!map.has(n.id)) map.set(n.id, n.title);
+  }
   return map;
+}
+
+type StructuredTitleSource = {
+  id: string;
+  title?: string;
+  url?: string;
+  oneLineSummary?: string;
+};
+
+/** 为指定 run 构建标题/链接映射：优先 normalized 快照 + structured 落盘 */
+export function buildEvidenceMapsForRun(
+  runDir: string,
+  structuredItems: StructuredTitleSource[],
+): { titleById: Map<string, string>; urlById: Map<string, string> } {
+  const normalized = loadNormalizedSnapshot(runDir);
+  const titleById = mergeStructuredTitles(
+    buildTitleById(normalized),
+    structuredItems,
+  );
+  const urlById = mergeStructuredUrls(
+    buildUrlById(normalized),
+    structuredItems,
+  );
+  return { titleById, urlById };
+}
+
+/** 写回 structured 时解析标题：不落盘占位文案，尽量保留已有 title */
+export function resolveStructuredDiskTitle(
+  item: StructuredNewsItem & { title?: string },
+  titleById: Map<string, string>,
+): string | undefined {
+  const resolved = resolveOriginalTitle(item, titleById);
+  if (resolved !== ORIGINAL_TITLE_MISSING) return resolved;
+  const fromDisk = item.title?.trim();
+  return fromDisk || undefined;
 }
 
 /** 由全量 raw 构建 id→原文链接；可叠加当次 normalized 覆盖 */
@@ -222,13 +275,15 @@ export function newsRefsForNewsIds(
 
 export type StructuredNewsItemView = Omit<
   StructuredNewsItem,
-  'topics' | 'sentiment' | 'url'
+  'topics' | 'sentiment' | 'url' | 'eventType'
 > & {
   title: string;
   sourceUrl?: string;
   topics: string[];
   sentiment: string;
   sentimentKey: z.infer<typeof SentimentEnum>;
+  eventType: z.infer<typeof EventTypeEnum>;
+  eventTypeLabel: string;
 };
 
 function resolveSourceUrl(
@@ -250,7 +305,7 @@ export function enrichStructuredItem(
   const sentimentKey = SentimentEnum.parse(item.sentiment);
   const sourceUrl = resolveSourceUrl(item, urlById);
 
-  const { url: _url, sentiment, topics, ...rest } = item;
+  const { url: _url, sentiment, topics, eventType, ...rest } = item;
 
   return {
     ...rest,
@@ -259,6 +314,8 @@ export function enrichStructuredItem(
     topics: topics.map((t) => labelTopic(t)),
     sentiment: labelSentiment(sentimentKey),
     sentimentKey,
+    eventType,
+    eventTypeLabel: labelEventType(eventType),
   };
 }
 

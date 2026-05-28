@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   formatStructuredExtractProgress,
   getPipelineStepInfo,
-  getSectionPlaceholderCopy,
+  getReportTabDisabledHint,
+  getStructuredPlaceholderCopy,
   PIPELINE_STEP_COUNT,
 } from '../../../../src/features/scenarios/daily-ai-insight/runStatusDisplay';
 import type { RunStatusResponse } from '../../../../src/features/scenarios/daily-ai-insight/types';
@@ -32,14 +33,18 @@ describe('runStatusDisplay', () => {
     expect(formatStructuredExtractProgress(status)).toBeNull();
   });
 
-  it('getSectionPlaceholderCopy uses pending before analyze for charts', () => {
-    const ctx = { progressPhase: 'extract' as const };
-    expect(getSectionPlaceholderCopy('charts', ctx).tone).toBe('pending');
-    expect(getSectionPlaceholderCopy('charts', ctx).message).toContain('等待');
+  it('getReportTabDisabledHint reflects pipeline phase', () => {
+    expect(
+      getReportTabDisabledHint({ hasReport: false, progressPhase: 'extract' }),
+    ).toContain('等待聚合分析');
+    expect(
+      getReportTabDisabledHint({ hasReport: false, progressPhase: 'analyze' }),
+    ).toContain('正在聚合分析');
+    expect(getReportTabDisabledHint({ hasReport: true })).toBeUndefined();
   });
 
-  it('getSectionPlaceholderCopy puts extract hint in structured section', () => {
-    const copy = getSectionPlaceholderCopy('structured', {
+  it('getStructuredPlaceholderCopy puts extract hint in structured section', () => {
+    const copy = getStructuredPlaceholderCopy({
       extractProgressHint: '结构化抽取 · 已处理 1/10 条',
     });
     expect(copy.progressHint).toBe('结构化抽取 · 已处理 1/10 条');

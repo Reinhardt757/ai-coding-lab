@@ -4,10 +4,10 @@
 
 面向「单条新闻可检索、可聚合」的结构化抽取，而非整段摘要：
 
-- `title`（可选落盘）：**原文标题**，来自 ingest/RSS；由 pipeline 写入，**不得**用大模型 `oneLineSummary` 顶替
+- `title`（可选落盘）：**原文标题**，来自 ingest/RSS；由 pipeline 写入，**不得**用大模型 `oneLineSummary` 顶替；同 run 另有 `normalized.json` 快照供 API 解析
 - `url`（可选落盘）：**原文链接**；API 输出字段名为 `sourceUrl`
 - `oneLineSummary`：**大模型单行摘要**（展示为「描述」）
-- `topics` / `eventType`：便于图表统计（话题分布、事件类型分布）与筛选；情感仅用于列表卡片
+- `topics` / `eventType`：便于图表统计（话题分布、事件类型分布）与筛选；API 另返回 `eventTypeLabel`（中文）；情感仅用于列表卡片
 - `entities` / `keyClaims`：保留可验证的事实点
 - `sentiment` / `confidence`：支持图表与风险判断
 

@@ -14,6 +14,7 @@ vi.mock('@tanstack/react-virtual', () => ({
         size: ROW_HEIGHT_PX,
         key: index,
       })),
+    scrollToIndex: vi.fn(),
   }),
 }));
 
@@ -21,17 +22,18 @@ describe('StructuredList', () => {
   it('renders title, summary and Chinese topic/sentiment labels', () => {
     render(
       <StructuredList
-        itemCount={1}
+        totalCount={1}
         items={[
-            {
-              id: 'news-1',
-              title: 'Sample News Title',
-              sourceUrl: 'https://example.com/article',
-              topics: ['大模型'],
+          {
+            id: 'news-1',
+            title: 'Sample News Title',
+            sourceUrl: 'https://example.com/article',
+            topics: ['大模型'],
             entities: ['OpenAI'],
             sentiment: '正面',
             sentimentKey: 'positive',
             eventType: 'release',
+            eventTypeLabel: '发布',
             oneLineSummary: '测试结构化摘要展示',
             keyClaims: ['claim'],
             confidence: 0.9,

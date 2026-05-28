@@ -85,6 +85,10 @@ export async function runPipeline(
 
   // ── 2. ingest：读 raw、去 HTML、截断正文 → NormalizedNewsItem[] ────
   const normalized = ingestAll(opts.limit);
+  writeFileSync(
+    join(runDir, 'normalized.json'),
+    JSON.stringify({ items: normalized }, null, 2),
+  );
   const total = normalized.length;
   let extractDone = 0;
   const structured: StructuredNewsItem[] = [];

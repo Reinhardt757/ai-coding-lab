@@ -29,7 +29,7 @@ describe('App shell (integration)', () => {
     await waitFor(
       () => {
         expect(screen.getByText(/AI 舆情日报/)).toBeInTheDocument();
-        expect(screen.getByText(/结构化结果/)).toBeInTheDocument();
+        expect(screen.getByRole('tab', { name: '结构化结果' })).toBeInTheDocument();
       },
       { timeout: 15_000 },
     );

@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DailyAiInsightScenario } from '../../../../src/features/scenarios/daily-ai-insight/DailyAiInsightScenario';
 import type { RunStatusResponse } from '../../../../src/features/scenarios/daily-ai-insight/types';
@@ -13,10 +14,14 @@ vi.mock(
   }),
 );
 
+vi.mock('echarts-for-react', () => ({
+  default: () => <div data-testid="mock-echart" />,
+}));
+
 const emptyReport = {
   runId: 'r1',
   generatedAt: '',
-  hotspots: [],
+  hotspots: [{ title: 'H', summary: 'S', relatedNews: [] }],
   deepDives: [],
   trends: [],
   risksOrOpportunities: [],
@@ -28,7 +33,7 @@ describe('DailyAiInsightScenario polling UI', () => {
     runProgressiveDashboard.mockReset();
   });
 
-  it('shows extract progress inside structured section', async () => {
+  it('shows tabs, extract progress, and disabled report tab until report ready', async () => {
     runProgressiveDashboard.mockImplementation(
       async (opts?: {
         onRunStatus?: (s: RunStatusResponse) => void;
@@ -51,6 +56,7 @@ describe('DailyAiInsightScenario polling UI', () => {
               sentiment: '中性',
               sentimentKey: 'neutral',
               eventType: 'other',
+              eventTypeLabel: '其他',
               oneLineSummary: '摘要',
               keyClaims: [],
               confidence: 0.9,
@@ -58,9 +64,19 @@ describe('DailyAiInsightScenario polling UI', () => {
           ],
           meta: { runId: 'r1', itemCount: 1, generatedAt: '' },
         });
-        opts?.onRunStatus?.({ status: 'done', runId: 'r1' });
-        opts?.onCharts?.({ topicDistribution: [], eventTypeDistribution: [] });
+        opts?.onCharts?.({
+          topicDistribution: [{ label: '产品', count: 1 }],
+          eventTypeDistribution: [],
+        });
+
+        await new Promise((r) => setTimeout(r, 80));
+
+        opts?.onRunStatus?.({
+          status: 'running',
+          progress: { phase: 'analyze', current: 1, total: 1 },
+        });
         opts?.onReport?.(emptyReport);
+        opts?.onRunStatus?.({ status: 'done', runId: 'r1' });
         return { runId: 'r1', finalStatus: { status: 'done', runId: 'r1' } };
       },
     );
@@ -71,16 +87,32 @@ describe('DailyAiInsightScenario polling UI', () => {
       expect(
         screen.getByText(/结构化抽取 · 已处理 2\/10 条/),
       ).toBeInTheDocument();
-      expect(screen.queryByText(/共 2 步/)).not.toBeInTheDocument();
-      expect(screen.queryByText(/状态：进行中/)).not.toBeInTheDocument();
     });
 
     await waitFor(() => {
+      expect(screen.getByRole('tab', { name: '结构化结果' })).toBeInTheDocument();
       expect(screen.getByText(/结构化结果（1 条）/)).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: '分析日报' })).toBeDisabled();
     });
 
+    expect(
+      screen.queryByText(/等待结构化抽取完成后生成/),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/等待聚合分析开始后生成/),
+    ).not.toBeInTheDocument();
+
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 2, name: '分析日报' })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: '分析日报' })).not.toBeDisabled();
+    });
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('tab', { name: '分析日报' }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('今日 AI 领域主要热点'),
+      ).toBeInTheDocument();
     });
   });
 });

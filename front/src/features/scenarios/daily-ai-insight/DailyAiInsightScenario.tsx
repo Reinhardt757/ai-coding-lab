@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   runProgressiveDashboard,
   type ProgressiveDashboardCallbacks,
@@ -10,22 +10,31 @@ import type {
   RunStatusResponse,
 } from './types';
 import {
+  filterStructuredByChart,
+  type ChartListFilter,
+} from './filterStructuredByChart';
+import {
   formatStructuredExtractProgress,
-  getSectionPlaceholderCopy,
+  getReportTabDisabledHint,
+  getStructuredPlaceholderCopy,
 } from './runStatusDisplay';
 import { StructuredList } from './StructuredList/StructuredList';
 import { ChartsSection } from './ChartsSection/ChartsSection';
 import { ReportSection } from './ReportSection/ReportSection';
 import { SectionPlaceholder } from './SectionPlaceholder/SectionPlaceholder';
+import { InsightTabs, type InsightTabId } from './InsightTabs/InsightTabs';
 import './DailyAiInsightScenario.css';
+import './InsightTabs/InsightTabs.css';
 import './StructuredList/StructuredList.css';
+import './ChartsSection/ChartsSection.css';
+import './ReportCard/ReportCard.css';
 
-/** 页面态：与后端 runState + 各区块独立加载对应 */
 type ViewState = 'loading' | 'running' | 'ready' | 'error';
 
-/** Daily AI Insight 场景根组件：渐进拉取三件套、独立轮询 */
 export function DailyAiInsightScenario() {
   const [viewState, setViewState] = useState<ViewState>('loading');
+  const [activeTab, setActiveTab] = useState<InsightTabId>('structured');
+  const [chartFilter, setChartFilter] = useState<ChartListFilter | null>(null);
   const [structured, setStructured] = useState<
     DashboardData['structured'] | null
   >(null);
@@ -88,6 +97,8 @@ export function DailyAiInsightScenario() {
       setStructured(null);
       setCharts(null);
       setReport(null);
+      setChartFilter(null);
+      setActiveTab('structured');
       setProgressPhase(undefined);
       setExtractProgressHint(null);
 
@@ -147,18 +158,20 @@ export function DailyAiInsightScenario() {
     viewState === 'ready' ||
     structured !== null;
 
-  const placeholderCtx = {
-    progressPhase,
-    hasStructured: structured !== null,
+  const structuredPlaceholder = getStructuredPlaceholderCopy({
     isInitialLoading: viewState === 'loading',
     extractProgressHint,
-  };
-  const structuredPlaceholder = getSectionPlaceholderCopy(
-    'structured',
-    placeholderCtx,
-  );
-  const chartsPlaceholder = getSectionPlaceholderCopy('charts', placeholderCtx);
-  const reportPlaceholder = getSectionPlaceholderCopy('report', placeholderCtx);
+  });
+
+  const reportTabHint = getReportTabDisabledHint({
+    hasReport: report !== null,
+    progressPhase,
+  });
+
+  const filteredItems = useMemo(() => {
+    if (!structured) return [];
+    return filterStructuredByChart(structured.items, chartFilter);
+  }, [structured, chartFilter]);
 
   return (
     <div
@@ -198,37 +211,64 @@ export function DailyAiInsightScenario() {
 
       {showDashboard && (
         <div className="daily-insight__layout">
-          {structured ? (
-            <StructuredList
-              items={structured.items}
-              itemCount={structured.meta.itemCount}
-            />
-          ) : (
-            <SectionPlaceholder
-              title="结构化结果"
-              message={structuredPlaceholder.message}
-              progressHint={structuredPlaceholder.progressHint}
-              tone={structuredPlaceholder.tone}
-            />
+          <InsightTabs
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            tabs={[
+              { id: 'structured', label: '结构化结果' },
+              {
+                id: 'report',
+                label: '分析日报',
+                disabled: report === null,
+                title: reportTabHint,
+              },
+            ]}
+          />
+
+          {activeTab === 'structured' && (
+            <div
+              id="daily-insight-panel-structured"
+              role="tabpanel"
+              aria-labelledby="daily-insight-tab-structured"
+              className="daily-insight__tab-panel"
+            >
+              {charts ? (
+                <ChartsSection
+                  charts={charts}
+                  activeFilter={chartFilter}
+                  onFilterChange={setChartFilter}
+                />
+              ) : null}
+              {structured ? (
+                <StructuredList
+                  items={filteredItems}
+                  totalCount={structured.meta.itemCount}
+                  filterLabel={chartFilter?.label}
+                  onClearFilter={
+                    chartFilter ? () => setChartFilter(null) : undefined
+                  }
+                />
+              ) : (
+                <SectionPlaceholder
+                  title="结构化结果"
+                  message={structuredPlaceholder.message}
+                  progressHint={structuredPlaceholder.progressHint}
+                  tone={structuredPlaceholder.tone}
+                />
+              )}
+            </div>
           )}
-          {charts ? (
-            <ChartsSection charts={charts} />
-          ) : (
-            <SectionPlaceholder
-              title="话题与事件类型"
-              message={chartsPlaceholder.message}
-              tone={chartsPlaceholder.tone}
-            />
-          )}
-          {report ? (
-            <ReportSection report={report} />
-          ) : (
-            <SectionPlaceholder
-              title="分析日报"
-              message={reportPlaceholder.message}
-              tone={reportPlaceholder.tone}
-            />
-          )}
+
+          {activeTab === 'report' && report ? (
+            <div
+              id="daily-insight-panel-report"
+              role="tabpanel"
+              aria-labelledby="daily-insight-tab-report"
+              className="daily-insight__tab-panel"
+            >
+              <ReportSection report={report} />
+            </div>
+          ) : null}
         </div>
       )}
     </div>

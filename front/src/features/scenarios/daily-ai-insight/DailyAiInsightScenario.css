@@ -1,5 +1,5 @@
 .daily-insight {
-  max-width: 960px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 0.5rem 2rem;
 }
@@ -63,5 +63,18 @@
 .daily-insight__layout {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+}
+
+.daily-insight__tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.daily-insight__btn--ghost {
+  border: none;
+  background: transparent;
+  color: #1a73e8;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
 }

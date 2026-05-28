@@ -6,7 +6,7 @@ import type {
 } from '../types';
 
 const API_BASE = (import.meta.env.VITE_DAILY_API_BASE ?? '').replace(/\/$/, '');
-const POLL_MS = 2000;
+const POLL_MS = 1000;
 const RUN_ID_STORAGE_KEY = 'dailyInsightRunId';
 
 function apiUrl(path: string): string {

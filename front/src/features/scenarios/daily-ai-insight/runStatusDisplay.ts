@@ -33,7 +33,7 @@ export function getPipelineStepInfo(
   };
 }
 
-/** extract 阶段：结构化区块标题下的进度行（无「状态」「第 n 步」前缀） */
+/** extract 阶段：结构化区块标题下的进度行 */
 export function formatStructuredExtractProgress(
   status: RunStatusResponse,
 ): string | null {
@@ -46,70 +46,49 @@ export function formatStructuredExtractProgress(
   return '结构化抽取 · 准备中…';
 }
 
-export type PlaceholderSection = 'structured' | 'charts' | 'report';
-
 export type SectionPlaceholderCopy = {
   message: string;
-  /** 结构化区标题下进度行（与 message 二选一或并存） */
   progressHint?: string;
   tone: 'pending' | 'loading';
 };
 
-export type SectionPlaceholderContext = {
-  progressPhase?: 'extract' | 'analyze';
-  hasStructured?: boolean;
-  /** 冷启动只读拉取 */
+export type StructuredPlaceholderContext = {
   isInitialLoading?: boolean;
-  /** 来自 formatStructuredExtractProgress */
   extractProgressHint?: string | null;
 };
 
-/** 各区块占位文案：与 progress.phase 对齐 */
-export function getSectionPlaceholderCopy(
-  section: PlaceholderSection,
-  ctx: SectionPlaceholderContext,
+/** 结构化 Tab 内列表未就绪时的占位文案 */
+export function getStructuredPlaceholderCopy(
+  ctx: StructuredPlaceholderContext,
 ): SectionPlaceholderCopy {
-  const onAnalyzeStep = ctx.progressPhase === 'analyze';
-  const extractComplete = onAnalyzeStep || ctx.hasStructured === true;
-
-  if (section === 'structured') {
-    if (ctx.extractProgressHint) {
-      return {
-        progressHint: ctx.extractProgressHint,
-        message: '完成后将自动显示列表…',
-        tone: 'loading',
-      };
-    }
-    if (ctx.isInitialLoading) {
-      return { message: '正在加载结果…', tone: 'loading' };
-    }
-    return { message: '结构化抽取 · 准备中…', tone: 'loading' };
-  }
-  if (section === 'charts') {
-    if (!extractComplete) {
-      return {
-        message: '等待结构化抽取完成后生成…',
-        tone: 'pending',
-      };
-    }
+  if (ctx.extractProgressHint) {
     return {
-      message: '正在统计话题与事件类型…',
+      progressHint: ctx.extractProgressHint,
+      message: '完成后将自动显示列表…',
       tone: 'loading',
     };
   }
-  if (!onAnalyzeStep) {
-    return {
-      message: '等待聚合分析开始后生成…',
-      tone: 'pending',
-    };
+  if (ctx.isInitialLoading) {
+    return { message: '正在加载结果…', tone: 'loading' };
   }
-  return {
-    message: '正在聚合分析并生成日报…',
-    tone: 'loading',
-  };
+  return { message: '结构化抽取 · 准备中…', tone: 'loading' };
 }
 
-/** 失败等需全局提示时（无顶栏步骤条） */
+export type ReportTabHintContext = {
+  hasReport: boolean;
+  progressPhase?: 'extract' | 'analyze';
+};
+
+/** 分析日报 Tab：未就绪时 disabled + title 提示文案 */
+export function getReportTabDisabledHint(ctx: ReportTabHintContext): string | undefined {
+  if (ctx.hasReport) return undefined;
+  if (ctx.progressPhase === 'analyze') {
+    return '正在聚合分析并生成日报…';
+  }
+  return '等待聚合分析开始后生成分析日报';
+}
+
+/** 失败等需全局提示时 */
 export function formatRunStatusDisplay(status: RunStatusResponse): string {
   if (status.status === 'failed') {
     return status.error ? `生成失败：${status.error}` : '生成失败';

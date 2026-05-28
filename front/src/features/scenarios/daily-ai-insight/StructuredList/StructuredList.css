@@ -1,3 +1,25 @@
+.daily-insight__structured-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.daily-insight__structured-filter {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #1a73e8;
+}
+
+.daily-insight__structured-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #666;
+  margin: 0;
+}
+
 .daily-insight__structured-scroll {
   height: min(420px, 55vh);
   overflow: auto;
