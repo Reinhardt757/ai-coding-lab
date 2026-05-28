@@ -3,7 +3,7 @@
 ## 流水线（[`pipeline/index.ts`](../pipeline/index.ts) · `runPipeline`）
 
 0. **fetch**（抓取，默认开启）— 从多源 RSS/API 拉新闻，写入 `data/raw/news_raw.json`（见 [data/raw/DATA_SOURCES.md](../data/raw/DATA_SOURCES.md)）  
-1. **ingest**（入库清洗）— 读 raw，去 HTML、截断正文至 `INGEST_MAX_CHARS`，得到逐条可送模型的标准形态  
+1. **ingest**（入库清洗）— 读 raw，去 HTML、截断正文至 `INGEST_MAX_CHARS`；对非量子位/arXiv 专源再按**标题优先** + 正文做 AI 关键词过滤（与 `fetch_news.py` 一致），得到逐条可送 extract 的形态  
 2. **extract**（单条抽取）— 每条新闻调 1 次 DeepSeek，产出话题/情感/摘要等 JSON  
 3. **validate**（校验）— 用 Zod 对照 `StructuredNewsItem` 检查字段是否合法；不通过则再调 1 次 extract，仍失败则记入 `logs/<runId>/llm/extract-failed-*.json`，不参与后续 analyze  
 4. **writeStructured**（写结构化结果）— 校验通过的条目合并为 `logs/<runId>/structured.json`  

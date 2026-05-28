@@ -1,6 +1,19 @@
+/**
+ * ingest 阶段：读取 raw 新闻并规范化为送 extract 的形态。
+ *
+ * 输入：data/raw/news_raw.json（由 fetch_news.py 生成）
+ * 输出：NormalizedNewsItem[]（含 contentTruncated，不含 HTML）
+ *
+ * 正文选择策略：摘要 ≥200 字时优先用 summary，否则 content → summary → title，
+ * 以减少 token 且摘要通常已去噪（见 docs/ai-usage）。
+ *
+ * 过滤：对非「专源」条目按标题（优先）+ 正文做 AI 关键词过滤，与 fetch_news.py 一致，
+ * 避免非 AI 条目进入 extract（抓取漏网或旧 raw 数据）。
+ */
 import { readFileSync, existsSync } from 'node:fs';
 import { CONFIG, PATHS } from '../config.js';
 import { RawNewsItemSchema, type NormalizedNewsItem } from '../../schema/news-item.js';
+import { isAiRelated, shouldSkipIngestAiFilter } from '../util/isAiRelated.js';
 import { stripHtml } from '../util/stripHtml.js';
 
 type RawFile = {
@@ -9,7 +22,8 @@ type RawFile = {
 
 /**
  * 读取 raw 新闻并截断正文。
- * 默认读 `data/raw/news_raw.json`（须先 fetch）；单测可传入 fixture 路径。
+ * @param limit 可选条数上限（pipeline opts.limit / 调试）
+ * @param rawFilePath 默认 PATHS.rawNewsPath；单测可传入 fixture 路径
  */
 export function ingestAll(
   limit?: number,
@@ -30,16 +44,23 @@ export function ingestAll(
 
     const summary = item.summary?.trim() ?? '';
     const contentRaw = item.content?.trim() ?? '';
-    // 长摘要优先：减少 extract token，且摘要往往已去噪（见 docs/ai-usage 调用优化）
     const bodySource =
       summary.length >= 200 ? summary : contentRaw || summary || title;
     const cleaned = stripHtml(bodySource);
     const contentTruncated = cleaned.slice(0, CONFIG.ingestMaxChars);
+    const source = item.source ?? 'unknown';
+
+    if (
+      !shouldSkipIngestAiFilter(source) &&
+      !isAiRelated(title, contentTruncated)
+    ) {
+      continue;
+    }
 
     normalized.push({
       id: item.id,
       title,
-      source: item.source ?? 'unknown',
+      source,
       publishedAt: item.published_at ?? new Date().toISOString(),
       url: item.url,
       language: item.language,
@@ -51,7 +72,7 @@ export function ingestAll(
   return dedupeById(sliced);
 }
 
-/** 按 id 去重，保留首次出现顺序（raw 源可能重复抓取） */
+/** 按 id 去重，保留首次出现顺序（多源抓取可能重复同一 id） */
 function dedupeById(items: NormalizedNewsItem[]): NormalizedNewsItem[] {
   const seen = new Set<string>();
   return items.filter((item) => {

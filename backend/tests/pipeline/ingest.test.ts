@@ -23,4 +23,18 @@ describe('ingestAll', () => {
     const items = ingestAll(3, fixtureRawNews);
     expect(items).toHaveLength(3);
   });
+
+  it('drops non-AI items that slipped into raw', () => {
+    const items = ingestAll(undefined, fixtureRawNews);
+    for (const item of items) {
+      const haystack = `${item.title} ${item.contentTruncated}`.toLowerCase();
+      const isQbitai = item.source === '量子位';
+      const isArxiv = /arxiv/i.test(item.source);
+      if (!isQbitai && !isArxiv) {
+        expect(haystack).toMatch(
+          /\b(ai|llm|gpt|openai|agent|大模型|人工智能|机器学习)\b/,
+        );
+      }
+    }
+  });
 });
