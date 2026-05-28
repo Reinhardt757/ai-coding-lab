@@ -16,6 +16,13 @@ blob-report
 # 本地笔试题说明（不纳入仓库）
 AI应用笔试题.md
 
+# Python
+__pycache__/
+*.py[cod]
+
+# Cursor 本地计划（不纳入仓库）
+.cursor/plans/
+
 # Daily AI Insight 后端
 backend/.env
 backend/logs/*
