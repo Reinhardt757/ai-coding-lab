@@ -22,7 +22,14 @@ const emptyReport = {
   runId: 'r1',
   generatedAt: '',
   hotspots: [{ title: 'H', summary: 'S', relatedNews: [] }],
-  deepDives: [],
+  deepDives: [
+    {
+      title: 'H',
+      background: '背景',
+      impactAnalysis: '影响',
+      relatedNews: [],
+    },
+  ],
   trends: [],
   risksOrOpportunities: [],
   risksEmpty: true,

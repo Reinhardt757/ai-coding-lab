@@ -8,6 +8,7 @@ import type { AnalysisResult } from '../../schema/analysis-result.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 import {
   labelEventType,
+  labelSentiment,
   labelTopic,
   type ChartsOutput,
 } from '../util/reportLabels.js';
@@ -20,6 +21,7 @@ export function buildCharts(
 ): ChartsOutput {
   const topicMap: Record<string, number> = {};
   const eventTypeMap: Record<string, number> = {};
+  const sentimentMap: Record<string, number> = {};
 
   for (const item of structured) {
     for (const t of item.topics) {
@@ -27,6 +29,7 @@ export function buildCharts(
     }
     eventTypeMap[item.eventType] =
       (eventTypeMap[item.eventType] ?? 0) + 1;
+    sentimentMap[item.sentiment] = (sentimentMap[item.sentiment] ?? 0) + 1;
   }
 
   return {
@@ -36,7 +39,10 @@ export function buildCharts(
     eventTypeDistribution: Object.entries(eventTypeMap)
       .map(([key, count]) => ({ label: labelEventType(key), count }))
       .sort((a, b) => b.count - a.count),
-    // 当前 structured 未落盘 source 字段；用条数作展示占位
+    sentimentBreakdown: Object.entries(sentimentMap).map(([key, count]) => ({
+      label: labelSentiment(key),
+      count,
+    })),
     sourceCount: structured.length,
   };
 }

@@ -7,10 +7,34 @@
       "impactLevel": "high"
     }
   ],
+  "deepDives": [
+    {
+      "title": "测试热点",
+      "background": "这是单测用的背景段落，说明事件发生的行业语境与前置条件，长度满足 schema 校验。",
+      "impactAnalysis": "这是单测用的影响分析段落，描述对产业链、竞争格局或监管环境的潜在影响，长度满足校验。",
+      "relatedNewsIds": ["news-test-1"],
+      "impactLevel": "high"
+    }
+  ],
   "trends": [
     {
       "dimension": "technology",
       "insight": "测试趋势洞察",
+      "evidenceNewsIds": ["news-test-1"]
+    },
+    {
+      "dimension": "application",
+      "insight": "应用侧测试洞察",
+      "evidenceNewsIds": ["news-test-1"]
+    },
+    {
+      "dimension": "policy",
+      "insight": "政策侧测试洞察",
+      "evidenceNewsIds": ["news-test-1"]
+    },
+    {
+      "dimension": "capital",
+      "insight": "资本侧测试洞察",
       "evidenceNewsIds": ["news-test-1"]
     }
   ],

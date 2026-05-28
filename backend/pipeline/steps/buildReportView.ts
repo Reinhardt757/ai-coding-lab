@@ -1,10 +1,8 @@
 /**
- * 将 AnalysisResult 转为前端日报四节的结构化 JSON（ReportView）。
- *
- * 与 renderReport（report.md）内容同源，但输出 JSON 供 GET /api/report；
- * 证据链字段（relatedNews、evidenceNews）为标题 + 可选 sourceUrl。
+ * 将 AnalysisResult + structured 转为前端日报 ReportView。
  */
 import type { AnalysisResult } from '../../schema/analysis-result.js';
+import type { StructuredNewsItem } from '../../schema/news-item.js';
 import {
   type ReportView,
   ReportViewSchema,
@@ -14,9 +12,55 @@ import {
   newsRefsForNewsIds,
   RISK_TYPE_LABEL,
 } from '../util/reportLabels.js';
+import { resolveImpactLevel } from '../util/impactLevel.js';
+
+const DEEP_DIVE_FALLBACK_IMPACT =
+  '（本期未生成独立影响分析，请重新运行流水线以获取完整深度报告。）';
+
+type HotspotSlice = AnalysisResult['hotspots'][number];
+
+/** 旧 analysis 无 deepDives 时，从热点 summary 回退 */
+export function resolveReportDeepDives(
+  analysis: AnalysisResult,
+  hotspots: HotspotSlice[],
+  structured: StructuredNewsItem[],
+  titleById: Map<string, string>,
+  urlById: Map<string, string>,
+): ReportView['deepDives'] {
+  if (analysis.deepDives?.length) {
+    return analysis.deepDives.slice(0, 5).map((d) => ({
+      title: d.title,
+      background: d.background,
+      impactAnalysis: d.impactAnalysis,
+      relatedNews: newsRefsForNewsIds(
+        d.relatedNewsIds,
+        titleById,
+        urlById,
+      ),
+      impactLevel: resolveImpactLevel(
+        d.impactLevel,
+        d.relatedNewsIds,
+        structured,
+      ),
+    }));
+  }
+
+  return hotspots.map((h) => ({
+    title: h.title,
+    background: h.summary,
+    impactAnalysis: DEEP_DIVE_FALLBACK_IMPACT,
+    relatedNews: newsRefsForNewsIds(h.relatedNewsIds, titleById, urlById),
+    impactLevel: resolveImpactLevel(
+      h.impactLevel,
+      h.relatedNewsIds,
+      structured,
+    ),
+  }));
+}
 
 export function buildReportView(
   analysis: AnalysisResult,
+  structured: StructuredNewsItem[],
   titleById: Map<string, string>,
   urlById: Map<string, string>,
   runId: string,
@@ -31,13 +75,19 @@ export function buildReportView(
       title: h.title,
       summary: h.summary,
       relatedNews: newsRefsForNewsIds(h.relatedNewsIds, titleById, urlById),
-      impactLevel: h.impactLevel,
+      impactLevel: resolveImpactLevel(
+        h.impactLevel,
+        h.relatedNewsIds,
+        structured,
+      ),
     })),
-    deepDives: hotspots.map((h) => ({
-      title: h.title,
-      summary: h.summary,
-      impactLevel: h.impactLevel,
-    })),
+    deepDives: resolveReportDeepDives(
+      analysis,
+      hotspots,
+      structured,
+      titleById,
+      urlById,
+    ),
     trends: analysis.trends.map((t) => ({
       dimension: t.dimension,
       dimensionLabel: DIMENSION_LABEL[t.dimension] ?? t.dimension,

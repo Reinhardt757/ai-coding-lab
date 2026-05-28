@@ -91,6 +91,7 @@ const meta = JSON.parse(readFileSync(join(runDir, 'meta.json'), 'utf-8')) as {
 
 const reportView = buildReportView(
   analysis,
+  items,
   titleById,
   urlById,
   meta.runId,

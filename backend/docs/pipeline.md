@@ -27,7 +27,8 @@
 | `structured.json` | `/api/structured?runId=` | 返回前 `enrichStructuredForApi`（映射优先 `normalized.json` + 落盘 `title`） |
 | `normalized.json` | （仅落盘，API 不直读） | 当次 run 的 ingest 快照，与 `structured` 同 runId 对齐 |
 | `charts.json` | `/api/charts?runId=` | 返回前 `enrichChartsForApi`（中文 `label`，兼容旧英文落盘） |
-| `analysis.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（`relatedNews`/`evidenceNews` 为标题 + 可选 `sourceUrl`） |
+| `analysis.json` + `structured.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（四节文字 + `impactLevel` 规则抬档；不含图表字段） |
+| `charts.json` | `/api/charts?runId=` | 结构化 Tab 图表专用 |
 | `report.json` | （落盘样例） | 与 `/api/report` 同源写入，调试/演示用 |
 | `report.md` | （仅落盘样例，API 不读） | |
 | `meta.json` | `/api/meta`（最新完整 run） | |

@@ -162,11 +162,12 @@ export async function runPipeline(
   writeFileSync(join(runDir, 'charts.json'), JSON.stringify(charts, null, 2));
 
   // ── 7. report：Markdown 样例 + JSON 视图（与 GET /api/report 同源）──
-  const reportMd = renderReport(analysis, titleById);
+  const reportMd = renderReport(analysis, structured, titleById);
   writeFileSync(join(runDir, 'report.md'), reportMd, 'utf-8');
 
   const reportView = buildReportView(
     analysis,
+    structured,
     titleById,
     urlById,
     runId,

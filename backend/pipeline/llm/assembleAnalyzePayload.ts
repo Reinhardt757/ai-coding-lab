@@ -4,7 +4,6 @@
  * 合规约束（笔试要求）：
  *   - 仅包含 structured 字段（oneLineSummary、topics、entities 等）
  *   - 禁止带入 ingest 阶段的 contentTruncated 或原文
- *   - entities 截断至 3 个、title 截断至 120 字符，控制 token
  */
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 
@@ -19,7 +18,9 @@ export type AnalyzePayload = {
     oneLineSummary: string;
     topics: string[];
     sentiment: string;
+    eventType: string;
     entities: string[];
+    keyClaims: string[];
   }[];
 };
 
@@ -48,7 +49,9 @@ export function assembleAnalyzePayload(
       oneLineSummary: item.oneLineSummary,
       topics: item.topics,
       sentiment: item.sentiment,
+      eventType: item.eventType,
       entities: item.entities.slice(0, 3),
+      keyClaims: item.keyClaims.slice(0, 3),
     })),
   };
 }

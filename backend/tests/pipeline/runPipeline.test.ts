@@ -45,14 +45,46 @@ function analyzeJson(newsIds: string[]): string {
         impactLevel: 'high',
       },
     ],
+    deepDives: [
+      {
+        title: 'Test hotspot',
+        background:
+          'Pipeline test background paragraph with enough length for schema validation in automated tests.',
+        impactAnalysis:
+          'Pipeline test impact analysis paragraph describing market and regulatory implications for validation.',
+        relatedNewsIds: [primaryId],
+        impactLevel: 'high',
+      },
+    ],
     trends: [
       {
         dimension: 'technology',
         insight: 'Pipeline test trend insight.',
         evidenceNewsIds: [primaryId],
       },
+      {
+        dimension: 'application',
+        insight: 'Application trend for pipeline test.',
+        evidenceNewsIds: [primaryId],
+      },
+      {
+        dimension: 'policy',
+        insight: 'Policy trend for pipeline test.',
+        evidenceNewsIds: [primaryId],
+      },
+      {
+        dimension: 'capital',
+        insight: 'Capital trend for pipeline test.',
+        evidenceNewsIds: [primaryId],
+      },
     ],
-    risksOrOpportunities: [],
+    risksOrOpportunities: [
+      {
+        type: 'risk',
+        description: 'Pipeline test risk signal.',
+        evidenceNewsIds: [primaryId],
+      },
+    ],
   });
 }
 

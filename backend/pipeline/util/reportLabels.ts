@@ -375,6 +375,7 @@ export type ChartsRow = { label: string; count: number };
 export type ChartsOutput = {
   topicDistribution: ChartsRow[];
   eventTypeDistribution: ChartsRow[];
+  sentimentBreakdown?: ChartsRow[];
   sourceCount?: number;
 };
 
@@ -392,5 +393,9 @@ export function enrichChartsForApi(charts: ChartsOutput): ChartsOutput {
         label: labelEventType(row.label),
       }),
     ),
+    sentimentBreakdown: (charts.sentimentBreakdown ?? []).map((row) => ({
+      ...row,
+      label: labelSentiment(row.label),
+    })),
   };
 }

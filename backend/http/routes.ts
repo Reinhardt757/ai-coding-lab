@@ -103,13 +103,16 @@ app.get('/api/report', (c) => {
   const structuredOnDisk = readJsonFile<{
     items: { id: string; title?: string; url?: string; oneLineSummary?: string }[];
   }>(join(runDir, 'structured.json'));
-  const structuredItems = structuredOnDisk?.items ?? [];
+  const structuredItems = structuredOnDisk?.items.map((raw) =>
+    StructuredNewsItemSchema.parse(raw),
+  ) ?? [];
   const { titleById, urlById } = buildEvidenceMapsForRun(
     runDir,
     structuredItems,
   );
   const report = buildReportView(
     parsed,
+    structuredItems,
     titleById,
     urlById,
     meta.runId ?? runId,

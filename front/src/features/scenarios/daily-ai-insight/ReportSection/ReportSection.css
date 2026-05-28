@@ -1,31 +1,35 @@
-.daily-insight__report-block {
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #e8e8e8;
+.daily-insight__report-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.daily-insight__report-heading {
-  font-size: 1rem;
-  margin: 0 0 0.5rem;
+.daily-insight__report-entry {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  background: #fafafa;
 }
 
-.daily-insight__report-subheading {
+.daily-insight__report-entry-title {
   font-size: 0.95rem;
-  margin: 0.75rem 0 0.25rem;
+  margin: 0 0 0.5rem;
+  color: #1a1a1a;
+}
+
+.daily-insight__report-deep-label {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.875rem;
 }
 
 .daily-insight__report-meta {
   font-size: 0.875rem;
   color: #666;
+  margin-top: 0.5rem;
 }
 
-.daily-insight__report-evidence {
-  color: #666;
-  font-size: 0.875rem;
-}
-
-.daily-insight__report-body p {
+.daily-insight__report-entry p {
   margin: 0.25rem 0;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #333;
 }

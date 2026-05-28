@@ -8,7 +8,7 @@
 ## 组件
 
 - `DailyAiInsightScenario`：mount 调用 `startOrResumeDailyRun`；**双 Tab**（`InsightTabs`）：结构化结果 / 分析日报。
-- `StructuredList` / `ChartsSection`（ECharts）/ `ReportSection`（`ReportCard` 四节）。
+- `StructuredList` / `ChartsSection`（ECharts，可联动列表，仅结构化 Tab）/ `ReportSection`（`ReportCard` 四节纯文本；深度/趋势/风险条目用 `report-entry` 卡片分隔）。
 
 ## API 展示字段（数据处理在后端）
 
@@ -16,7 +16,9 @@
 |------|-------------------|
 | `GET /api/structured` | `title`、`sourceUrl`（可选）、`oneLineSummary`、`topics`（中文）、`sentiment`（中文）、`eventTypeLabel`（中文）；`sentimentKey`、`eventType` 仅筛选/样式 |
 | `GET /api/charts` | `topicDistribution[].label`、`eventTypeDistribution[].label`（中文） |
-| `GET /api/report` | `relatedNews` / `evidenceNews`：`{ title, sourceUrl? }[]`，无 raw id |
+| `GET /api/report` | `hotspots[].summary`；`deepDives[].background` / `impactAnalysis` / `impactLevel`；`trends[].insight`；`relatedNews` / `evidenceNews`：`{ title, sourceUrl? }[]` |
+
+`impactLevel`（高/中/低）：analyze Prompt 约定 + 后端 `resolveImpactLevel`（关联 structured 含 `funding` 话题或融资类 `eventType` 时抬档）。
 
 前端禁止维护枚举→中文映射表；旧 run 由后端 `enrich*` / `mergeStructuredTitles` 在返回前处理。
 
@@ -26,7 +28,7 @@
 |-----------|------|-----|
 | `loading` | 只读拉取已有 run 三件套 | 默认「结构化结果」Tab；列表占位「正在加载…」 |
 | `running` | `POST /api/run` 或恢复 running run | extract 进度在结构化 Tab 占位区；**分析日报 Tab 置灰** + `title` hover 提示 |
-| `ready` | 三件套均已拉取 | 两 Tab 均可切换；结构化 Tab 含图表 + 列表 |
+| `ready` | 三件套均已拉取 | 两 Tab 均可切换；结构化 Tab 含可联动图表 + 列表；日报 Tab 为四节文字报告 |
 
 **轮询间隔**：`POLL_MS = 1000`（status / structured / charts / report 四路并行）。
 

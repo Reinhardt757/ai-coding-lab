@@ -48,5 +48,6 @@ describe('buildCharts', () => {
     );
     expect(releaseCount?.count).toBe(1);
     expect(charts.eventTypeDistribution.length).toBeGreaterThan(0);
+    expect(charts.sentimentBreakdown?.length).toBeGreaterThan(0);
   });
 });

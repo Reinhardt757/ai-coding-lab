@@ -5,7 +5,12 @@
     {
       "title": "AI编程初创公司Cognition估值250亿美元",
       "summary": "Cognition以250亿美元估值融资10亿美元，估值八个月内翻倍，显示AI编程工具市场热度极高。",
-      "relatedNews": [],
+      "relatedNews": [
+        {
+          "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/"
+        }
+      ],
       "impactLevel": "high"
     },
     {
@@ -15,6 +20,10 @@
         {
           "title": "Robinhood now lets your AI agents trade stocks",
           "sourceUrl": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/"
+        },
+        {
+          "title": "Robinhood will let your AI agent trade stocks and make (or lose) lots of money",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/938095/robinhood-ai-agent-stock-trading"
         }
       ],
       "impactLevel": "high"
@@ -49,22 +58,58 @@
   "deepDives": [
     {
       "title": "AI编程初创公司Cognition估值250亿美元",
-      "summary": "Cognition以250亿美元估值融资10亿美元，估值八个月内翻倍，显示AI编程工具市场热度极高。",
+      "background": "Cognition以250亿美元估值融资10亿美元，估值八个月内翻倍，显示AI编程工具市场热度极高。",
+      "impactAnalysis": "（本期未生成独立影响分析，请重新运行流水线以获取完整深度报告。）",
+      "relatedNews": [
+        {
+          "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/"
+        }
+      ],
       "impactLevel": "high"
     },
     {
       "title": "Robinhood允许AI代理自主交易股票",
-      "summary": "Robinhood推出为AI代理开设独立账户的功能，引发对金融自动化与风险控制的讨论。",
+      "background": "Robinhood推出为AI代理开设独立账户的功能，引发对金融自动化与风险控制的讨论。",
+      "impactAnalysis": "（本期未生成独立影响分析，请重新运行流水线以获取完整深度报告。）",
+      "relatedNews": [
+        {
+          "title": "Robinhood now lets your AI agents trade stocks",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/"
+        },
+        {
+          "title": "Robinhood will let your AI agent trade stocks and make (or lose) lots of money",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/938095/robinhood-ai-agent-stock-trading"
+        }
+      ],
       "impactLevel": "high"
     },
     {
       "title": "YouTube加强AI生成内容标签",
-      "summary": "YouTube将AI标签移至更显眼位置，并自动标记AI生成内容，提升透明度。",
+      "background": "YouTube将AI标签移至更显眼位置，并自动标记AI生成内容，提升透明度。",
+      "impactAnalysis": "（本期未生成独立影响分析，请重新运行流水线以获取完整深度报告。）",
+      "relatedNews": [
+        {
+          "title": "YouTube will now automatically label AI videos",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/youtube-will-now-automatically-label-ai-videos/"
+        },
+        {
+          "title": "YouTube is putting AI labels where you’ll actually see them",
+          "sourceUrl": "https://www.theverge.com/streaming/937915/youtube-ai-labels-shorts-automatic-identification-updates"
+        }
+      ],
       "impactLevel": "medium"
     },
     {
       "title": "中国AI人才外流趋势逆转",
-      "summary": "由于政策支持和国内机会，中国正越来越多地留住顶尖AI人才，可能改变全球AI人才格局。",
+      "background": "由于政策支持和国内机会，中国正越来越多地留住顶尖AI人才，可能改变全球AI人才格局。",
+      "impactAnalysis": "（本期未生成独立影响分析，请重新运行流水线以获取完整深度报告。）",
+      "relatedNews": [
+        {
+          "title": "China is increasingly keeping its best AI talent to itself",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/china-is-increasingly-keeping-its-best-ai-talent-to-itself/"
+        }
+      ],
       "impactLevel": "medium"
     }
   ],
@@ -81,6 +126,10 @@
         {
           "title": "DeepSeek陈德里开发自动研究Skill，写一篇论文人类只动脑2小时",
           "sourceUrl": "https://www.qbitai.com/2026/05/425523.html"
+        },
+        {
+          "title": "Show HN: Pluely v0.1.3 – Invisible Open Source AI Assistant with System Audio",
+          "sourceUrl": "https://pluely.com/downloads"
         }
       ]
     },
@@ -90,16 +139,16 @@
       "insight": "AI在垂直领域加速落地：编程（Cognition）、睡眠科技（SOND）、3D场景编辑（VGGT-Edit）等，且模型自我蒸馏方法（Codex）提升效率。",
       "evidenceNews": [
         {
+          "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/"
+        },
+        {
           "title": "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
           "sourceUrl": "https://techcrunch.com/2026/05/27/sond-a-sleep-tech-startup-from-boses-former-head-of-sleep-exits-stealth-with-7m/"
         },
         {
           "title": "5秒完成3D场景编辑，北大&港中文&上海AI Lab搞出VGGT-Edit，120倍加速太炸了",
           "sourceUrl": "https://www.qbitai.com/2026/05/425870.html"
-        },
-        {
-          "title": "Codex自我蒸馏玩法火了！OpenAI员工亲授：复制粘贴就能让AI消灭重复劳动",
-          "sourceUrl": "https://www.qbitai.com/2026/05/425810.html"
         }
       ]
     },
@@ -115,6 +164,10 @@
         {
           "title": "The AI fight brewing inside The New York Times",
           "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/937689/new-york-times-tech-guild-ai-monitoring-performance-union-contract"
+        },
+        {
+          "title": "AI tried to bury this politician — now people have actually heard of him",
+          "sourceUrl": "https://www.theverge.com/policy/937650/ai-alex-bores-openai-anthropic-ny12"
         }
       ]
     },
@@ -123,6 +176,10 @@
       "dimensionLabel": "资本",
       "insight": "AI领域融资活跃，但分化明显：Cognition获10亿美元巨资，而SOND仅700万美元，同时触觉具身等早期项目获天使轮融资。",
       "evidenceNews": [
+        {
+          "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+          "sourceUrl": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/"
+        },
         {
           "title": "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
           "sourceUrl": "https://techcrunch.com/2026/05/27/sond-a-sleep-tech-startup-from-boses-former-head-of-sleep-exits-stealth-with-7m/"
@@ -143,6 +200,10 @@
         {
           "title": "Robinhood now lets your AI agents trade stocks",
           "sourceUrl": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/"
+        },
+        {
+          "title": "Robinhood will let your AI agent trade stocks and make (or lose) lots of money",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/938095/robinhood-ai-agent-stock-trading"
         }
       ]
     },
@@ -150,7 +211,20 @@
       "type": "opportunity",
       "typeLabel": "机会",
       "description": "开源AI工具（如Auditi、Pluely）和本地优先引擎（Context Harness）降低了AI开发门槛，促进创新。",
-      "evidenceNews": []
+      "evidenceNews": [
+        {
+          "title": "Show HN: Context Harness – Local first context engine for AI tools",
+          "sourceUrl": "https://github.com/parallax-labs/context-harness"
+        },
+        {
+          "title": "Show HN: Auditi – open-source LLM tracing and evaluation platform",
+          "sourceUrl": "https://github.com/deduu/auditi"
+        },
+        {
+          "title": "Show HN: Pluely v0.1.3 – Invisible Open Source AI Assistant with System Audio",
+          "sourceUrl": "https://pluely.com/downloads"
+        }
+      ]
     },
     {
       "type": "opportunity",

@@ -58,7 +58,7 @@ export const CONFIG = {
   tempExtract: Number(process.env.LLM_TEMPERATURE_EXTRACT ?? 0.2),
   tempAnalyze: Number(process.env.LLM_TEMPERATURE_ANALYZE ?? 0.4),
   maxTokensExtract: Number(process.env.LLM_MAX_TOKENS_EXTRACT ?? 1200),
-  maxTokensAnalyze: Number(process.env.LLM_MAX_TOKENS_ANALYZE ?? 2500),
+  maxTokensAnalyze: Number(process.env.LLM_MAX_TOKENS_ANALYZE ?? 3800),
   /** 单条送入 extract 的正文上限（字符） */
   ingestMaxChars: Number(process.env.INGEST_MAX_CHARS ?? 2500),
   /** 并行 extract 上限；过大易触发 DeepSeek 429 */

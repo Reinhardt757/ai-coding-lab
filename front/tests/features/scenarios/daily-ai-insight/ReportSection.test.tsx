@@ -18,7 +18,9 @@ const report: ReportView = {
   deepDives: [
     {
       title: '热点一',
-      summary: '深度内容',
+      background: '深度背景段落内容',
+      impactAnalysis: '深度影响分析段落内容',
+      relatedNews: [{ title: '相关新闻' }],
       impactLevel: 'high',
     },
   ],
@@ -35,12 +37,19 @@ const report: ReportView = {
 };
 
 describe('ReportSection', () => {
-  it('renders four report section headings', () => {
+  it('renders four report section headings without overview charts', () => {
     render(<ReportSection report={report} />);
+    expect(screen.queryByText(/今日数据概览/)).not.toBeInTheDocument();
     expect(screen.getByText('今日 AI 领域主要热点')).toBeInTheDocument();
     expect(screen.getByText('重要事件深度总结')).toBeInTheDocument();
     expect(screen.getByText('趋势判断')).toBeInTheDocument();
     expect(screen.getByText('风险与机会提示')).toBeInTheDocument();
+  });
+
+  it('renders entry cards for deep dive and trend', () => {
+    render(<ReportSection report={report} />);
+    expect(screen.getByText('深度背景段落内容')).toBeInTheDocument();
+    expect(document.querySelectorAll('.daily-insight__report-entry').length).toBeGreaterThanOrEqual(2);
   });
 
   it('renders read-original links when sourceUrl is present', () => {

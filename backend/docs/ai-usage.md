@@ -5,7 +5,7 @@
 | 阶段 | 次数 | 输入 | 输出 |
 | ---- | ---- | ---- | ---- |
 | extract | 每条新闻 1 次（失败最多重试 1 次） | 单条标题 + 截断正文 | `StructuredNewsItem` JSON |
-| analyze | 共 1 次 | 全部 structured 摘要 + 统计（**无正文**） | `AnalysisResult` JSON |
+| analyze | 共 1 次 | 全部 structured 摘要 + 统计 + `keyClaims`/`eventType`（**无正文**） | `AnalysisResult` JSON（含 `deepDives` 深度字段） |
 
 ## Prompt
 
@@ -37,6 +37,7 @@ npm run dev   # 启动 API 后 POST /api/run
 | `INGEST_MAX_CHARS` | 2500 |
 | `EXTRACT_CONCURRENCY` | 3 |
 | `LLM_TEMPERATURE_EXTRACT` / `ANALYZE` | 0.2 / 0.4 |
+| `LLM_MAX_TOKENS_ANALYZE` | 3800 |
 | `ENABLE_EXTRACT_CACHE` | 0 |
 
 合规：禁止多条正文合并为一次请求；禁止 analyze 输入含全文 `content`。

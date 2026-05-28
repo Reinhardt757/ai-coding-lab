@@ -55,5 +55,15 @@
       "count": 1
     }
   ],
+  "sentimentBreakdown": [
+    {
+      "label": "正面",
+      "count": 7
+    },
+    {
+      "label": "中性",
+      "count": 13
+    }
+  ],
   "sourceCount": 20
 }

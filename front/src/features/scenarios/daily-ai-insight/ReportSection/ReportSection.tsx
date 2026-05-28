@@ -13,7 +13,7 @@ const IMPACT_LABEL: Record<NonNullable<ReportView['hotspots'][0]['impactLevel']>
   low: '低',
 };
 
-/** 展示 GET /api/report 返回的四节结构化日报（热点 / 深度 / 趋势 / 风险） */
+/** 展示 GET /api/report：四节结构化日报（无附加图表） */
 export function ReportSection({ report }: ReportSectionProps) {
   return (
     <section className="daily-insight__report" aria-label="分析日报">
@@ -31,38 +31,65 @@ export function ReportSection({ report }: ReportSectionProps) {
       </ReportCard>
 
       <ReportCard title="重要事件深度总结">
-        {report.deepDives.map((dive) => (
-          <div key={dive.title} className="daily-insight__report-deep-dive">
-            <h4 className="daily-insight__report-subheading">{dive.title}</h4>
-            <p>{dive.summary}</p>
-            {dive.impactLevel ? (
-              <p className="daily-insight__report-meta">
-                影响程度：{IMPACT_LABEL[dive.impactLevel]}
+        <div className="daily-insight__report-entries">
+          {report.deepDives.map((dive) => (
+            <article
+              key={dive.title}
+              className="daily-insight__report-entry"
+            >
+              <h4 className="daily-insight__report-entry-title">{dive.title}</h4>
+              <p className="daily-insight__report-deep-label">
+                <strong>背景</strong>
               </p>
-            ) : null}
-          </div>
-        ))}
+              <p>{dive.background}</p>
+              <p className="daily-insight__report-deep-label">
+                <strong>影响</strong>
+              </p>
+              <p>{dive.impactAnalysis}</p>
+              <NewsReferenceLinks prefix="相关" items={dive.relatedNews} />
+              {dive.impactLevel ? (
+                <p className="daily-insight__report-meta">
+                  影响程度：{IMPACT_LABEL[dive.impactLevel]}
+                </p>
+              ) : null}
+            </article>
+          ))}
+        </div>
       </ReportCard>
 
       <ReportCard title="趋势判断">
-        {report.trends.map((trend) => (
-          <p key={trend.dimension}>
-            <strong>{trend.dimensionLabel}</strong>：{trend.insight}
-            <NewsReferenceLinks prefix="依据" items={trend.evidenceNews} />
-          </p>
-        ))}
+        <div className="daily-insight__report-entries">
+          {report.trends.map((trend) => (
+            <article
+              key={trend.dimension}
+              className="daily-insight__report-entry"
+            >
+              <p>
+                <strong>{trend.dimensionLabel}</strong>：{trend.insight}
+                <NewsReferenceLinks prefix="依据" items={trend.evidenceNews} />
+              </p>
+            </article>
+          ))}
+        </div>
       </ReportCard>
 
       <ReportCard title="风险与机会提示">
         {report.risksEmpty ? (
           <p>本期暂无显著风险/机会信号</p>
         ) : (
-          report.risksOrOpportunities.map((item, index) => (
-            <p key={`${item.type}-${index}`}>
-              <strong>{item.typeLabel}</strong>：{item.description}
-              <NewsReferenceLinks prefix="依据" items={item.evidenceNews} />
-            </p>
-          ))
+          <div className="daily-insight__report-entries">
+            {report.risksOrOpportunities.map((item, index) => (
+              <article
+                key={`${item.type}-${index}`}
+                className="daily-insight__report-entry"
+              >
+                <p>
+                  <strong>{item.typeLabel}</strong>：{item.description}
+                  <NewsReferenceLinks prefix="依据" items={item.evidenceNews} />
+                </p>
+              </article>
+            ))}
+          </div>
         )}
       </ReportCard>
     </section>

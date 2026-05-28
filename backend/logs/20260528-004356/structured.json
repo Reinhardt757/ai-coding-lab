@@ -17,11 +17,14 @@
         "Cognition reached $492 million in annualized revenue run rate.",
         "Cognition more than doubled its valuation in eight months."
       ],
-      "confidence": 0.9
+      "confidence": 0.9,
+      "title": "AI coding startup Cognition raises $1B at $25B pre-money valuation",
+      "url": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/"
     },
     {
       "id": "rss-techcrunch-ai-https___techcrunch_com__p_3125934",
       "title": "SOND, a sleep tech startup from Bose’s former head of sleep, exits stealth with $7M",
+      "url": "https://techcrunch.com/2026/05/27/sond-a-sleep-tech-startup-from-boses-former-head-of-sleep-exits-stealth-with-7m/",
       "topics": [
         "product",
         "funding"
@@ -38,12 +41,12 @@
         "The startup is led by Bose's former head of sleep products.",
         "SOND develops AI-powered sleep earbuds."
       ],
-      "confidence": 0.9,
-      "url": "https://techcrunch.com/2026/05/27/sond-a-sleep-tech-startup-from-boses-former-head-of-sleep-exits-stealth-with-7m/"
+      "confidence": 0.9
     },
     {
       "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126478",
       "title": "China is increasingly keeping its best AI talent to itself",
+      "url": "https://techcrunch.com/2026/05/27/china-is-increasingly-keeping-its-best-ai-talent-to-itself/",
       "topics": [
         "policy",
         "other"
@@ -59,12 +62,12 @@
         "China's AI boom is producing world-class talent.",
         "Beijing is increasingly reluctant to let AI talent go abroad."
       ],
-      "confidence": 0.8,
-      "url": "https://techcrunch.com/2026/05/27/china-is-increasingly-keeping-its-best-ai-talent-to-itself/"
+      "confidence": 0.8
     },
     {
       "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126054",
       "title": "YouTube will now automatically label AI videos",
+      "url": "https://techcrunch.com/2026/05/27/youtube-will-now-automatically-label-ai-videos/",
       "topics": [
         "policy",
         "product"
@@ -80,12 +83,12 @@
         "YouTube is making AI labels more prominent.",
         "The change reduces reliance on creator self-disclosure."
       ],
-      "confidence": 0.9,
-      "url": "https://techcrunch.com/2026/05/27/youtube-will-now-automatically-label-ai-videos/"
+      "confidence": 0.9
     },
     {
       "id": "rss-techcrunch-ai-https___techcrunch_com__p_3126467",
       "title": "Robinhood now lets your AI agents trade stocks",
+      "url": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/",
       "topics": [
         "product",
         "agent"
@@ -100,8 +103,7 @@
         "Robinhood lets users create a separate account for AI agents.",
         "The account has a pre-loaded balance for the agent to trade."
       ],
-      "confidence": 0.9,
-      "url": "https://techcrunch.com/2026/05/27/robinhood-now-lets-your-ai-agents-trade-stocks/"
+      "confidence": 0.9
     },
     {
       "id": "rss-the-verge-ai-https___www_theverge_com__p_937650",
@@ -121,7 +123,9 @@
         "Anthropic and OpenAI are spending millions on the Democratic primary for New York's 12th congressional district.",
         "The battle is over who gets to regulate AI or who will be punished for trying to regulate it."
       ],
-      "confidence": 0.8
+      "confidence": 0.8,
+      "title": "AI tried to bury this politician — now people have actually heard of him",
+      "url": "https://www.theverge.com/policy/937650/ai-alex-bores-openai-anthropic-ny12"
     },
     {
       "id": "rss-the-verge-ai-https___www_theverge_com__p_938095",
@@ -141,11 +145,14 @@
         "Traders can create a separate account for an AI agent.",
         "The AI agent can buy and sell stocks across the market."
       ],
-      "confidence": 0.9
+      "confidence": 0.9,
+      "title": "Robinhood will let your AI agent trade stocks and make (or lose) lots of money",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/938095/robinhood-ai-agent-stock-trading"
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425881",
       "title": "1400亿Agent入场，“流量”这条护城河要塌了",
+      "url": "https://www.qbitai.com/2026/05/425881.html",
       "topics": [
         "agent",
         "product",
@@ -159,12 +166,12 @@
         "大厂正在押注Agent生态的新方向",
         "1400亿Agent的入场可能削弱流量护城河"
       ],
-      "confidence": 0.7,
-      "url": "https://www.qbitai.com/2026/05/425881.html"
+      "confidence": 0.7
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425870",
       "title": "5秒完成3D场景编辑，北大&港中文&上海AI Lab搞出VGGT-Edit，120倍加速太炸了",
+      "url": "https://www.qbitai.com/2026/05/425870.html",
       "topics": [
         "model",
         "product"
@@ -183,12 +190,12 @@
         "相比现有方法加速120倍",
         "无需绕回2D处理"
       ],
-      "confidence": 0.9,
-      "url": "https://www.qbitai.com/2026/05/425870.html"
+      "confidence": 0.9
     },
     {
       "id": "rss-the-verge-ai-https___www_theverge_com__p_937915",
       "title": "YouTube is putting AI labels where you’ll actually see them",
+      "url": "https://www.theverge.com/streaming/937915/youtube-ai-labels-shorts-automatic-identification-updates",
       "topics": [
         "product",
         "policy",
@@ -206,12 +213,12 @@
         "YouTube will automatically identify and label AI-generated content.",
         "This follows Google expanding its AI verification efforts at I/O."
       ],
-      "confidence": 0.9,
-      "url": "https://www.theverge.com/streaming/937915/youtube-ai-labels-shorts-automatic-identification-updates"
+      "confidence": 0.9
     },
     {
       "id": "rss-the-verge-ai-https___www_theverge_com__p_937689",
       "title": "The AI fight brewing inside The New York Times",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/937689/new-york-times-tech-guild-ai-monitoring-performance-union-contract",
       "topics": [
         "policy",
         "other"
@@ -227,12 +234,12 @@
         "Rules are being set through union-publisher bargaining.",
         "New York Times employees are preparing for negotiations."
       ],
-      "confidence": 0.9,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/937689/new-york-times-tech-guild-ai-monitoring-performance-union-contract"
+      "confidence": 0.9
     },
     {
       "id": "rss-the-verge-ai-https___www_theverge_com__p_937933",
       "title": "The Pope isn’t AGI-pilled",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/937933/pope-ai-encyclical-tech-industry-reactions",
       "topics": [
         "policy",
         "safety",
@@ -250,12 +257,12 @@
         "The letter warns that AI use is never purely technical and affects rights, opportunities, status, and freedom.",
         "Anthropic cofounder was present alongside the Pope."
       ],
-      "confidence": 0.9,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/937933/pope-ai-encyclical-tech-industry-reactions"
+      "confidence": 0.9
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425857",
       "title": "OpenAI挖来了个F1级别车手搞公关",
+      "url": "https://www.qbitai.com/2026/05/425857.html",
       "topics": [
         "other"
       ],
@@ -270,12 +277,12 @@
         "OpenAI挖来一位曾在Salesforce工作13年的营销高管。",
         "该高管将负责OpenAI的公关工作。"
       ],
-      "confidence": 0.8,
-      "url": "https://www.qbitai.com/2026/05/425857.html"
+      "confidence": 0.8
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425660",
       "title": "触觉具身来了个梦之队：天使轮近亿",
+      "url": "https://www.qbitai.com/2026/05/425660.html",
       "topics": [
         "funding",
         "product",
@@ -293,12 +300,12 @@
         "天使轮融资近亿元",
         "专注于触觉具身智能技术"
       ],
-      "confidence": 0.9,
-      "url": "https://www.qbitai.com/2026/05/425660.html"
+      "confidence": 0.9
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425810",
       "title": "Codex自我蒸馏玩法火了！OpenAI员工亲授：复制粘贴就能让AI消灭重复劳动",
+      "url": "https://www.qbitai.com/2026/05/425810.html",
       "topics": [
         "model",
         "product",
@@ -316,12 +323,12 @@
         "该方法由OpenAI员工亲授",
         "可让AI消灭重复劳动"
       ],
-      "confidence": 0.85,
-      "url": "https://www.qbitai.com/2026/05/425810.html"
+      "confidence": 0.85
     },
     {
       "id": "rss-量子位-https___www_qbitai_com__p_425523",
       "title": "DeepSeek陈德里开发自动研究Skill，写一篇论文人类只动脑2小时",
+      "url": "https://www.qbitai.com/2026/05/425523.html",
       "topics": [
         "agent",
         "product",
@@ -339,8 +346,7 @@
         "人类只需2小时动脑思考",
         "该Agent名为自动研究Skill"
       ],
-      "confidence": 0.85,
-      "url": "https://www.qbitai.com/2026/05/425523.html"
+      "confidence": 0.85
     },
     {
       "id": "hn-47162581",
@@ -358,7 +364,9 @@
         "Context Harness is a local-first context engine.",
         "It is designed for AI tools."
       ],
-      "confidence": 0.8
+      "confidence": 0.8,
+      "title": "Show HN: Context Harness – Local first context engine for AI tools",
+      "url": "https://github.com/parallax-labs/context-harness"
     },
     {
       "id": "hn-46974783",
@@ -376,7 +384,9 @@
         "Auditi is an open-source platform.",
         "It provides LLM tracing and evaluation capabilities."
       ],
-      "confidence": 0.9
+      "confidence": 0.9,
+      "title": "Show HN: Auditi – open-source LLM tracing and evaluation platform",
+      "url": "https://github.com/deduu/auditi"
     },
     {
       "id": "hn-45168166",
@@ -397,7 +407,9 @@
         "Pluely operates invisibly.",
         "Pluely has system audio access."
       ],
-      "confidence": 0.8
+      "confidence": 0.8,
+      "title": "Show HN: Pluely v0.1.3 – Invisible Open Source AI Assistant with System Audio",
+      "url": "https://pluely.com/downloads"
     },
     {
       "id": "hn-44426643",
@@ -418,7 +430,9 @@
         "Apple is weighing using Anthropic or OpenAI for Siri.",
         "The discussion is from a Hacker News post."
       ],
-      "confidence": 0.7
+      "confidence": 0.7,
+      "title": "Apple weighs using Anthropic or OpenAI to power Siri",
+      "url": "https://www.bloomberg.com/news/articles/2025-06-30/apple-weighs-replacing-siri-s-ai-llms-with-anthropic-claude-or-openai-chatgpt"
     }
   ],
   "meta": {

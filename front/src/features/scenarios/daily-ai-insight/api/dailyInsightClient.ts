@@ -195,12 +195,16 @@ export type RunProgressiveDashboardOptions = ProgressiveDashboardCallbacks & {
 /**
  * 方案 A：status / structured / charts / report 四路独立轮询；
  * extract 完成后即可展示结构化列表，图表与日报在各自文件就绪后展示。
+ *
+ * 进入策略（非 forceRegenerate）：
+ *   1. sessionStorage 中的 runId — 恢复 running 轮询或加载已完成的当次 run
+ *   2. GET /api/meta — 冷启动读磁盘最新完整 run
+ *   3. POST /api/run — 无可用 run 时触发
  */
 export async function runProgressiveDashboard(
   options: RunProgressiveDashboardOptions = {},
 ): Promise<{ runId: string; finalStatus: RunStatusResponse }> {
   const { signal, forceRegenerate } = options;
-  let runId: string | undefined;
 
   const emitArtifactsFromDisk = async (id: string) => {
     const [structured, charts, report] = await Promise.all([
@@ -214,54 +218,139 @@ export async function runProgressiveDashboard(
     return { structured, charts, report };
   };
 
+  const pollRunUntilComplete = async (
+    activeRunId: string,
+  ): Promise<{ runId: string; finalStatus: RunStatusResponse }> => {
+    let terminalStatus: RunStatusResponse | null = null;
+    const isTerminal = () =>
+      terminalStatus?.status === 'done' || terminalStatus?.status === 'failed';
+
+    const pollStatusLoop = async () => {
+      for (;;) {
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        const status = await fetchRunStatus(activeRunId);
+        terminalStatus = status;
+        options.onRunStatus?.(status);
+        if (isTerminal()) return;
+        await sleep(POLL_MS, signal);
+      }
+    };
+
+    const pollArtifactLoop = async <T,>(
+      path: string,
+      onData: (data: T) => void,
+    ) => {
+      for (;;) {
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        const data = await fetchArtifactOptional<T>(path, activeRunId);
+        if (data) {
+          onData(data);
+          return;
+        }
+        if (isTerminal()) return;
+        await sleep(POLL_MS, signal);
+      }
+    };
+
+    await Promise.all([
+      pollStatusLoop(),
+      pollArtifactLoop('/api/structured', (data) =>
+        options.onStructured?.(data as DashboardData['structured']),
+      ),
+      pollArtifactLoop('/api/charts', (data) =>
+        options.onCharts?.(data as ChartsData),
+      ),
+      pollArtifactLoop('/api/report', (data) =>
+        options.onReport?.(data as ReportView),
+      ),
+    ]);
+
+    const finalStatus =
+      terminalStatus ?? (await fetchRunStatus(activeRunId));
+    if (finalStatus.status === 'failed') {
+      const parts = await emitArtifactsFromDisk(activeRunId);
+      if (!parts.structured && !parts.charts && !parts.report) {
+        throw new Error(finalStatus.error ?? 'Pipeline failed');
+      }
+    }
+
+    storeRunId(activeRunId);
+    return { runId: activeRunId, finalStatus };
+  };
+
+  const tryResumeStoredRun = async (
+    storedId: string,
+  ): Promise<{ runId: string; finalStatus: RunStatusResponse } | null> => {
+    const status = await fetchRunStatus(storedId);
+    options.onRunStatus?.(status);
+
+    if (status.status === 'running') {
+      storeRunId(storedId);
+      return pollRunUntilComplete(storedId);
+    }
+
+    if (status.status === 'done') {
+      const parts = await emitArtifactsFromDisk(storedId);
+      if (parts.structured && parts.charts && parts.report) {
+        storeRunId(storedId);
+        return { runId: storedId, finalStatus: status };
+      }
+      return null;
+    }
+
+    if (status.status === 'failed') {
+      const parts = await emitArtifactsFromDisk(storedId);
+      if (parts.structured || parts.charts || parts.report) {
+        storeRunId(storedId);
+        return { runId: storedId, finalStatus: status };
+      }
+      throw new Error(status.error ?? 'Pipeline failed');
+    }
+
+    return null;
+  };
+
   if (!forceRegenerate) {
+    const storedId = getStoredRunId();
+    if (storedId) {
+      try {
+        const resumed = await tryResumeStoredRun(storedId);
+        if (resumed) return resumed;
+      } catch (err) {
+        if (err instanceof Error && err.message.includes('Pipeline failed')) {
+          throw err;
+        }
+        /* status 404 或磁盘不完整时回退 meta / POST */
+      }
+    }
+
     try {
       const meta = await fetchMeta();
       if (meta.runId && (await hasValidOutput(meta.runId))) {
-        runId = meta.runId;
-        storeRunId(runId);
-        await emitArtifactsFromDisk(runId);
-        const finalStatus: RunStatusResponse = { status: 'done', runId };
-        options.onRunStatus?.(finalStatus);
-        return { runId, finalStatus };
+        const stored = getStoredRunId();
+        if (!stored || meta.runId.localeCompare(stored) >= 0) {
+          storeRunId(meta.runId);
+          await emitArtifactsFromDisk(meta.runId);
+          const finalStatus: RunStatusResponse = {
+            status: 'done',
+            runId: meta.runId,
+          };
+          options.onRunStatus?.(finalStatus);
+          return { runId: meta.runId, finalStatus };
+        }
       }
     } catch {
       /* 继续 POST */
     }
   }
 
-  runId = getStoredRunId();
-
-  if (runId && !forceRegenerate) {
-    try {
-      const status = await fetchRunStatus(runId);
-      options.onRunStatus?.(status);
-      if (status.status === 'done') {
-        const parts = await emitArtifactsFromDisk(runId);
-        if (parts.structured && parts.charts && parts.report) {
-          return { runId, finalStatus: status };
-        }
-      }
-      if (status.status === 'failed') {
-        const parts = await emitArtifactsFromDisk(runId);
-        if (parts.structured || parts.charts || parts.report) {
-          return { runId, finalStatus: status };
-        }
-        throw new Error(status.error ?? 'Pipeline failed');
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.includes('Pipeline failed')) {
-        throw err;
-      }
-    }
-  }
-
+  let runId: string;
   try {
     const started = await triggerDailyRun();
     runId = started.runId;
   } catch (e) {
     if (e instanceof PipelineBusyError) {
-      runId = e.activeRunId ?? getStoredRunId();
+      runId = e.activeRunId ?? getStoredRunId() ?? '';
       if (!runId) throw e;
       storeRunId(runId);
     } else {
@@ -269,61 +358,7 @@ export async function runProgressiveDashboard(
     }
   }
 
-  let terminalStatus: RunStatusResponse | null = null;
-  const isTerminal = () =>
-    terminalStatus?.status === 'done' || terminalStatus?.status === 'failed';
-
-  const pollStatusLoop = async () => {
-    for (;;) {
-      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-      const status = await fetchRunStatus(runId!);
-      terminalStatus = status;
-      options.onRunStatus?.(status);
-      if (isTerminal()) return;
-      await sleep(POLL_MS, signal);
-    }
-  };
-
-  const pollArtifactLoop = async <T,>(
-    path: string,
-    onData: (data: T) => void,
-  ) => {
-    for (;;) {
-      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-      const data = await fetchArtifactOptional<T>(path, runId!);
-      if (data) {
-        onData(data);
-        return;
-      }
-      if (isTerminal()) return;
-      await sleep(POLL_MS, signal);
-    }
-  };
-
-  await Promise.all([
-    pollStatusLoop(),
-    pollArtifactLoop('/api/structured', (data) =>
-      options.onStructured?.(data as DashboardData['structured']),
-    ),
-    pollArtifactLoop('/api/charts', (data) =>
-      options.onCharts?.(data as ChartsData),
-    ),
-    pollArtifactLoop('/api/report', (data) =>
-      options.onReport?.(data as ReportView),
-    ),
-  ]);
-
-  const finalStatus =
-    terminalStatus ?? (await fetchRunStatus(runId));
-  if (finalStatus.status === 'failed') {
-    const parts = await emitArtifactsFromDisk(runId);
-    if (!parts.structured && !parts.charts && !parts.report) {
-      throw new Error(finalStatus.error ?? 'Pipeline failed');
-    }
-  }
-
-  storeRunId(runId);
-  return { runId, finalStatus };
+  return pollRunUntilComplete(runId);
 }
 
 export type StartOrResumeDailyRunOptions = ProgressiveDashboardCallbacks & {

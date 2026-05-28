@@ -52,6 +52,7 @@
 .daily-insight__structured-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
   font-size: 12px;
   color: #6b7280;
