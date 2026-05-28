@@ -19,7 +19,15 @@ export const TopicEnum = z.enum([
   'safety',
   /** 开源 */
   'opensource',
-  /** 其他 */
+  /** 研究 / 论文 / 学术 */
+  'research',
+  /** 行业应用 / 落地 */
+  'application',
+  /** 算力 / 基础设施 */
+  'infrastructure',
+  /** 观点 / 评论 */
+  'opinion',
+  /** 其他（仅当以上均不适用） */
   'other',
 ]);
 
@@ -61,6 +69,8 @@ export const StructuredNewsItemSchema = z.object({
   id: z.string().min(1),
   /** 新闻标题（pipeline 写入；旧 run 可由 API enrich 补全） */
   title: z.string().min(1).optional(),
+  /** 原文链接（pipeline 从 normalized 写入；旧 run 可由 API enrich 补全） */
+  url: z.string().min(1).optional(),
   /** 话题标签，1～5 个 */
   topics: z.array(TopicEnum).min(1).max(5),
   /** 提及实体（公司、产品、人物等），最多 10 个 */

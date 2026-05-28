@@ -3,19 +3,24 @@ import { StructuredNewsItemSchema } from '../../schema/news-item.js';
 import {
   buildTitleById,
   enrichChartsForApi,
+  buildUrlById,
   enrichStructuredItem,
   isLikelySummaryAsTitle,
+  labelEventType,
   labelSentiment,
   labelTopic,
   labelsForNewsIds,
+  newsRefsForNewsIds,
   ORIGINAL_TITLE_MISSING,
   resolveNewsTitle,
   resolveOriginalTitle,
 } from '../../pipeline/util/reportLabels.js';
 
 describe('reportLabels', () => {
-  it('maps topic and sentiment enums to Chinese', () => {
+  it('maps topic, event type and sentiment enums to Chinese', () => {
     expect(labelTopic('model')).toBe('大模型');
+    expect(labelTopic('application')).toBe('行业应用');
+    expect(labelEventType('regulation')).toBe('监管');
     expect(labelSentiment('positive')).toBe('正面');
   });
 
@@ -53,8 +58,10 @@ describe('reportLabels', () => {
       confidence: 0.8,
     });
     const map = new Map([['n1', 'News Title']]);
-    const view = enrichStructuredItem(item, map);
+    const urlMap = new Map([['n1', 'https://example.com/n1']]);
+    const view = enrichStructuredItem(item, map, urlMap);
     expect(view.title).toBe('News Title');
+    expect(view.sourceUrl).toBe('https://example.com/n1');
     expect(view.topics).toEqual(['大模型']);
     expect(view.sentiment).toBe('中性');
     expect(view.sentimentKey).toBe('neutral');
@@ -63,10 +70,10 @@ describe('reportLabels', () => {
   it('enrichChartsForApi localizes English labels', () => {
     const enriched = enrichChartsForApi({
       topicDistribution: [{ label: 'product', count: 2 }],
-      sentimentBreakdown: [{ label: 'neutral', count: 1 }],
+      eventTypeDistribution: [{ label: 'release', count: 1 }],
     });
     expect(enriched.topicDistribution[0]?.label).toBe('产品');
-    expect(enriched.sentimentBreakdown[0]?.label).toBe('中性');
+    expect(enriched.eventTypeDistribution[0]?.label).toBe('发布');
   });
 
   it('does not use oneLineSummary as title when map has no title', () => {
@@ -80,7 +87,7 @@ describe('reportLabels', () => {
       keyClaims: ['c1'],
       confidence: 0.8,
     });
-    const view = enrichStructuredItem(item, new Map());
+    const view = enrichStructuredItem(item, new Map(), new Map());
     expect(view.title).toBe(ORIGINAL_TITLE_MISSING);
     expect(view.title).not.toBe(item.oneLineSummary.slice(0, 80));
   });
@@ -102,6 +109,29 @@ describe('reportLabels', () => {
     expect(isLikelySummaryAsTitle(item.title!, summary)).toBe(true);
     const map = new Map([['n-bad-disk', 'Real RSS Headline']]);
     expect(resolveOriginalTitle(item, map)).toBe('Real RSS Headline');
+  });
+
+  it('newsRefsForNewsIds includes sourceUrl when mapped', () => {
+    const titleMap = new Map([['news-a', 'Title A']]);
+    const urlMap = new Map([['news-a', 'https://example.com/a']]);
+    const refs = newsRefsForNewsIds(['news-a'], titleMap, urlMap);
+    expect(refs).toEqual([
+      { title: 'Title A', sourceUrl: 'https://example.com/a' },
+    ]);
+  });
+
+  it('buildUrlById merges normalized urls', () => {
+    const map = buildUrlById([
+      {
+        id: 'only-in-run',
+        title: 'Run Title',
+        source: 'x',
+        publishedAt: '2026-01-01',
+        url: 'https://example.com/run',
+        contentTruncated: 'body',
+      },
+    ]);
+    expect(map.get('only-in-run')).toBe('https://example.com/run');
   });
 
   it('buildTitleById merges normalized over ingest', () => {

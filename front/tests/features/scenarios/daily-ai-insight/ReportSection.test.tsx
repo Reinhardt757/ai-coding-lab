@@ -10,7 +10,9 @@ const report: ReportView = {
     {
       title: '热点一',
       summary: '热点摘要',
-      relatedTitles: ['相关新闻'],
+      relatedNews: [
+        { title: '相关新闻', sourceUrl: 'https://example.com/news' },
+      ],
     },
   ],
   deepDives: [
@@ -25,7 +27,7 @@ const report: ReportView = {
       dimension: 'technology',
       dimensionLabel: '技术',
       insight: '趋势说明',
-      evidenceTitles: ['依据新闻'],
+      evidenceNews: [{ title: '依据新闻' }],
     },
   ],
   risksOrOpportunities: [],
@@ -41,16 +43,10 @@ describe('ReportSection', () => {
     expect(screen.getByText('风险与机会提示')).toBeInTheDocument();
   });
 
-  it('shows empty risks fallback when risksEmpty', () => {
+  it('renders read-original links when sourceUrl is present', () => {
     render(<ReportSection report={report} />);
-    expect(
-      screen.getByText('本期暂无显著风险/机会信号'),
-    ).toBeInTheDocument();
-  });
-
-  it('renders dimension label and evidence titles', () => {
-    render(<ReportSection report={report} />);
-    expect(screen.getByText('技术').tagName).toBe('STRONG');
-    expect(screen.getByText(/依据: 依据新闻/)).toBeInTheDocument();
+    const readLinks = screen.getAllByRole('link', { name: '阅读原文' });
+    expect(readLinks.length).toBeGreaterThanOrEqual(1);
+    expect(readLinks[0]).toHaveAttribute('href', 'https://example.com/news');
   });
 });

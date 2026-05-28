@@ -215,7 +215,7 @@ export function DailyAiInsightScenario() {
             <ChartsSection charts={charts} />
           ) : (
             <SectionPlaceholder
-              title="话题与情感分布"
+              title="话题与事件类型"
               message={chartsPlaceholder.message}
               tone={chartsPlaceholder.tone}
             />

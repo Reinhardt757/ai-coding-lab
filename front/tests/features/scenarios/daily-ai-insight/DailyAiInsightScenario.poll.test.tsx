@@ -59,7 +59,7 @@ describe('DailyAiInsightScenario polling UI', () => {
           meta: { runId: 'r1', itemCount: 1, generatedAt: '' },
         });
         opts?.onRunStatus?.({ status: 'done', runId: 'r1' });
-        opts?.onCharts?.({ topicDistribution: [], sentimentBreakdown: [] });
+        opts?.onCharts?.({ topicDistribution: [], eventTypeDistribution: [] });
         opts?.onReport?.(emptyReport);
         return { runId: 'r1', finalStatus: { status: 'done', runId: 'r1' } };
       },

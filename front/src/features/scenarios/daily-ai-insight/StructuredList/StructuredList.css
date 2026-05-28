@@ -36,6 +36,26 @@
   margin-bottom: 6px;
 }
 
+.daily-insight__structured .daily-insight__source-link {
+  color: #1a73e8;
+  font-size: 0.75rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.daily-insight__structured .daily-insight__source-link:hover {
+  text-decoration: underline;
+}
+
+.daily-insight__structured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
 .daily-insight__structured-title {
   margin: 0;
   font-size: 14px;

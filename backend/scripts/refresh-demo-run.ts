@@ -10,8 +10,10 @@ import { buildCharts } from '../pipeline/steps/buildCharts.js';
 import { buildReportView } from '../pipeline/steps/buildReportView.js';
 import {
   buildTitleById,
+  buildUrlById,
   enrichChartsForApi,
   mergeStructuredTitles,
+  mergeStructuredUrls,
   ORIGINAL_TITLE_MISSING,
   resolveOriginalTitle,
 } from '../pipeline/util/reportLabels.js';
@@ -36,6 +38,7 @@ const items = structuredDoc.items.map((raw) => {
 
 structuredDoc.items = items;
 titleById = mergeStructuredTitles(titleById, items);
+const urlById = mergeStructuredUrls(buildUrlById(), items);
 writeFileSync(
   join(runDir, 'structured.json'),
   JSON.stringify(structuredDoc, null, 2),
@@ -56,6 +59,7 @@ const meta = JSON.parse(readFileSync(join(runDir, 'meta.json'), 'utf-8')) as {
 const reportView = buildReportView(
   analysis,
   titleById,
+  urlById,
   meta.runId,
   meta.generatedAt,
 );

@@ -1,3 +1,4 @@
+import { NewsReferenceLinks } from '../NewsReferenceLinks/NewsReferenceLinks';
 import type { ReportView } from '../types';
 import './ReportSection.css';
 
@@ -29,11 +30,10 @@ export function ReportSection({ report }: ReportSectionProps) {
               </strong>
               {' — '}
               {hotspot.summary}
-              {hotspot.relatedTitles.length > 0 && (
-                <span className="daily-insight__report-evidence">
-                  （相关: {hotspot.relatedTitles.join('、')}）
-                </span>
-              )}
+              <NewsReferenceLinks
+                prefix="相关"
+                items={hotspot.relatedNews}
+              />
             </p>
           ))}
         </div>
@@ -62,11 +62,7 @@ export function ReportSection({ report }: ReportSectionProps) {
           {report.trends.map((trend) => (
             <p key={trend.dimension}>
               <strong>{trend.dimensionLabel}</strong>：{trend.insight}
-              {trend.evidenceTitles.length > 0 && (
-                <span className="daily-insight__report-evidence">
-                  （依据: {trend.evidenceTitles.join('、')}）
-                </span>
-              )}
+              <NewsReferenceLinks prefix="依据" items={trend.evidenceNews} />
             </p>
           ))}
         </div>
@@ -81,11 +77,7 @@ export function ReportSection({ report }: ReportSectionProps) {
             report.risksOrOpportunities.map((item, index) => (
               <p key={`${item.type}-${index}`}>
                 <strong>{item.typeLabel}</strong>：{item.description}
-                {item.evidenceTitles.length > 0 && (
-                  <span className="daily-insight__report-evidence">
-                    （依据: {item.evidenceTitles.join('、')}）
-                  </span>
-                )}
+                <NewsReferenceLinks prefix="依据" items={item.evidenceNews} />
               </p>
             ))
           )}

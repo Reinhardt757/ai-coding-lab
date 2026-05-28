@@ -8,7 +8,7 @@
 3. **validate**（校验）— 用 Zod 对照 `StructuredNewsItem` 检查字段是否合法；不通过则再调 1 次 extract，仍失败则记入 `logs/<runId>/llm/extract-failed-*.json`，不参与后续 analyze  
 4. **writeStructured**（写结构化结果）— 校验通过的条目合并为 `logs/<runId>/structured.json`  
 5. **analyze**（跨条聚合）— 仅用各条摘要（非全文）调 1 次 DeepSeek，生成热点/趋势/风险  
-6. **charts**（图表统计）— 由 structured 本地统计话题与情感分布，写入 `logs/<runId>/charts.json`，不再调模型  
+6. **charts**（图表统计）— 由 structured 本地统计话题与事件类型分布，写入 `logs/<runId>/charts.json`，不再调模型  
 7. **report**（日报生成）— 由 analysis 生成四节 `report.json`（API 用）与 `report.md`（人工样例）  
 8. **meta**（运行元信息）— 记录 `runId`、条数、完成时间等，写入 `logs/<runId>/meta.json`（`generatedAt` 为 `YYYY-MM-DD HH:mm:ss` 本地时间）  
 
@@ -24,9 +24,9 @@
 
 | 文件 | GET 接口 | 说明 |
 | ---- | -------- | ---- |
-| `structured.json` | `/api/structured?runId=` | 返回前 `enrichStructuredForApi`（补 `title`、中文 `topics`/`sentiment`） |
+| `structured.json` | `/api/structured?runId=` | 返回前 `enrichStructuredForApi`（补 `title`/`sourceUrl`、中文 `topics`/`sentiment`） |
 | `charts.json` | `/api/charts?runId=` | 返回前 `enrichChartsForApi`（中文 `label`，兼容旧英文落盘） |
-| `analysis.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（`relatedTitles`/`evidenceTitles` 为标题，过滤 raw id） |
+| `analysis.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（`relatedNews`/`evidenceNews` 为标题 + 可选 `sourceUrl`） |
 | `report.json` | （落盘样例） | 与 `/api/report` 同源写入，调试/演示用 |
 | `report.md` | （仅落盘样例，API 不读） | |
 | `meta.json` | `/api/meta`（最新完整 run） | |

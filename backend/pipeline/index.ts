@@ -30,7 +30,12 @@ import { formatGeneratedAt } from './util/formatGeneratedAt.js';
 import { createRunIdFromTimestamp } from './util/formatRunId.js';
 import { getLlmLogDir, getRunDir } from './util/resolveRunDir.js';
 import { writeExtractFailureLog } from './util/writeExtractFailureLog.js';
-import { buildTitleById, mergeStructuredTitles } from './util/reportLabels.js';
+import {
+  buildTitleById,
+  buildUrlById,
+  mergeStructuredTitles,
+  mergeStructuredUrls,
+} from './util/reportLabels.js';
 
 /** HTTP /api/run/status 与 CLI onProgress 共用的进度快照 */
 export type PipelineProgress = {
@@ -106,7 +111,11 @@ export async function runPipeline(
   // 成功条目合并 title（供 report 证据链）；失败条目写 extract-failed 日志
   for (const { item, result } of results) {
     if (result.ok) {
-      structured.push({ ...result.data, title: item.title });
+      structured.push({
+        ...result.data,
+        title: item.title,
+        ...(item.url?.trim() ? { url: item.url.trim() } : {}),
+      });
     } else {
       quarantineCount += 1;
       writeExtractFailureLog(runId, item, result.reason);
@@ -136,6 +145,7 @@ export async function runPipeline(
   // ── 5. analyze：全批 structured 摘要 → 热点/趋势/风险（1 次 LLM）────
   opts.onProgress?.({ phase: 'analyze', current: 0, total: 1 });
   const titleById = mergeStructuredTitles(buildTitleById(normalized), structured);
+  const urlById = mergeStructuredUrls(buildUrlById(normalized), structured);
   const payload = assembleAnalyzePayload(structured, titleById);
   const analysis = await callAnalyze(payload, runId);
   writeFileSync(
@@ -154,6 +164,7 @@ export async function runPipeline(
   const reportView = buildReportView(
     analysis,
     titleById,
+    urlById,
     runId,
     generatedAt,
   );

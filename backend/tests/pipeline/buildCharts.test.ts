@@ -4,7 +4,7 @@ import { StructuredNewsItemSchema } from '../../schema/news-item.js';
 import { buildCharts } from '../../pipeline/steps/buildCharts.js';
 
 describe('buildCharts', () => {
-  it('aggregates topic and sentiment counts', () => {
+  it('aggregates topic and event type counts', () => {
     const items = [
       StructuredNewsItemSchema.parse({
         id: 'a',
@@ -43,6 +43,10 @@ describe('buildCharts', () => {
     const charts = buildCharts(items, analysis);
     const modelCount = charts.topicDistribution.find((t) => t.label === '大模型');
     expect(modelCount?.count).toBe(2);
-    expect(charts.sentimentBreakdown.length).toBeGreaterThan(0);
+    const releaseCount = charts.eventTypeDistribution.find(
+      (e) => e.label === '发布',
+    );
+    expect(releaseCount?.count).toBe(1);
+    expect(charts.eventTypeDistribution.length).toBeGreaterThan(0);
   });
 });

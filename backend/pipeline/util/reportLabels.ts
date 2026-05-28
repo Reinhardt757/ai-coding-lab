@@ -10,6 +10,7 @@ import type { z } from 'zod';
 import { ingestAll } from '../steps/01-ingest.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 import {
+  EventTypeEnum,
   SentimentEnum,
   TopicEnum,
   type NormalizedNewsItem,
@@ -36,6 +37,19 @@ export const TOPIC_LABEL: Record<z.infer<typeof TopicEnum>, string> = {
   product: '产品',
   safety: '安全',
   opensource: '开源',
+  research: '研究学术',
+  application: '行业应用',
+  infrastructure: '算力基建',
+  opinion: '观点评论',
+  other: '其他',
+};
+
+export const EVENT_TYPE_LABEL: Record<z.infer<typeof EventTypeEnum>, string> = {
+  release: '发布',
+  funding: '融资',
+  regulation: '监管',
+  research: '研究',
+  opinion: '观点',
   other: '其他',
 };
 
@@ -91,6 +105,27 @@ export function buildTitleById(
   return map;
 }
 
+/** 由全量 raw 构建 id→原文链接；可叠加当次 normalized 覆盖 */
+export function buildUrlById(
+  normalized?: NormalizedNewsItem[],
+): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const n of ingestAll()) {
+    if (n.url?.trim()) map.set(n.id, n.url.trim());
+  }
+  if (normalized) {
+    for (const n of normalized) {
+      if (n.url?.trim()) map.set(n.id, n.url.trim());
+    }
+  }
+  return map;
+}
+
+export type NewsReference = {
+  title: string;
+  sourceUrl?: string;
+};
+
 export function labelTopic(key: string): string {
   const parsed = TopicEnum.safeParse(key);
   if (parsed.success) return TOPIC_LABEL[parsed.data];
@@ -103,6 +138,12 @@ export function labelSentiment(key: string): string {
   return SENTIMENT_LABEL[key as keyof typeof SENTIMENT_LABEL] ?? key;
 }
 
+export function labelEventType(key: string): string {
+  const parsed = EventTypeEnum.safeParse(key);
+  if (parsed.success) return EVENT_TYPE_LABEL[parsed.data];
+  return EVENT_TYPE_LABEL[key as keyof typeof EVENT_TYPE_LABEL] ?? key;
+}
+
 /** 从复合 id（如 source_p_123）提取后缀，用于模糊匹配 raw 标题 */
 function extractIdSuffix(id: string): string | null {
   const rssMatch = id.match(/_p_\d+$/);
@@ -112,24 +153,38 @@ function extractIdSuffix(id: string): string | null {
   return null;
 }
 
-export function resolveNewsTitle(
+function resolveFromIdMap(
   id: string,
-  titleById: Map<string, string>,
+  valueById: Map<string, string>,
 ): string | undefined {
-  const exact = titleById.get(id);
+  const exact = valueById.get(id);
   if (exact) return exact;
 
   const suffix = extractIdSuffix(id);
   if (!suffix) return undefined;
 
   const candidates: string[] = [];
-  for (const [key, title] of titleById) {
+  for (const [key, value] of valueById) {
     if (key.endsWith(suffix) || key === suffix) {
-      candidates.push(title);
+      candidates.push(value);
     }
   }
   if (candidates.length === 1) return candidates[0];
   return undefined;
+}
+
+export function resolveNewsTitle(
+  id: string,
+  titleById: Map<string, string>,
+): string | undefined {
+  return resolveFromIdMap(id, titleById);
+}
+
+export function resolveNewsUrl(
+  id: string,
+  urlById: Map<string, string>,
+): string | undefined {
+  return resolveFromIdMap(id, urlById);
 }
 
 function looksLikeInternalId(value: string, sourceId?: string): boolean {
@@ -142,38 +197,66 @@ export function labelsForNewsIds(
   ids: string[],
   titleById: Map<string, string>,
 ): string[] {
-  const titles: string[] = [];
+  return newsRefsForNewsIds(ids, titleById, new Map()).map((ref) => ref.title);
+}
+
+/** 将 newsId 列表转为标题 + 原文链接；无法解析或仍为 id 形态的条目跳过 */
+export function newsRefsForNewsIds(
+  ids: string[],
+  titleById: Map<string, string>,
+  urlById: Map<string, string>,
+): NewsReference[] {
+  const refs: NewsReference[] = [];
   for (const id of ids) {
-    if (titles.length >= MAX_EVIDENCE_TITLES) break;
+    if (refs.length >= MAX_EVIDENCE_TITLES) break;
     const title = resolveNewsTitle(id, titleById);
     if (!title || looksLikeInternalId(title, id)) continue;
-    titles.push(title);
+    const sourceUrl = resolveNewsUrl(id, urlById);
+    refs.push({
+      title,
+      ...(sourceUrl ? { sourceUrl } : {}),
+    });
   }
-  return titles;
+  return refs;
 }
 
 export type StructuredNewsItemView = Omit<
   StructuredNewsItem,
-  'topics' | 'sentiment'
+  'topics' | 'sentiment' | 'url'
 > & {
   title: string;
+  sourceUrl?: string;
   topics: string[];
   sentiment: string;
   sentimentKey: z.infer<typeof SentimentEnum>;
 };
 
-/** GET /api/structured 返回前：补 title 并将 topics/sentiment 本地化为中文 */
+function resolveSourceUrl(
+  item: { id: string; url?: string },
+  urlById: Map<string, string>,
+): string | undefined {
+  const fromDisk = item.url?.trim();
+  if (fromDisk) return fromDisk;
+  return resolveNewsUrl(item.id, urlById);
+}
+
+/** GET /api/structured 返回前：补 title/sourceUrl 并将 topics/sentiment 本地化为中文 */
 export function enrichStructuredItem(
-  item: StructuredNewsItem & { title?: string },
+  item: StructuredNewsItem & { title?: string; url?: string },
   titleById: Map<string, string>,
+  urlById: Map<string, string>,
 ): StructuredNewsItemView {
   const title = resolveOriginalTitle(item, titleById);
   const sentimentKey = SentimentEnum.parse(item.sentiment);
+  const sourceUrl = resolveSourceUrl(item, urlById);
+
+  const { url: _url, sentiment, topics, ...rest } = item;
 
   return {
-    ...item,
+    ...rest,
     title,
-    topics: item.topics.map((t) => labelTopic(t)),
+    ...(sourceUrl ? { sourceUrl } : {}),
+    topics: topics.map((t) => labelTopic(t)),
     sentiment: labelSentiment(sentimentKey),
     sentimentKey,
   };
@@ -200,19 +283,41 @@ export function mergeStructuredTitles(
   return merged;
 }
 
+/** 当次 run 的 structured 原文链接优先并入映射 */
+export function mergeStructuredUrls(
+  urlById: Map<string, string>,
+  items: { id: string; url?: string }[],
+): Map<string, string> {
+  const merged = new Map(urlById);
+  for (const item of items) {
+    const fromDisk = item.url?.trim();
+    if (fromDisk) {
+      merged.set(item.id, fromDisk);
+      continue;
+    }
+    const resolved = resolveNewsUrl(item.id, merged);
+    if (resolved) {
+      merged.set(item.id, resolved);
+    }
+  }
+  return merged;
+}
+
 export function enrichStructuredForApi(
-  items: (StructuredNewsItem & { title?: string })[],
+  items: (StructuredNewsItem & { title?: string; url?: string })[],
   titleById?: Map<string, string>,
+  urlById?: Map<string, string>,
 ): StructuredNewsItemView[] {
-  const map = titleById ?? mergeStructuredTitles(buildTitleById(), items);
-  return items.map((item) => enrichStructuredItem(item, map));
+  const titleMap = titleById ?? mergeStructuredTitles(buildTitleById(), items);
+  const urlMap = urlById ?? mergeStructuredUrls(buildUrlById(), items);
+  return items.map((item) => enrichStructuredItem(item, titleMap, urlMap));
 }
 
 export type ChartsRow = { label: string; count: number };
 
 export type ChartsOutput = {
   topicDistribution: ChartsRow[];
-  sentimentBreakdown: ChartsRow[];
+  eventTypeDistribution: ChartsRow[];
   sourceCount?: number;
 };
 
@@ -224,9 +329,11 @@ export function enrichChartsForApi(charts: ChartsOutput): ChartsOutput {
       ...row,
       label: labelTopic(row.label),
     })),
-    sentimentBreakdown: charts.sentimentBreakdown.map((row) => ({
-      ...row,
-      label: labelSentiment(row.label),
-    })),
+    eventTypeDistribution: (charts.eventTypeDistribution ?? []).map(
+      (row) => ({
+        ...row,
+        label: labelEventType(row.label),
+      }),
+    ),
   };
 }

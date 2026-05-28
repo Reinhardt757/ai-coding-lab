@@ -1,0 +1,8 @@
+.daily-insight__source-link {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.daily-insight__source-link:hover {
+  text-decoration: underline;
+}

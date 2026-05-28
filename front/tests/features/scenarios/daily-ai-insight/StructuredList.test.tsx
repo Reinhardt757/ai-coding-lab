@@ -23,10 +23,11 @@ describe('StructuredList', () => {
       <StructuredList
         itemCount={1}
         items={[
-          {
-            id: 'news-1',
-            title: 'Sample News Title',
-            topics: ['大模型'],
+            {
+              id: 'news-1',
+              title: 'Sample News Title',
+              sourceUrl: 'https://example.com/article',
+              topics: ['大模型'],
             entities: ['OpenAI'],
             sentiment: '正面',
             sentimentKey: 'positive',
@@ -40,6 +41,10 @@ describe('StructuredList', () => {
     );
     expect(screen.getByText(/结构化结果/)).toBeInTheDocument();
     expect(screen.getByText('Sample News Title')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '阅读原文' })).toHaveAttribute(
+      'href',
+      'https://example.com/article',
+    );
     expect(screen.getByText('测试结构化摘要展示')).toBeInTheDocument();
     expect(screen.getByText('大模型')).toBeInTheDocument();
     expect(screen.getByText('正面')).toBeInTheDocument();

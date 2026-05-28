@@ -5,9 +5,16 @@
  * GET /api/structured 经后端 enrich：`topics`、`sentiment` 为中文展示值；
  * `sentimentKey` 供样式；`title` 为新闻标题。
  */
+export type NewsReference = {
+  title: string;
+  sourceUrl?: string;
+};
+
 export type StructuredNewsItem = {
   id: string;
   title: string;
+  /** 原文链接（GET /api/structured enrich 后） */
+  sourceUrl?: string;
   /** 中文话题标签（API enrich 后） */
   topics: string[];
   entities: string[];
@@ -30,7 +37,7 @@ export type StructuredNewsItem = {
 export type ChartsData = {
   /** 中文标签（后端 charts.json / enrich 后） */
   topicDistribution: { label: string; count: number }[];
-  sentimentBreakdown: { label: string; count: number }[];
+  eventTypeDistribution: { label: string; count: number }[];
   sourceCount?: number;
 };
 
@@ -50,7 +57,7 @@ export type RunStatusResponse = {
 export type ReportHotspot = {
   title: string;
   summary: string;
-  relatedTitles: string[];
+  relatedNews: NewsReference[];
   impactLevel?: 'high' | 'medium' | 'low';
 };
 
@@ -64,14 +71,14 @@ export type ReportTrend = {
   dimension: 'technology' | 'application' | 'policy' | 'capital';
   dimensionLabel: string;
   insight: string;
-  evidenceTitles: string[];
+  evidenceNews: NewsReference[];
 };
 
 export type ReportRiskOrOpportunity = {
   type: 'risk' | 'opportunity';
   typeLabel: string;
   description: string;
-  evidenceTitles: string[];
+  evidenceNews: NewsReference[];
 };
 
 /** 与 GET /api/report、backend schema/report-view 对齐 */

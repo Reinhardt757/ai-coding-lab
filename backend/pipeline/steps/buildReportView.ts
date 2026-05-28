@@ -2,7 +2,7 @@
  * 将 AnalysisResult 转为前端日报四节的结构化 JSON（ReportView）。
  *
  * 与 renderReport（report.md）内容同源，但输出 JSON 供 GET /api/report；
- * 证据链字段（relatedTitles、evidenceTitles）为新闻标题而非 id。
+ * 证据链字段（relatedNews、evidenceNews）为标题 + 可选 sourceUrl。
  */
 import type { AnalysisResult } from '../../schema/analysis-result.js';
 import {
@@ -11,13 +11,14 @@ import {
 } from '../../schema/report-view.js';
 import {
   DIMENSION_LABEL,
-  labelsForNewsIds,
+  newsRefsForNewsIds,
   RISK_TYPE_LABEL,
 } from '../util/reportLabels.js';
 
 export function buildReportView(
   analysis: AnalysisResult,
   titleById: Map<string, string>,
+  urlById: Map<string, string>,
   runId: string,
   generatedAt: string,
 ): ReportView {
@@ -29,7 +30,7 @@ export function buildReportView(
     hotspots: hotspots.map((h) => ({
       title: h.title,
       summary: h.summary,
-      relatedTitles: labelsForNewsIds(h.relatedNewsIds, titleById),
+      relatedNews: newsRefsForNewsIds(h.relatedNewsIds, titleById, urlById),
       impactLevel: h.impactLevel,
     })),
     deepDives: hotspots.map((h) => ({
@@ -41,18 +42,20 @@ export function buildReportView(
       dimension: t.dimension,
       dimensionLabel: DIMENSION_LABEL[t.dimension] ?? t.dimension,
       insight: t.insight,
-      evidenceTitles: labelsForNewsIds(
+      evidenceNews: newsRefsForNewsIds(
         t.evidenceNewsIds ?? [],
         titleById,
+        urlById,
       ),
     })),
     risksOrOpportunities: analysis.risksOrOpportunities.map((ro) => ({
       type: ro.type,
       typeLabel: RISK_TYPE_LABEL[ro.type],
       description: ro.description,
-      evidenceTitles: labelsForNewsIds(
+      evidenceNews: newsRefsForNewsIds(
         ro.evidenceNewsIds ?? [],
         titleById,
+        urlById,
       ),
     })),
     risksEmpty: analysis.risksOrOpportunities.length === 0,

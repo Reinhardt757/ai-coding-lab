@@ -14,6 +14,9 @@ const fixturePath = join(
 const titleById = new Map([
   ['news-test-1', '测试新闻标题'],
 ]);
+const urlById = new Map([
+  ['news-test-1', 'https://example.com/test-news'],
+]);
 
 describe('renderReport', () => {
   it('includes four required report sections', () => {
@@ -53,12 +56,16 @@ describe('buildReportView', () => {
     const view = buildReportView(
       analysis,
       titleById,
+      urlById,
       'run-test',
       '2026-05-27 12:00:00',
     );
     expect(view.runId).toBe('run-test');
-    expect(view.hotspots[0]?.relatedTitles).toContain('测试新闻标题');
-    expect(view.trends[0]?.evidenceTitles).toContain('测试新闻标题');
+    expect(view.hotspots[0]?.relatedNews[0]?.title).toBe('测试新闻标题');
+    expect(view.hotspots[0]?.relatedNews[0]?.sourceUrl).toBe(
+      'https://example.com/test-news',
+    );
+    expect(view.trends[0]?.evidenceNews[0]?.title).toBe('测试新闻标题');
     expect(view.risksEmpty).toBe(true);
     expect(view.deepDives.length).toBe(view.hotspots.length);
   });
@@ -71,13 +78,16 @@ describe('buildReportView', () => {
     const view = buildReportView(
       analysis,
       emptyMap,
+      new Map(),
       'run-test',
       '2026-05-27 12:00:00',
     );
     const allTitles = [
-      ...view.hotspots.flatMap((h) => h.relatedTitles),
-      ...view.trends.flatMap((t) => t.evidenceTitles),
-      ...view.risksOrOpportunities.flatMap((r) => r.evidenceTitles),
+      ...view.hotspots.flatMap((h) => h.relatedNews.map((n) => n.title)),
+      ...view.trends.flatMap((t) => t.evidenceNews.map((n) => n.title)),
+      ...view.risksOrOpportunities.flatMap((r) =>
+        r.evidenceNews.map((n) => n.title),
+      ),
     ];
     for (const title of allTitles) {
       expect(title).not.toMatch(/^(rss-|hn-)/);

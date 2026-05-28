@@ -93,7 +93,7 @@ export function getSectionPlaceholderCopy(
       };
     }
     return {
-      message: '正在生成图表统计…',
+      message: '正在统计话题与事件类型…',
       tone: 'loading',
     };
   }

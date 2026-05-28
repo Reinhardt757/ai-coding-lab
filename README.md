@@ -7,7 +7,7 @@
 - **数据采集**：Python 脚本从 Hacker News、arXiv、知乎热榜、Product Hunt、TechCrunch/The Verge、量子位、机器之心等拉取 AI 相关条目（每源最多 **10** 条），合并去重后默认保留最新 **80** 条，写入 `backend/data/raw/news_raw.json`（本地生成，不入库）。
 - **分批 LLM**：对每条新闻做 **extract**（结构化字段 + Zod 校验，失败可重试后记入 `logs/<runId>/llm/extract-failed-*.json`），再 **一次 analyze** 生成热点、趋势与风险/机会；禁止把全文一次性塞进模型。
 - **产出物**：`backend/logs/<runId>/` 下的 `structured.json`、`charts.json`、`report.json`（API 用）、`report.md`（人工/样例）、`meta.json`（及 `analysis.json`）；LLM 审计在同级 `llm/` 目录。
-- **Web 看板**：结构化列表、话题/情感分布图、四节结构化日报（今日热点、深度总结、趋势判断、风险与机会）。
+- **Web 看板**：结构化列表、话题/事件类型分布图、四节结构化日报（今日热点、深度总结、趋势判断、风险与机会）。
 
 ## 使用路径（进入场景）
 

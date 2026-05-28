@@ -4,7 +4,7 @@ import type { StructuredNewsItem } from '../types';
 import './StructuredList.css';
 
 /** 单条卡片预估高度，供虚拟列表 measure 初值 */
-const ESTIMATED_ROW_HEIGHT_PX = 132;
+const ESTIMATED_ROW_HEIGHT_PX = 152;
 
 type StructuredListProps = {
   items: StructuredNewsItem[];
@@ -50,9 +50,21 @@ export function StructuredList({ items, itemCount }: StructuredListProps) {
                 }}
               >
                 <div className="daily-insight__structured-meta">
-                  <h3 className="daily-insight__structured-title">
-                    {item.title}
-                  </h3>
+                  <div className="daily-insight__structured-heading">
+                    <h3 className="daily-insight__structured-title">
+                      {item.title}
+                    </h3>
+                    {item.sourceUrl ? (
+                      <a
+                        className="daily-insight__source-link"
+                        href={item.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        阅读原文
+                      </a>
+                    ) : null}
+                  </div>
                   <span
                     className={`daily-insight__sentiment daily-insight__sentiment--${item.sentimentKey}`}
                   >

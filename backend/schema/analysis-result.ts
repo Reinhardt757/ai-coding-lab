@@ -11,7 +11,7 @@ const HotspotSchema = z.object({
   title: z.string(),
   /** 热点摘要 */
   summary: z.string(),
-  /** 关联新闻 id，至少 1 条；ReportView 中映射为 relatedTitles */
+  /** 关联新闻 id，至少 1 条；ReportView 中映射为 relatedNews */
   relatedNewsIds: z.array(z.string()).min(1),
   /** 影响程度：high / medium / low；可选 */
   impactLevel: z.enum(['high', 'medium', 'low']).optional(),
@@ -23,7 +23,7 @@ const TrendSchema = z.object({
   dimension: z.enum(['technology', 'application', 'policy', 'capital']),
   /** 该维度趋势洞察 */
   insight: z.string(),
-  /** 支撑洞察的新闻 id 列表；ReportView 中映射为 evidenceTitles */
+  /** 支撑洞察的新闻 id 列表；ReportView 中映射为 evidenceNews */
   evidenceNewsIds: z.array(z.string()).optional(),
 });
 
@@ -33,7 +33,7 @@ const RiskOrOpportunitySchema = z.object({
   type: z.enum(['risk', 'opportunity']),
   /** 风险或机会描述 */
   description: z.string(),
-  /** 支撑判断的新闻 id 列表；ReportView 中映射为 evidenceTitles */
+  /** 支撑判断的新闻 id 列表；ReportView 中映射为 evidenceNews */
   evidenceNewsIds: z.array(z.string()).optional(),
 });
 

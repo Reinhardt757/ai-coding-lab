@@ -43,7 +43,7 @@
 
 ## Daily AI Insight：展示 vs 数据处理
 
-- **后端**（`backend/pipeline` + `GET /api/*`）：id→标题、`relatedTitles`/`evidenceTitles`、话题/情感/图表 **中文标签**；`GET /api/structured` 返回 enrich 后的 `title`、`topics`（中文）、`sentiment`（中文）、`sentimentKey`（仅样式）。
+- **后端**（`backend/pipeline` + `GET /api/*`）：id→标题/原文链接、`relatedNews`/`evidenceNews`、话题/情感/图表 **中文标签**；`GET /api/structured` 返回 enrich 后的 `title`、`sourceUrl`（可选）、`topics`（中文）、`sentiment`（中文）、`sentimentKey`（仅样式）。
 - **前端**（`src/features/scenarios/daily-ai-insight/`）：**只绑定 API 字段**，不做枚举映射、不解析新闻 id；`id` 仅作 React `key`，UI 不展示。
 - **渐进轮询（方案 A）**：`runProgressiveDashboard` 并行四路——`GET /api/run/status` + 独立轮询 `structured` / `charts` / `report`（404 继续、200 回调）；`running` 时即可展示三列布局，各区块就绪后替换 `SectionPlaceholder`。`runStatusDisplay.ts` 将 `progress.phase` 映射为 **第 n 步 / 共 2 步**（`extract`→1，`analyze`→2）。结构化列表用 `@tanstack/react-virtual` 固定视口虚拟滚动。
 - 契约细节见 [`spec/scenarios/daily-ai-insight/03-design.md`](spec/scenarios/daily-ai-insight/03-design.md)。

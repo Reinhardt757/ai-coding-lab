@@ -14,9 +14,9 @@
 
 | 接口 | 前端直接展示的字段 |
 |------|-------------------|
-| `GET /api/structured` | `title`、`oneLineSummary`、`topics`（中文）、`sentiment`（中文）；`sentimentKey` 仅 CSS |
-| `GET /api/charts` | `topicDistribution[].label`、`sentimentBreakdown[].label`（中文） |
-| `GET /api/report` | `relatedTitles`、`evidenceTitles`（新闻标题，无 raw id） |
+| `GET /api/structured` | `title`、`sourceUrl`（可选）、`oneLineSummary`、`topics`（中文）、`sentiment`（中文）；`sentimentKey` 仅 CSS |
+| `GET /api/charts` | `topicDistribution[].label`、`eventTypeDistribution[].label`（中文） |
+| `GET /api/report` | `relatedNews` / `evidenceNews`：`{ title, sourceUrl? }[]`，无 raw id |
 
 前端禁止维护枚举→中文映射表；旧 run 由后端 `enrich*` / `mergeStructuredTitles` 在返回前处理。
 

@@ -33,14 +33,26 @@
       "count": 2
     }
   ],
-  "sentimentBreakdown": [
+  "eventTypeDistribution": [
     {
-      "label": "正面",
-      "count": 7
+      "label": "发布",
+      "count": 8
     },
     {
-      "label": "中性",
-      "count": 13
+      "label": "其他",
+      "count": 5
+    },
+    {
+      "label": "融资",
+      "count": 3
+    },
+    {
+      "label": "观点",
+      "count": 3
+    },
+    {
+      "label": "研究",
+      "count": 1
     }
   ],
   "sourceCount": 20
