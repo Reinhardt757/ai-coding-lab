@@ -1,7 +1,7 @@
 /**
  * Daily AI Insight 流水线编排入口。
  *
- * 阶段顺序（详见 backend/docs/pipeline.md）：
+ * 阶段顺序（详见 docs/pipeline.md）：
  *   fetch → ingest → extract+validate → structured.json
  *     → analyze → charts → report → meta
  *

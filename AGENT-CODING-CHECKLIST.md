@@ -1,4 +1,4 @@
-# Agent 编码清单（与本仓库可兼容）
+# Agent 编码清单
 
 面向 **Agent / 协作者**：在 `front/`、`backend/` 中手写或修改 **TypeScript / TSX** 时对照本清单。本文件**不**替代 Spec 工作流里 **WHAT 层**（`02-requirements` / `04-specs`）的职责边界。
 

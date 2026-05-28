@@ -13,8 +13,6 @@ blob-report
 .playwright
 *.local
 
-# 本地笔试题说明（不纳入仓库）
-AI应用笔试题.md
 
 # Python
 __pycache__/

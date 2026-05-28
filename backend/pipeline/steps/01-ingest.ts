@@ -5,7 +5,7 @@
  * 输出：NormalizedNewsItem[]（含 contentTruncated，不含 HTML）
  *
  * 正文选择策略：摘要 ≥200 字时优先用 summary，否则 content → summary → title，
- * 以减少 token 且摘要通常已去噪（见 docs/ai-usage）。
+ * 以减少 token 且摘要通常已去噪（见仓库根 docs/ai-usage.md）。
  *
  * 过滤：对非「专源」条目按标题（优先）+ 正文做 AI 关键词过滤，与 fetch_news.py 一致，
  * 避免非 AI 条目进入 extract（抓取漏网或旧 raw 数据）。
