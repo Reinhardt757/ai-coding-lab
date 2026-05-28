@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pollUntilDone } from '../../../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient';
+import { pollUntilDone } from '../../../../src/features/scenarios/daily-ai-insight/api';
 
 describe('pollUntilDone', () => {
   const fetchMock = vi.fn();

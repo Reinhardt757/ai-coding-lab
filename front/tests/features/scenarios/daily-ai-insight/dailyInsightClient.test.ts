@@ -4,12 +4,12 @@ import {
   fetchHealth,
   fetchRunStatus,
   startOrResumeDailyRun,
-} from '../../../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient';
+} from '../../../../src/features/scenarios/daily-ai-insight/api';
 import {
   isDailyApiAvailable,
   isDailyOutputReady,
 } from '../../../helpers/dailyApiIntegration';
-import { fetchMeta } from '../../../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient';
+import { fetchMeta } from '../../../../src/features/scenarios/daily-ai-insight/api';
 
 describe('dailyInsightClient (integration)', () => {
   let apiUp = false;

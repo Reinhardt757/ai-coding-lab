@@ -7,7 +7,7 @@ import type { RunStatusResponse } from '../../../../src/features/scenarios/daily
 const runProgressiveDashboard = vi.fn();
 
 vi.mock(
-  '../../../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient',
+  '../../../../src/features/scenarios/daily-ai-insight/api',
   () => ({
     runProgressiveDashboard: (...args: unknown[]) =>
       runProgressiveDashboard(...args),

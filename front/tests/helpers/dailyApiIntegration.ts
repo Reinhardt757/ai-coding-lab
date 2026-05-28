@@ -8,7 +8,7 @@ export function dailyApiUrl(path: string): string {
 import {
   fetchMeta,
   hasValidOutput,
-} from '../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient';
+} from '../../src/features/scenarios/daily-ai-insight/api';
 
 /** 磁盘上是否存在可读的完整 run（最新 meta + 三件套） */
 export async function isDailyOutputReady(): Promise<boolean> {

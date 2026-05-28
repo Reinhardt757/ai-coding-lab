@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { runProgressiveDashboard } from '../../../../src/features/scenarios/daily-ai-insight/api/dailyInsightClient';
+import { runProgressiveDashboard } from '../../../../src/features/scenarios/daily-ai-insight/api';
 
 const OLD_RUN = '20260527-100000';
 const NEW_RUN = '20260528-120000';

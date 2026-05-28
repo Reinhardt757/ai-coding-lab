@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   runProgressiveDashboard,
   type ProgressiveDashboardCallbacks,
-} from './api/dailyInsightClient';
+} from './api';
 import type {
   ChartsData,
   DashboardData,
