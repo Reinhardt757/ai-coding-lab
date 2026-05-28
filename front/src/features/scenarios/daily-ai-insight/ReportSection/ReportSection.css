@@ -39,12 +39,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: calc(
-    var(--report-hero-scroll-height) + 3.25rem
-  );
-  max-height: calc(
-    var(--report-hero-scroll-height) + 3.25rem
-  );
+  min-height: calc(var(--report-hero-scroll-height) + 3.25rem);
+  max-height: calc(var(--report-hero-scroll-height) + 3.25rem);
 }
 
 .daily-insight__report-grid-hero .daily-insight__report-card-title {
@@ -70,25 +66,43 @@
   margin-bottom: 0;
 }
 
+/* 趋势 2×2：四格固定等高，超出部分在格内滚动（与 hero 区固定高度思路一致） */
 .daily-insight__report-trend-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .daily-insight__report-trend-grid .daily-insight__report-row {
   display: flex;
   flex-direction: column;
+  height: var(--report-trend-cell-max-height);
+  min-height: var(--report-trend-cell-max-height);
   max-height: var(--report-trend-cell-max-height);
-  overflow-y: auto;
   overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.daily-insight__report-trend-grid .daily-insight__report-row-header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  background: var(--report-surface, #f8fafc);
+  box-shadow: 0 0.35rem 0.35rem var(--report-surface, #f8fafc);
 }
 
 .daily-insight__report-trend-grid .daily-insight__report-row-body {
   flex: 0 1 auto;
   min-height: 0;
+}
+
+.daily-insight__report-trend-grid .daily-insight__report-row-footer {
+  flex-shrink: 0;
 }
 
 .daily-insight__report-empty {
@@ -117,7 +131,7 @@
 }
 
 .daily-insight__report-card--trend .daily-insight__report-row-title::before {
-  content: '';
+  content: "";
   display: inline-block;
   width: 0.5rem;
   height: 0.5rem;
@@ -147,7 +161,16 @@
   }
 
   .daily-insight__report-trend-grid .daily-insight__report-row {
+    height: auto;
+    min-height: 0;
     max-height: none;
     overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .daily-insight__report-trend-grid .daily-insight__report-row-header {
+    position: static;
+    box-shadow: none;
+    padding-bottom: 0;
   }
 }

@@ -3,8 +3,8 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import type { StructuredNewsItem } from '../types';
 import './StructuredList.css';
 
-/** 单条卡片预估高度，供虚拟列表 measure 初值 */
-const ESTIMATED_ROW_HEIGHT_PX = 152;
+/** 表格行预估高度，供 measureElement 初值 */
+const ESTIMATED_ROW_HEIGHT_PX = 64;
 
 type StructuredListProps = {
   items: StructuredNewsItem[];
@@ -13,6 +13,65 @@ type StructuredListProps = {
   filterLabel?: string;
   onClearFilter?: () => void;
 };
+
+function StructuredTableRow({ item }: { item: StructuredNewsItem }) {
+  return (
+    <>
+      <div
+        className="daily-insight__structured-cell daily-insight__structured-cell--title"
+        role="cell"
+      >
+        <span className="daily-insight__structured-title">{item.title}</span>
+      </div>
+      <div
+        className="daily-insight__structured-cell daily-insight__structured-cell--summary"
+        role="cell"
+      >
+        {item.oneLineSummary}
+      </div>
+      <div
+        className="daily-insight__structured-cell daily-insight__structured-cell--topics"
+        role="cell"
+      >
+        <div className="daily-insight__topics">
+          {item.topics.map((topicLabel) => (
+            <span key={topicLabel} className="daily-insight__topic-tag">
+              {topicLabel}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="daily-insight__structured-cell" role="cell">
+        {item.eventTypeLabel}
+      </div>
+      <div
+        className={`daily-insight__structured-cell daily-insight__sentiment daily-insight__sentiment--${item.sentimentKey}`}
+        role="cell"
+      >
+        {item.sentiment}
+      </div>
+      <div
+        className="daily-insight__structured-cell daily-insight__structured-cell--source"
+        role="cell"
+      >
+        {item.sourceUrl ? (
+          <a
+            className="daily-insight__source-link"
+            href={item.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            阅读原文
+          </a>
+        ) : (
+          <span className="daily-insight__structured-source-empty" aria-hidden>
+            —
+          </span>
+        )}
+      </div>
+    </>
+  );
+}
 
 export function StructuredList({
   items,
@@ -27,7 +86,7 @@ export function StructuredList({
     count: items.length,
     getScrollElement: () => scrollParentRef.current,
     estimateSize: () => ESTIMATED_ROW_HEIGHT_PX,
-    overscan: 4,
+    overscan: 6,
   });
 
   useEffect(() => {
@@ -59,64 +118,55 @@ export function StructuredList({
       <div
         ref={scrollParentRef}
         className="daily-insight__structured-scroll"
-        role="list"
       >
         {items.length === 0 ? (
           <p className="daily-insight__structured-empty">暂无符合筛选的条目</p>
         ) : (
           <div
-            className="daily-insight__structured-virtual-inner"
-            style={{ height: `${rowVirtualizer.getTotalSize()}px` }}
+            className="daily-insight__structured-table"
+            role="table"
+            aria-rowcount={items.length}
+            aria-colcount={6}
           >
-            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const item = items[virtualRow.index];
-              return (
-                <article
-                  key={item.id}
-                  role="listitem"
-                  className="daily-insight__structured-item daily-insight__structured-item--virtual"
-                  style={{
-                    transform: `translateY(${virtualRow.start}px)`,
-                  }}
-                >
-                  <div className="daily-insight__structured-meta">
-                    <div className="daily-insight__structured-heading">
-                      <h3 className="daily-insight__structured-title">
-                        {item.title}
-                      </h3>
-                      {item.sourceUrl ? (
-                        <a
-                          className="daily-insight__source-link"
-                          href={item.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          阅读原文
-                        </a>
-                      ) : null}
-                    </div>
-                    <span
-                      className={`daily-insight__sentiment daily-insight__sentiment--${item.sentimentKey}`}
-                    >
-                      {item.sentiment}
-                    </span>
+            <div className="daily-insight__structured-table-head" role="row">
+              <span role="columnheader">标题</span>
+              <span role="columnheader">摘要</span>
+              <span role="columnheader">话题</span>
+              <span role="columnheader">类型</span>
+              <span role="columnheader">情感</span>
+              <span role="columnheader">原文</span>
+            </div>
+            <div
+              className="daily-insight__structured-virtual-inner"
+              role="rowgroup"
+              style={{ height: `${rowVirtualizer.getTotalSize()}px` }}
+            >
+              {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const item = items[virtualRow.index];
+                return (
+                  <div
+                    key={item.id}
+                    role="row"
+                    data-index={virtualRow.index}
+                    ref={rowVirtualizer.measureElement}
+                    className={[
+                      'daily-insight__structured-table-row',
+                      'daily-insight__structured-table-row--virtual',
+                      virtualRow.index % 2 === 1
+                        ? 'daily-insight__structured-table-row--alt'
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    style={{
+                      transform: `translateY(${virtualRow.start}px)`,
+                    }}
+                  >
+                    <StructuredTableRow item={item} />
                   </div>
-                  <p className="daily-insight__structured-summary">
-                    {item.oneLineSummary}
-                  </p>
-                  <div className="daily-insight__topics">
-                    {item.topics.map((topicLabel) => (
-                      <span
-                        key={topicLabel}
-                        className="daily-insight__topic-tag"
-                      >
-                        {topicLabel}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { StructuredList } from '../../../../src/features/scenarios/daily-ai-insight/StructuredList/StructuredList';
 
-const ROW_HEIGHT_PX = 132;
+const ROW_HEIGHT_PX = 64;
 
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: ({ count }: { count: number }) => ({
@@ -14,12 +14,13 @@ vi.mock('@tanstack/react-virtual', () => ({
         size: ROW_HEIGHT_PX,
         key: index,
       })),
+    measureElement: vi.fn(),
     scrollToIndex: vi.fn(),
   }),
 }));
 
 describe('StructuredList', () => {
-  it('renders title, summary and Chinese topic/sentiment labels', () => {
+  it('renders table headers, title, summary and Chinese labels', () => {
     render(
       <StructuredList
         totalCount={1}
@@ -41,7 +42,12 @@ describe('StructuredList', () => {
         ]}
       />,
     );
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '标题' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '类型' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '原文' })).toBeInTheDocument();
     expect(screen.getByText(/结构化结果/)).toBeInTheDocument();
+    expect(screen.getByText('发布')).toBeInTheDocument();
     expect(screen.getByText('Sample News Title')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '阅读原文' })).toHaveAttribute(
       'href',
