@@ -1,3 +1,13 @@
+/**
+ * 跨条聚合分析（analyze 阶段）。
+ *
+ * 整轮流水线仅 1 次 DeepSeek 调用；输入为 assembleAnalyzePayload 产出的摘要与统计，
+ * 不含各条原文 content（笔试合规要求）。
+ *
+ * 落盘分工：
+ *   - analysis.json：由 runPipeline 写入 run 根目录，供 GET /api/analysis
+ *   - llm/analyze-trace.json：本模块写入，供审计与调试
+ */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONFIG, PATHS } from '../config.js';
@@ -12,8 +22,8 @@ import { loadPrompt, renderTemplate } from '../util/promptTemplate.js';
 import type { AnalyzePayload } from './assembleAnalyzePayload.js';
 
 /**
- * 全批 structured 聚合分析（整轮流水线仅 1 次 DeepSeek）。
- * 业务 analysis.json 由 pipeline/index（runPipeline）写入 run 根目录；此处仅写 llm/analyze-trace.json。
+ * 调用 DeepSeek 生成热点/趋势/风险分析，并通过 AnalysisResultSchema 校验。
+ * @throws Zod 校验失败或网络错误（由 deepseekClient 重试后仍失败）
  */
 export async function callAnalyze(
   payload: AnalyzePayload,

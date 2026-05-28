@@ -1,9 +1,12 @@
+/**
+ * extract 业务失败审计：两次 LLM + Zod 仍不通过时落盘。
+ * 含原始 NormalizedNewsItem 与 Zod 错误信息，便于人工排查 prompt 或数据源问题。
+ */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NormalizedNewsItem } from '../../schema/news-item.js';
 import { getLlmLogDir } from './resolveRunDir.js';
 
-/** extract 两次仍失败时写入 logs/<runId>/llm/extract-failed-<newsId>.json */
 export function writeExtractFailureLog(
   runId: string,
   item: NormalizedNewsItem,

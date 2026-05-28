@@ -1,3 +1,9 @@
+/**
+ * charts 阶段：由 structured 本地聚合统计，不调用 LLM。
+ *
+ * 输出字段与前端 ChartsSection 契约一致（topicDistribution、sentimentBreakdown）。
+ * analysis 参数保留签名以便日后扩展（当前未使用）。
+ */
 import type { AnalysisResult } from '../../schema/analysis-result.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 import {
@@ -8,14 +14,12 @@ import {
 
 export type { ChartsOutput };
 
-/** 由 structured 条目的 topics/sentiment 计数，与前端 ChartsSection 字段对齐 */
 export function buildCharts(
   structured: StructuredNewsItem[],
   _analysis: AnalysisResult,
 ): ChartsOutput {
   const topicMap: Record<string, number> = {};
   const sentimentMap: Record<string, number> = {};
-  const sources = new Set<string>();
 
   for (const item of structured) {
     for (const t of item.topics) {
@@ -32,6 +36,7 @@ export function buildCharts(
       label: labelSentiment(key),
       count,
     })),
-    sourceCount: sources.size || structured.length,
+    // 当前 structured 未落盘 source 字段；用条数作展示占位
+    sourceCount: structured.length,
   };
 }

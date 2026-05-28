@@ -1,9 +1,13 @@
+/**
+ * extract 产出校验：Zod schema + newsId 一致性。
+ *
+ * id 必须与 ingest 的 newsId 一致，防止模型将 A 条新闻的结构化结果写到 B 的 id 上。
+ */
 import {
   StructuredNewsItemSchema,
   type StructuredNewsItem,
 } from '../../schema/news-item.js';
 
-/** Zod 校验 + id 必须与 ingest 的 newsId 一致，防止模型张冠李戴 */
 export function validateStructured(
   raw: unknown,
   expectedId: string,

@@ -1,3 +1,9 @@
+/**
+ * 日报 Markdown 渲染（人工阅读 / 样例落盘）。
+ *
+ * 四节结构：热点、深度总结、趋势、风险与机会。
+ * API 不读 report.md，前端使用 buildReportView → report.json 或动态 buildReportView。
+ */
 import type { AnalysisResult } from '../../schema/analysis-result.js';
 import {
   DIMENSION_LABEL,
@@ -5,6 +11,7 @@ import {
   RISK_TYPE_LABEL,
 } from '../util/reportLabels.js';
 
+/** 在段落末尾附加「（相关/依据: 标题1、标题2）」证据链 */
 function formatEvidenceClause(
   ids: string[],
   titleById: Map<string, string>,
@@ -15,9 +22,6 @@ function formatEvidenceClause(
   return `（${prefix}: ${labels.join('、')}）`;
 }
 
-/**
- * 日报四节 Markdown（人工/样例）；API 使用 buildReportView 返回 JSON。
- */
 export function renderReport(
   analysis: AnalysisResult,
   titleById: Map<string, string>,

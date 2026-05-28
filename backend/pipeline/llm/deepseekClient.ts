@@ -1,3 +1,14 @@
+/**
+ * DeepSeek Chat Completions 客户端（OpenAI 兼容协议）。
+ *
+ * 统一约束：
+ *   - response_format: json_object（配合 prompt 要求纯 JSON 输出）
+ *   - 网络层最多 3 次重试（与 extract 业务重试独立）
+ *
+ * 退避策略：
+ *   - 429：按 Retry-After 头或默认 5s
+ *   - 5xx / 空 content：线性退避 1s、2s、3s
+ */
 import { CONFIG } from '../config.js';
 
 export type ChatMessage = {
@@ -5,7 +16,9 @@ export type ChatMessage = {
   content: string;
 };
 
-/** OpenAI 兼容接口；固定 json_object，便于 Zod 校验（笔试要求可审计的结构化输出） */
+/**
+ * 发起一次 chat completion，返回 assistant 文本内容（预期为 JSON 字符串）。
+ */
 export async function chatCompletion(opts: {
   messages: ChatMessage[];
   temperature: number;
@@ -18,7 +31,6 @@ export async function chatCompletion(opts: {
   const url = `${CONFIG.deepseekBaseUrl.replace(/\/$/, '')}/v1/chat/completions`;
   let lastError: Error | undefined;
 
-  // 最多 3 次：429 按 Retry-After 退避，其它 5xx/空响应线性退避
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const res = await fetch(url, {
       method: 'POST',
@@ -63,7 +75,6 @@ export async function chatCompletion(opts: {
   throw lastError ?? new Error('DeepSeek request failed');
 }
 
-/** 重试间隔等待 */
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

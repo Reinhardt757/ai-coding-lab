@@ -1,3 +1,12 @@
+/**
+ * 单条新闻结构化抽取（extract 阶段）。
+ *
+ * Prompt 组合（两次独立 API 调用，非多轮对话）：
+ *   首次：extract.system.md + extract.user.md
+ *   重试：extract.system.md + extract.retry.user.md（附带 Zod 校验错误）
+ *
+ * 缓存：ENABLE_EXTRACT_CACHE=1 时首次成功结果写入 .cache/extract/；重试轮次不走缓存。
+ */
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -10,8 +19,9 @@ import { loadPrompt, renderTemplate } from '../util/promptTemplate.js';
 import { validateStructured } from '../steps/03-validate.js';
 
 /**
- * 单条新闻 → StructuredNewsItem（1 次 DeepSeek）。
- * 审计日志写入 logs/<runId>/llm/extract-<newsId>.json。
+ * 对单条新闻发起一次 DeepSeek extract 调用。
+ * @param isRetry 为 true 时使用 extract.retry.user.md，并传入上次 Zod 错误
+ * @returns 模型原始 JSON（尚未 Zod 校验）
  */
 export async function extractOne(
   item: NormalizedNewsItem,
@@ -54,7 +64,10 @@ export async function extractOne(
   return raw;
 }
 
-/** 组装 extract 或 extract.retry 的 system/user 消息列表 */
+/**
+ * 组装发往 DeepSeek 的 messages 数组（固定 2 条：system + user）。
+ * system 始终为 extract.system.md；user 在首次/重试间二选一。
+ */
 function buildExtractMessages(
   item: NormalizedNewsItem,
   isRetry: boolean,
@@ -70,7 +83,7 @@ function buildExtractMessages(
     validationErrors: validationErrors ?? '',
   };
 
-  // 第二次调用附带 Zod 错误信息，约束模型修正字段
+  // 第二次调用附带 Zod 错误信息，约束模型修正字段；不携带首次 assistant 回复
   if (isRetry) {
     return [
       { role: 'system' as const, content: system },
@@ -96,7 +109,7 @@ function buildExtractMessages(
   ];
 }
 
-/** 缓存键：newsId + 截断正文 + prompt 版本，内容变更则失效 */
+/** 缓存键：newsId + 截断正文 + prompt 版本；任一变更则自然 miss */
 function cacheKey(item: NormalizedNewsItem): string {
   const hash = createHash('sha256')
     .update(`${item.id}|${item.contentTruncated}|${CONFIG.promptVersion}`)
@@ -104,20 +117,21 @@ function cacheKey(item: NormalizedNewsItem): string {
   return join(PATHS.cache, `${hash}.json`);
 }
 
-/** 读取本地 extract 缓存；未命中返回 null */
 function readExtractCache(item: NormalizedNewsItem): unknown | null {
   const path = cacheKey(item);
   if (!existsSync(path)) return null;
   return JSON.parse(readFileSync(path, 'utf-8'));
 }
 
-/** 将模型返回的 JSON 写入 `.cache/extract/` */
 function writeExtractCache(item: NormalizedNewsItem, raw: unknown): void {
   mkdirSync(PATHS.cache, { recursive: true });
   writeFileSync(cacheKey(item), JSON.stringify(raw));
 }
 
-/** 单条 extract + Zod；业务上每条最多 2 次 LLM，仍失败则 extract-failed 日志 */
+/**
+ * extract + Zod 校验的对外入口；每条新闻最多 2 次 LLM。
+ * 仍失败时由 runPipeline 调用 writeExtractFailureLog 隔离，不抛错中断整批。
+ */
 export async function extractAndValidate(
   item: NormalizedNewsItem,
   runId: string,

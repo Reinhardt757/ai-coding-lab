@@ -1,3 +1,11 @@
+/**
+ * 报告与 API 展示用的中文标签、标题解析。
+ *
+ * 核心约定：
+ *   - 证据链展示用「原文标题」，不用 oneLineSummary 顶替
+ *   - relatedNewsIds / evidenceNewsIds 由 analyze 产出，此处映射为标题
+ *   - 过滤形如 rss-/hn- 的内部 id，避免 Dashboard 展示脏数据
+ */
 import type { z } from 'zod';
 import { ingestAll } from '../steps/01-ingest.js';
 import type { StructuredNewsItem } from '../../schema/news-item.js';
@@ -7,6 +15,7 @@ import {
   type NormalizedNewsItem,
 } from '../../schema/news-item.js';
 
+/** analyze.trends[].dimension → 中文 */
 export const DIMENSION_LABEL: Record<string, string> = {
   technology: '技术',
   application: '应用',
@@ -36,14 +45,14 @@ export const SENTIMENT_LABEL: Record<z.infer<typeof SentimentEnum>, string> = {
   negative: '负面',
 };
 
+/** 单条证据最多展示几条标题，避免 UI 过长 */
 const MAX_EVIDENCE_TITLES = 3;
 
 const INTERNAL_ID_PATTERN = /^(rss-|hn-)/;
 
-/** 无原文标题时的 API 展示占位（不用 oneLineSummary 顶替） */
 export const ORIGINAL_TITLE_MISSING = '（原文标题缺失）';
 
-/** 判断落盘 title 是否实为摘要截断（历史 refresh 污染） */
+/** 历史 refresh 可能把 oneLineSummary 截断写入 title 字段，需识别并回退到 raw 标题 */
 export function isLikelySummaryAsTitle(
   title: string,
   oneLineSummary: string,
@@ -54,7 +63,7 @@ export function isLikelySummaryAsTitle(
   return s.startsWith(t) && t.length <= 85;
 }
 
-/** 原文标题：仅来自落盘 title 或 id→标题映射，不用大模型摘要 */
+/** 解析单条新闻的展示标题：优先落盘 title，其次 id→标题映射 */
 export function resolveOriginalTitle(
   item: { id: string; title?: string; oneLineSummary: string },
   titleById: Map<string, string>,
@@ -69,7 +78,7 @@ export function resolveOriginalTitle(
   return ORIGINAL_TITLE_MISSING;
 }
 
-/** 由全量 raw 构建 id → 标题映射（不限于当次 pipeline limit）；可合并当次 normalized */
+/** 由全量 raw 构建 id→标题；可叠加当次 normalized 覆盖 */
 export function buildTitleById(
   normalized?: NormalizedNewsItem[],
 ): Map<string, string> {
@@ -82,20 +91,19 @@ export function buildTitleById(
   return map;
 }
 
-/** 话题枚举 → 中文展示名 */
 export function labelTopic(key: string): string {
   const parsed = TopicEnum.safeParse(key);
   if (parsed.success) return TOPIC_LABEL[parsed.data];
   return TOPIC_LABEL[key as keyof typeof TOPIC_LABEL] ?? key;
 }
 
-/** 情感枚举 → 中文展示名 */
 export function labelSentiment(key: string): string {
   const parsed = SentimentEnum.safeParse(key);
   if (parsed.success) return SENTIMENT_LABEL[parsed.data];
   return SENTIMENT_LABEL[key as keyof typeof SENTIMENT_LABEL] ?? key;
 }
 
+/** 从复合 id（如 source_p_123）提取后缀，用于模糊匹配 raw 标题 */
 function extractIdSuffix(id: string): string | null {
   const rssMatch = id.match(/_p_\d+$/);
   if (rssMatch) return rssMatch[0];
@@ -104,7 +112,6 @@ function extractIdSuffix(id: string): string | null {
   return null;
 }
 
-/** 解析单条新闻 id 为标题；无法解析时返回 undefined */
 export function resolveNewsTitle(
   id: string,
   titleById: Map<string, string>,
@@ -130,7 +137,7 @@ function looksLikeInternalId(value: string, sourceId?: string): boolean {
   return INTERNAL_ID_PATTERN.test(value);
 }
 
-/** 将新闻 id 映射为标题；无法解析或仍为 id 形态则过滤 */
+/** 将 newsId 列表转为标题列表；无法解析或仍为 id 形态的条目跳过 */
 export function labelsForNewsIds(
   ids: string[],
   titleById: Map<string, string>,
@@ -145,7 +152,6 @@ export function labelsForNewsIds(
   return titles;
 }
 
-/** API 展示用结构化条目（topics/sentiment 已为中文） */
 export type StructuredNewsItemView = Omit<
   StructuredNewsItem,
   'topics' | 'sentiment'
@@ -156,7 +162,7 @@ export type StructuredNewsItemView = Omit<
   sentimentKey: z.infer<typeof SentimentEnum>;
 };
 
-/** 单条 structured 补标题并本地化 topics/sentiment */
+/** GET /api/structured 返回前：补 title 并将 topics/sentiment 本地化为中文 */
 export function enrichStructuredItem(
   item: StructuredNewsItem & { title?: string },
   titleById: Map<string, string>,
@@ -173,7 +179,7 @@ export function enrichStructuredItem(
   };
 }
 
-/** 将当次 run 的 structured 标题并入映射（优先于全量 raw） */
+/** 当次 run 的 structured 标题优先并入映射（覆盖全量 raw 中的同名 id） */
 export function mergeStructuredTitles(
   titleById: Map<string, string>,
   items: { id: string; title?: string; oneLineSummary?: string }[],
@@ -210,7 +216,7 @@ export type ChartsOutput = {
   sourceCount?: number;
 };
 
-/** 将 charts 行 label 本地化为中文（兼容旧英文落盘） */
+/** GET /api/charts 返回前：将 label 本地化为中文（兼容旧英文落盘） */
 export function enrichChartsForApi(charts: ChartsOutput): ChartsOutput {
   return {
     ...charts,

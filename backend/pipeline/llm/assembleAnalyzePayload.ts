@@ -1,5 +1,14 @@
+/**
+ * 组装 analyze 阶段的 LLM 输入 payload。
+ *
+ * 合规约束（笔试要求）：
+ *   - 仅包含 structured 字段（oneLineSummary、topics、entities 等）
+ *   - 禁止带入 ingest 阶段的 contentTruncated 或原文
+ *   - entities 截断至 3 个、title 截断至 120 字符，控制 token
+ */
 import type { StructuredNewsItem } from '../../schema/news-item.js';
 
+/** 序列化后嵌入 analyze.user.md 的 {{payloadJson}} */
 export type AnalyzePayload = {
   itemCount: number;
   topicDistribution: Record<string, number>;
@@ -14,7 +23,6 @@ export type AnalyzePayload = {
   }[];
 };
 
-/** 聚合分析输入：仅 structured 摘要 + 统计，禁止带入各条原文 content（笔试合规） */
 export function assembleAnalyzePayload(
   items: StructuredNewsItem[],
   titleById: Map<string, string>,

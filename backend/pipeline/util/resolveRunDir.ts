@@ -1,8 +1,12 @@
+/**
+ * logs/<runId>/ 目录解析与「完整 run」判定。
+ *
+ * 完整 run 至少含 meta.json + structured.json，供 GET /api/meta 冷启动回退。
+ */
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PATHS } from '../config.js';
 
-/** 是否具备 Dashboard 只读所需的最小产出 */
 export function isCompleteRunDir(runDir: string): boolean {
   return (
     existsSync(join(runDir, 'meta.json')) &&
@@ -10,18 +14,16 @@ export function isCompleteRunDir(runDir: string): boolean {
   );
 }
 
-/** 单次流水线落盘根目录：logs/<runId>/ */
 export function getRunDir(runId: string): string {
   return join(PATHS.logs, runId);
 }
 
-/** LLM 审计日志目录：logs/<runId>/llm/ */
 export function getLlmLogDir(runId: string): string {
   return join(PATHS.logs, runId, 'llm');
 }
 
 /**
- * 无 runId 时用于冷启动：取最新完整 run（runId 字符串降序）。
+ * 无 runId 时取最新完整 run；runId 格式 YYYYMMDD-HHMMSS，字典序即时间序。
  */
 export function resolveLatestRunDir(): string | null {
   if (!existsSync(PATHS.logs)) return null;

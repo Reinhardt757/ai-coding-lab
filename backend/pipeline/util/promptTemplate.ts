@@ -1,11 +1,10 @@
+/** Prompt 模板加载与 {{var}} 占位符渲染（用于 extract/analyze 的 .md 文件） */
 import { readFileSync } from 'node:fs';
 
-/** 读取 prompts 目录下的 Markdown 模板文件（UTF-8） */
 export function loadPrompt(path: string): string {
   return readFileSync(path, 'utf-8');
 }
 
-/** 将模板中的 `{{key}}` 占位符替换为 vars 中的字符串值 */
 export function renderTemplate(
   template: string,
   vars: Record<string, string>,

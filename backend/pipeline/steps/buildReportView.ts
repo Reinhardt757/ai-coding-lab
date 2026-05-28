@@ -1,3 +1,9 @@
+/**
+ * 将 AnalysisResult 转为前端日报四节的结构化 JSON（ReportView）。
+ *
+ * 与 renderReport（report.md）内容同源，但输出 JSON 供 GET /api/report；
+ * 证据链字段（relatedTitles、evidenceTitles）为新闻标题而非 id。
+ */
 import type { AnalysisResult } from '../../schema/analysis-result.js';
 import {
   type ReportView,
@@ -9,7 +15,6 @@ import {
   RISK_TYPE_LABEL,
 } from '../util/reportLabels.js';
 
-/** 由 analysis + 标题映射生成前端日报四节结构化数据（API 与 report.json 同源） */
 export function buildReportView(
   analysis: AnalysisResult,
   titleById: Map<string, string>,
