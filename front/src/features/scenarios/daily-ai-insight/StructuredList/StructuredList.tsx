@@ -3,8 +3,10 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import type { StructuredNewsItem } from '../types';
 import './StructuredList.css';
 
-/** 表格行预估高度，供 measureElement 初值 */
-const ESTIMATED_ROW_HEIGHT_PX = 64;
+/**
+ * 与 CSS `--structured-row-height` 一致（5.5rem ≈ 88px），仅用于虚拟列表滚动高度计算。
+ */
+const STRUCTURED_ROW_HEIGHT_PX = 88;
 
 type StructuredListProps = {
   items: StructuredNewsItem[];
@@ -85,7 +87,8 @@ export function StructuredList({
   const rowVirtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => scrollParentRef.current,
-    estimateSize: () => ESTIMATED_ROW_HEIGHT_PX,
+    getItemKey: (index) => items[index]?.id ?? index,
+    estimateSize: () => STRUCTURED_ROW_HEIGHT_PX,
     overscan: 6,
   });
 
@@ -148,7 +151,6 @@ export function StructuredList({
                     key={item.id}
                     role="row"
                     data-index={virtualRow.index}
-                    ref={rowVirtualizer.measureElement}
                     className={[
                       'daily-insight__structured-table-row',
                       'daily-insight__structured-table-row--virtual',

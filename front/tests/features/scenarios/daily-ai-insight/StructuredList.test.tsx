@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { StructuredList } from '../../../../src/features/scenarios/daily-ai-insight/StructuredList/StructuredList';
 
-const ROW_HEIGHT_PX = 64;
+const ROW_HEIGHT_PX = 88;
 
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: ({ count }: { count: number }) => ({
@@ -14,7 +14,6 @@ vi.mock('@tanstack/react-virtual', () => ({
         size: ROW_HEIGHT_PX,
         key: index,
       })),
-    measureElement: vi.fn(),
     scrollToIndex: vi.fn(),
   }),
 }));
