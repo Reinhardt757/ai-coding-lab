@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 抓取 AI 相关新闻/信息，输出统一格式的原始 JSON。
-数据源：Hacker News、arXiv、Reddit、TechCrunch/The Verge RSS
+数据源：Hacker News、arXiv、知乎热榜、Product Hunt、TechCrunch/The Verge、量子位、机器之心
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -22,15 +22,26 @@ from urllib.request import Request, urlopen
 
 USER_AGENT = "DailyAIInsight/1.0 (edu project; contact: local)"
 REQUEST_TIMEOUT = 25
-AI_KEYWORDS = re.compile(
+AI_KEYWORDS_LATIN = re.compile(
     r"\b(ai|artificial intelligence|machine learning|llm|gpt|claude|gemini|"
-    r"openai|anthropic|deepseek|neural|transformer|diffusion|agent|"
-    r"大模型|人工智能|机器学习|深度学习|智谱|通义|文心)\b",
+    r"openai|anthropic|deepseek|neural|transformer|diffusion|agent)\b",
     re.I,
 )
+AI_KEYWORDS_ZH = re.compile(r"大模型|人工智能|机器学习|深度学习|智谱|通义|文心")
 
 DATA_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = DATA_DIR / "raw" / "news_raw.json"
+
+# 机器之心搜索 API 每词最多约 3 条，多词合并以凑满 per_source_limit
+JIQIZHIXIN_SEARCH_KEYWORDS = (
+    "人工智能",
+    "大模型",
+    "GPT",
+    "OpenAI",
+    "Agent",
+    "LLM",
+    "深度学习",
+)
 
 
 @dataclass
@@ -77,7 +88,8 @@ def detect_language(title: str, content: str) -> str:
 
 
 def is_ai_related(title: str, content: str) -> bool:
-    return bool(AI_KEYWORDS.search(f"{title} {content}"))
+    sample = f"{title} {content}"
+    return bool(AI_KEYWORDS_LATIN.search(sample) or AI_KEYWORDS_ZH.search(sample))
 
 
 def to_iso(dt: datetime) -> str:
@@ -159,38 +171,111 @@ def fetch_arxiv(limit: int = 6) -> list[NewsItem]:
     return items
 
 
-def fetch_reddit(subreddit: str, limit: int = 6) -> list[NewsItem]:
-    """Reddit JSON API（无需 OAuth，限流友好）"""
-    url = f"https://www.reddit.com/r/{subreddit}/hot.json?limit={limit}"
-    data = http_get_json(url)
+def fetch_zhihu_hotlist(limit: int = 10) -> list[NewsItem]:
+    """知乎热榜（api.zhihu.com），筛选 AI 相关条目；笔试表「社交媒体」来源"""
+    scan = max(limit * 5, 30)
+    url = f"https://api.zhihu.com/topstory/hot-lists/total?limit={scan}"
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Referer": "https://www.zhihu.com/"})
+    with urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+
     items: list[NewsItem] = []
-    for child in data.get("data", {}).get("children", []):
-        post = child.get("data", {})
-        if post.get("stickied"):
+    for entry in data.get("data", []):
+        target = entry.get("target") or {}
+        title = (target.get("title") or "").strip()
+        if not title:
             continue
-        title = post.get("title") or ""
-        selftext = strip_html(post.get("selftext") or "")
-        if not selftext:
-            selftext = f"Reddit r/{subreddit} 热帖，score={post.get('score', 0)}。"
-        if not is_ai_related(title, selftext):
+        excerpt = strip_html(target.get("excerpt") or "")
+        detail = entry.get("detail_text") or ""
+        content = excerpt or detail or title
+        if not is_ai_related(title, content):
             continue
-        created = post.get("created_utc")
-        published = (
-            datetime.fromtimestamp(created, tz=timezone.utc).isoformat()
-            if created
-            else datetime.now(timezone.utc).isoformat()
-        )
+
+        qid = target.get("id")
+        if qid is None:
+            api_url = target.get("url") or ""
+            m = re.search(r"/questions/(\d+)", api_url)
+            qid = m.group(1) if m else re.sub(r"[^a-zA-Z0-9_-]", "_", title)[:40]
+
+        web_url = f"https://www.zhihu.com/question/{qid}"
         items.append(
             NewsItem(
-                id=f"reddit-{post.get('id')}",
+                id=f"zhihu-{qid}",
                 title=title,
-                content=selftext[:2000],
-                source=f"Reddit r/{subreddit}",
-                published_at=published,
-                url=f"https://www.reddit.com{post.get('permalink', '')}",
-                language=detect_language(title, selftext),
+                content=f"{content[:1800]}（热榜：{detail}）"[:2000],
+                source="知乎热榜",
+                published_at=datetime.now(timezone.utc).isoformat(),
+                url=web_url,
+                language=detect_language(title, content),
             )
         )
+        if len(items) >= limit:
+            break
+    return items
+
+
+def parse_jiqizhixin_datetime(raw: str) -> str:
+    """机器之心搜索 API 时间格式：2026/05/27 12:02（视为 UTC+8）"""
+    if not raw or not raw.strip():
+        return datetime.now(timezone.utc).isoformat()
+    try:
+        dt = datetime.strptime(raw.strip(), "%Y/%m/%d %H:%M")
+        dt = dt.replace(tzinfo=timezone(timedelta(hours=8)))
+        return dt.astimezone(timezone.utc).isoformat()
+    except ValueError:
+        return datetime.now(timezone.utc).isoformat()
+
+
+def fetch_jiqizhixin(limit: int = 10) -> list[NewsItem]:
+    """机器之心：/api/v1/search/base 多关键词检索近期文章（官方 RSS 已不可用）"""
+    seen_ids: set[str] = set()
+    items: list[NewsItem] = []
+    headers = {"User-Agent": USER_AGENT, "Referer": "https://www.jiqizhixin.com/"}
+
+    for keyword in JIQIZHIXIN_SEARCH_KEYWORDS:
+        if len(items) >= limit:
+            break
+        url = (
+            "https://www.jiqizhixin.com/api/v1/search/base?"
+            f"keywords={quote(keyword)}"
+        )
+        req = Request(url, headers=headers)
+        with urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+
+        for node in data.get("articles", {}).get("nodes", []):
+            article_id = node.get("id")
+            if not article_id or article_id in seen_ids:
+                continue
+            title = (node.get("title") or "").strip()
+            if not title:
+                continue
+
+            content = strip_html(node.get("content") or node.get("description") or "")
+            if not content:
+                content = title
+            if not is_ai_related(title, content):
+                continue
+
+            page_url = (node.get("path") or "").strip()
+            if page_url and not page_url.startswith("http"):
+                page_url = f"https://www.jiqizhixin.com{page_url}"
+
+            seen_ids.add(article_id)
+            items.append(
+                NewsItem(
+                    id=f"rss-机器之心-{article_id}"[:100],
+                    title=title,
+                    content=content[:2000],
+                    source="机器之心",
+                    published_at=parse_jiqizhixin_datetime(node.get("published_at") or ""),
+                    url=page_url or f"https://www.jiqizhixin.com/articles/{article_id}",
+                    language=detect_language(title, content),
+                )
+            )
+            if len(items) >= limit:
+                break
+
     return items
 
 
@@ -284,17 +369,25 @@ def main() -> int:
     all_items: list[NewsItem] = []
     errors: list[str] = []
 
+    per_source_limit = 10
     fetchers = [
-        ("Hacker News", lambda: fetch_hacker_news(10)),
-        ("arXiv", lambda: fetch_arxiv(6)),
-        ("Reddit ML", lambda: fetch_reddit("MachineLearning", 8)),
-        ("Reddit LocalLLaMA", lambda: fetch_reddit("LocalLLaMA", 6)),
+        ("Hacker News", lambda: fetch_hacker_news(per_source_limit)),
+        ("arXiv", lambda: fetch_arxiv(per_source_limit)),
+        ("知乎热榜", lambda: fetch_zhihu_hotlist(per_source_limit)),
+        (
+            "Product Hunt",
+            lambda: parse_rss_feed(
+                "https://www.producthunt.com/feed",
+                "Product Hunt",
+                per_source_limit,
+            ),
+        ),
         (
             "TechCrunch AI",
             lambda: parse_rss_feed(
                 "https://techcrunch.com/category/artificial-intelligence/feed/",
                 "TechCrunch AI",
-                5,
+                per_source_limit,
             ),
         ),
         (
@@ -302,7 +395,7 @@ def main() -> int:
             lambda: parse_rss_feed(
                 "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
                 "The Verge AI",
-                5,
+                per_source_limit,
             ),
         ),
         (
@@ -310,10 +403,11 @@ def main() -> int:
             lambda: parse_rss_feed(
                 "https://www.qbitai.com/feed",
                 "量子位",
-                6,
+                per_source_limit,
                 skip_ai_filter=True,
             ),
         ),
+        ("机器之心", lambda: fetch_jiqizhixin(per_source_limit)),
     ]
 
     for name, fn in fetchers:
@@ -330,7 +424,7 @@ def main() -> int:
     all_items = dedupe_by_url(all_items)
     all_items.sort(key=lambda x: x.published_at, reverse=True)
 
-    target_count = 20
+    target_count = per_source_limit * len(fetchers)
     if len(all_items) > target_count:
         all_items = all_items[:target_count]
 
