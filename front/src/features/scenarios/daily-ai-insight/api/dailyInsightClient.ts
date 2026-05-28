@@ -1,4 +1,9 @@
-import type { DashboardData, RunStatusResponse } from '../types';
+import type {
+  ChartsData,
+  DashboardData,
+  ReportView,
+  RunStatusResponse,
+} from '../types';
 
 const API_BASE = (import.meta.env.VITE_DAILY_API_BASE ?? '').replace(/\/$/, '');
 const POLL_MS = 2000;
@@ -50,22 +55,68 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/** 产物未落盘时返回 null（404），其它非 2xx 抛错 */
+async function fetchArtifactOptional<T>(
+  path: string,
+  runId: string,
+): Promise<T | null> {
+  const res = await fetch(apiUrl(withRunIdQuery(path, runId)));
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status} ${path}`);
+    (err as Error & { status: number }).status = res.status;
+    throw err;
+  }
+  return res.json() as Promise<T>;
+}
+
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(resolve, ms);
+    signal?.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timer);
+        reject(new DOMException('Aborted', 'AbortError'));
+      },
+      { once: true },
+    );
+  });
+}
+
 export async function fetchHealth(): Promise<{ ok: boolean }> {
   return apiFetch('/api/health');
 }
 
-/** 无 runId 时返回最新完整 run 的 meta；有 runId 时读指定 run */
-export async function fetchMeta(runId?: string): Promise<{
+/** 返回磁盘上最新完整 run 的 meta（GET /api/meta，无查询参数） */
+export async function fetchMeta(): Promise<{
   runId: string;
   generatedAt?: string;
   itemCount?: number;
 }> {
-  const path = runId ? withRunIdQuery('/api/meta', runId) : '/api/meta';
-  return apiFetch(path);
+  return apiFetch('/api/meta');
 }
 
 export async function fetchRunStatus(runId: string): Promise<RunStatusResponse> {
   return apiFetch(withRunIdQuery('/api/run/status', runId));
+}
+
+export async function fetchStructured(runId: string) {
+  return apiFetch<DashboardData['structured']>(
+    withRunIdQuery('/api/structured', runId),
+  );
+}
+
+export async function fetchCharts(runId: string) {
+  return apiFetch<ChartsData>(withRunIdQuery('/api/charts', runId));
+}
+
+export async function fetchReport(runId: string) {
+  return apiFetch<ReportView>(withRunIdQuery('/api/report', runId));
 }
 
 /** 异步触发流水线；202 返回 runId 并写入 sessionStorage */
@@ -83,12 +134,15 @@ export async function triggerDailyRun(): Promise<{ runId: string }> {
 
 export async function hasValidOutput(runId: string): Promise<boolean> {
   try {
-    await Promise.all([
-      apiFetch(withRunIdQuery('/api/structured', runId)),
-      apiFetch(withRunIdQuery('/api/charts', runId)),
-      apiFetch(withRunIdQuery('/api/report', runId)),
+    const [structured, charts, report] = await Promise.all([
+      fetchArtifactOptional<DashboardData['structured']>(
+        '/api/structured',
+        runId,
+      ),
+      fetchArtifactOptional<ChartsData>('/api/charts', runId),
+      fetchArtifactOptional<ReportView>('/api/report', runId),
     ]);
-    return true;
+    return Boolean(structured && charts && report);
   } catch {
     return false;
   }
@@ -96,9 +150,9 @@ export async function hasValidOutput(runId: string): Promise<boolean> {
 
 export async function fetchDashboard(runId: string): Promise<DashboardData> {
   const [structured, charts, report] = await Promise.all([
-    apiFetch<DashboardData['structured']>(withRunIdQuery('/api/structured', runId)),
-    apiFetch<DashboardData['charts']>(withRunIdQuery('/api/charts', runId)),
-    apiFetch<DashboardData['report']>(withRunIdQuery('/api/report', runId)),
+    fetchStructured(runId),
+    fetchCharts(runId),
+    fetchReport(runId),
   ]);
   storeRunId(runId);
   return { structured, charts, report };
@@ -106,6 +160,7 @@ export async function fetchDashboard(runId: string): Promise<DashboardData> {
 
 export type PollUntilDoneOptions = {
   onProgress?: (status: RunStatusResponse) => void;
+  signal?: AbortSignal;
 };
 
 export async function pollUntilDone(
@@ -113,63 +168,91 @@ export async function pollUntilDone(
   options?: PollUntilDoneOptions,
 ): Promise<RunStatusResponse> {
   for (;;) {
+    if (options?.signal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
     const status = await fetchRunStatus(runId);
     options?.onProgress?.(status);
     if (status.status === 'done' || status.status === 'failed') {
       return status;
     }
-    await new Promise((r) => setTimeout(r, POLL_MS));
+    await sleep(POLL_MS, options?.signal);
   }
 }
 
-export type StartOrResumeDailyRunOptions = {
+export type ProgressiveDashboardCallbacks = {
+  onRunStatus?: (status: RunStatusResponse) => void;
+  onStructured?: (data: DashboardData['structured']) => void;
+  onCharts?: (data: ChartsData) => void;
+  onReport?: (data: ReportView) => void;
+};
+
+export type RunProgressiveDashboardOptions = ProgressiveDashboardCallbacks & {
   forceRegenerate?: boolean;
-  onProgress?: (status: RunStatusResponse) => void;
+  signal?: AbortSignal;
 };
 
 /**
- * 进入场景：有最新完整 run 则只读；否则 POST 拿 runId → 轮询 status → 拉三件套。
+ * 方案 A：status / structured / charts / report 四路独立轮询；
+ * extract 完成后即可展示结构化列表，图表与日报在各自文件就绪后展示。
  */
-export async function startOrResumeDailyRun(
-  options?: StartOrResumeDailyRunOptions,
-): Promise<DashboardData> {
-  const onProgress = options?.onProgress;
-  const pollOpts = onProgress ? { onProgress } : undefined;
-  if (!options?.forceRegenerate) {
+export async function runProgressiveDashboard(
+  options: RunProgressiveDashboardOptions = {},
+): Promise<{ runId: string; finalStatus: RunStatusResponse }> {
+  const { signal, forceRegenerate } = options;
+  let runId: string | undefined;
+
+  const emitArtifactsFromDisk = async (id: string) => {
+    const [structured, charts, report] = await Promise.all([
+      fetchArtifactOptional<DashboardData['structured']>('/api/structured', id),
+      fetchArtifactOptional<ChartsData>('/api/charts', id),
+      fetchArtifactOptional<ReportView>('/api/report', id),
+    ]);
+    if (structured) options.onStructured?.(structured);
+    if (charts) options.onCharts?.(charts);
+    if (report) options.onReport?.(report);
+    return { structured, charts, report };
+  };
+
+  if (!forceRegenerate) {
     try {
       const meta = await fetchMeta();
       if (meta.runId && (await hasValidOutput(meta.runId))) {
-        return fetchDashboard(meta.runId);
+        runId = meta.runId;
+        storeRunId(runId);
+        await emitArtifactsFromDisk(runId);
+        const finalStatus: RunStatusResponse = { status: 'done', runId };
+        options.onRunStatus?.(finalStatus);
+        return { runId, finalStatus };
       }
     } catch {
-      /* 无 demo / 无产出，继续走 POST */
+      /* 继续 POST */
     }
   }
 
-  let runId = getStoredRunId();
+  runId = getStoredRunId();
 
-  if (runId && !options?.forceRegenerate) {
+  if (runId && !forceRegenerate) {
     try {
       const status = await fetchRunStatus(runId);
-      if (status.status === 'running') {
-        onProgress?.(status);
-        const final = await pollUntilDone(runId, pollOpts);
-        if (final.status === 'failed' && !(await hasValidOutput(runId))) {
-          throw new Error(final.error ?? 'Pipeline failed');
+      options.onRunStatus?.(status);
+      if (status.status === 'done') {
+        const parts = await emitArtifactsFromDisk(runId);
+        if (parts.structured && parts.charts && parts.report) {
+          return { runId, finalStatus: status };
         }
-        return fetchDashboard(runId);
       }
-      if (status.status === 'done' && (await hasValidOutput(runId))) {
-        return fetchDashboard(runId);
-      }
-      if (status.status === 'failed' && !(await hasValidOutput(runId))) {
+      if (status.status === 'failed') {
+        const parts = await emitArtifactsFromDisk(runId);
+        if (parts.structured || parts.charts || parts.report) {
+          return { runId, finalStatus: status };
+        }
         throw new Error(status.error ?? 'Pipeline failed');
       }
     } catch (err) {
       if (err instanceof Error && err.message.includes('Pipeline failed')) {
         throw err;
       }
-      /* 过期 runId，下面重新 POST */
     }
   }
 
@@ -186,11 +269,105 @@ export async function startOrResumeDailyRun(
     }
   }
 
-  const final = await pollUntilDone(runId, pollOpts);
-  if (final.status === 'failed') {
-    throw new Error(final.error ?? 'Pipeline failed');
+  let terminalStatus: RunStatusResponse | null = null;
+  const isTerminal = () =>
+    terminalStatus?.status === 'done' || terminalStatus?.status === 'failed';
+
+  const pollStatusLoop = async () => {
+    for (;;) {
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      const status = await fetchRunStatus(runId!);
+      terminalStatus = status;
+      options.onRunStatus?.(status);
+      if (isTerminal()) return;
+      await sleep(POLL_MS, signal);
+    }
+  };
+
+  const pollArtifactLoop = async <T,>(
+    path: string,
+    onData: (data: T) => void,
+  ) => {
+    for (;;) {
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      const data = await fetchArtifactOptional<T>(path, runId!);
+      if (data) {
+        onData(data);
+        return;
+      }
+      if (isTerminal()) return;
+      await sleep(POLL_MS, signal);
+    }
+  };
+
+  await Promise.all([
+    pollStatusLoop(),
+    pollArtifactLoop('/api/structured', (data) =>
+      options.onStructured?.(data as DashboardData['structured']),
+    ),
+    pollArtifactLoop('/api/charts', (data) =>
+      options.onCharts?.(data as ChartsData),
+    ),
+    pollArtifactLoop('/api/report', (data) =>
+      options.onReport?.(data as ReportView),
+    ),
+  ]);
+
+  const finalStatus =
+    terminalStatus ?? (await fetchRunStatus(runId));
+  if (finalStatus.status === 'failed') {
+    const parts = await emitArtifactsFromDisk(runId);
+    if (!parts.structured && !parts.charts && !parts.report) {
+      throw new Error(finalStatus.error ?? 'Pipeline failed');
+    }
   }
-  return fetchDashboard(runId);
+
+  storeRunId(runId);
+  return { runId, finalStatus };
+}
+
+export type StartOrResumeDailyRunOptions = ProgressiveDashboardCallbacks & {
+  forceRegenerate?: boolean;
+  /** @deprecated 使用 onRunStatus；保留兼容旧调用 */
+  onProgress?: (status: RunStatusResponse) => void;
+  signal?: AbortSignal;
+};
+
+/**
+ * 兼容：组装三件套后返回。新 UI 请直接用 runProgressiveDashboard。
+ */
+export async function startOrResumeDailyRun(
+  options?: StartOrResumeDailyRunOptions,
+): Promise<DashboardData> {
+  const parts: Partial<DashboardData> = {};
+  const { onProgress, onRunStatus, ...rest } = options ?? {};
+
+  const { runId } = await runProgressiveDashboard({
+    ...rest,
+    onRunStatus: (status) => {
+      onRunStatus?.(status);
+      onProgress?.(status);
+    },
+    onStructured: (structured) => {
+      parts.structured = structured;
+      options?.onStructured?.(structured);
+    },
+    onCharts: (charts) => {
+      parts.charts = charts;
+      options?.onCharts?.(charts);
+    },
+    onReport: (report) => {
+      parts.report = report;
+      options?.onReport?.(report);
+    },
+  });
+
+  if (!parts.structured || !parts.charts || !parts.report) {
+    const filled = await fetchDashboard(runId);
+    return filled;
+  }
+
+  return parts as DashboardData;
 }
 
 /** 供 running 态 UI 轮询使用 */

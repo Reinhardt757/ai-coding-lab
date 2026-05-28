@@ -50,18 +50,9 @@ app.get('/api/health', (c) =>
   c.json({ ok: true, version: '0.1.0' }),
 );
 
-/** GET /api/meta — ?runId= 读指定 run；无 runId 时回退最新完整 run（冷启动） */
+/** GET /api/meta — 返回磁盘上最新完整 run 的 meta（冷启动） */
 app.get('/api/meta', (c) => {
-  const runId = c.req.query('runId');
-  let runDir: string | null;
-  if (runId) {
-    runDir = resolveRunDirForArtifact(runId);
-    if (!runDir && getRunState().runId === runId && getRunState().status === 'running') {
-      return c.json({ error: 'run in progress' }, 404);
-    }
-  } else {
-    runDir = resolveLatestRunDir();
-  }
+  const runDir = resolveLatestRunDir();
   if (!runDir) return c.json({ error: 'not found' }, 404);
   const meta = readJsonFile<Record<string, unknown>>(join(runDir, 'meta.json'));
   if (!meta) return c.json({ error: 'not found' }, 404);

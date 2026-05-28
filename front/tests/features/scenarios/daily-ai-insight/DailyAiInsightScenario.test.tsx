@@ -22,13 +22,13 @@ describe('DailyAiInsightScenario (integration)', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText(/结构化结果/)).toBeInTheDocument();
+        expect(screen.getByText(/今日 AI 领域主要热点/)).toBeInTheDocument();
       },
       { timeout: 15_000 },
     );
+    expect(screen.getByText(/结构化结果（\d+ 条）/)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: '分析日报' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/今日 AI 领域主要热点/)).toBeInTheDocument();
   });
 });

@@ -1,6 +1,21 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { StructuredList } from '../../../../src/features/scenarios/daily-ai-insight/StructuredList/StructuredList';
+
+const ROW_HEIGHT_PX = 132;
+
+vi.mock('@tanstack/react-virtual', () => ({
+  useVirtualizer: ({ count }: { count: number }) => ({
+    getTotalSize: () => count * ROW_HEIGHT_PX,
+    getVirtualItems: () =>
+      Array.from({ length: count }, (_, index) => ({
+        index,
+        start: index * ROW_HEIGHT_PX,
+        size: ROW_HEIGHT_PX,
+        key: index,
+      })),
+  }),
+}));
 
 describe('StructuredList', () => {
   it('renders title, summary and Chinese topic/sentiment labels', () => {

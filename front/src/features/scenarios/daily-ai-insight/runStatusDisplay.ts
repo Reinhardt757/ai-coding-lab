@@ -1,6 +1,6 @@
 import type { RunStatusResponse } from './types';
 
-/** 与后端 progress.phase 对齐的可展示步数（extract → analyze） */
+/** 与后端 progress.phase 对齐（extract → analyze），供占位与测试 */
 export const PIPELINE_STEP_COUNT = 2;
 
 export type PipelineStepInfo = {
@@ -8,9 +8,6 @@ export type PipelineStepInfo = {
   stepCount: number;
   stepLabel: string;
 };
-
-/** 流水线完成后、拉取三件套前的展示文案 */
-export const RUN_STATUS_LOADING_RESULT = '状态：已完成，正在加载结果…';
 
 export function getPipelineStepInfo(
   phase?: 'extract' | 'analyze',
@@ -36,30 +33,86 @@ export function getPipelineStepInfo(
   };
 }
 
-function formatStepProgress(status: RunStatusResponse): string {
-  const info = getPipelineStepInfo(status.progress?.phase);
-  const stepPrefix = `第 ${info.stepIndex} 步 / 共 ${info.stepCount} 步：${info.stepLabel}`;
+/** extract 阶段：结构化区块标题下的进度行（无「状态」「第 n 步」前缀） */
+export function formatStructuredExtractProgress(
+  status: RunStatusResponse,
+): string | null {
+  if (status.status !== 'running') return null;
   const p = status.progress;
-
-  if (p?.phase === 'extract' && p.total > 0) {
-    return `${stepPrefix} · 已处理 ${p.current}/${p.total} 条`;
+  if (p?.phase !== 'extract') return null;
+  if (p.total > 0) {
+    return `结构化抽取 · 已处理 ${p.current}/${p.total} 条`;
   }
-  if (p?.phase === 'analyze' && p.total > 0) {
-    return `${stepPrefix} · ${p.current}/${p.total}`;
-  }
-  return stepPrefix;
+  return '结构化抽取 · 准备中…';
 }
 
-/** 将 GET /api/run/status 映射为运行态展示文案（含第 n 步 / 共几步） */
+export type PlaceholderSection = 'structured' | 'charts' | 'report';
+
+export type SectionPlaceholderCopy = {
+  message: string;
+  /** 结构化区标题下进度行（与 message 二选一或并存） */
+  progressHint?: string;
+  tone: 'pending' | 'loading';
+};
+
+export type SectionPlaceholderContext = {
+  progressPhase?: 'extract' | 'analyze';
+  hasStructured?: boolean;
+  /** 冷启动只读拉取 */
+  isInitialLoading?: boolean;
+  /** 来自 formatStructuredExtractProgress */
+  extractProgressHint?: string | null;
+};
+
+/** 各区块占位文案：与 progress.phase 对齐 */
+export function getSectionPlaceholderCopy(
+  section: PlaceholderSection,
+  ctx: SectionPlaceholderContext,
+): SectionPlaceholderCopy {
+  const onAnalyzeStep = ctx.progressPhase === 'analyze';
+  const extractComplete = onAnalyzeStep || ctx.hasStructured === true;
+
+  if (section === 'structured') {
+    if (ctx.extractProgressHint) {
+      return {
+        progressHint: ctx.extractProgressHint,
+        message: '完成后将自动显示列表…',
+        tone: 'loading',
+      };
+    }
+    if (ctx.isInitialLoading) {
+      return { message: '正在加载结果…', tone: 'loading' };
+    }
+    return { message: '结构化抽取 · 准备中…', tone: 'loading' };
+  }
+  if (section === 'charts') {
+    if (!extractComplete) {
+      return {
+        message: '等待结构化抽取完成后生成…',
+        tone: 'pending',
+      };
+    }
+    return {
+      message: '正在生成图表统计…',
+      tone: 'loading',
+    };
+  }
+  if (!onAnalyzeStep) {
+    return {
+      message: '等待聚合分析开始后生成…',
+      tone: 'pending',
+    };
+  }
+  return {
+    message: '正在聚合分析并生成日报…',
+    tone: 'loading',
+  };
+}
+
+/** 失败等需全局提示时（无顶栏步骤条） */
 export function formatRunStatusDisplay(status: RunStatusResponse): string {
   if (status.status === 'failed') {
-    return '状态：失败';
+    return status.error ? `生成失败：${status.error}` : '生成失败';
   }
-  if (status.status === 'done') {
-    return RUN_STATUS_LOADING_RESULT;
-  }
-  if (status.status === 'running') {
-    return `状态：进行中 · ${formatStepProgress(status)}`;
-  }
-  return '正在加载…';
+  return '';
 }

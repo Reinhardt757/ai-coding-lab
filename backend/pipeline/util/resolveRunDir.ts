@@ -1,7 +1,7 @@
 /**
  * logs/<runId>/ 目录解析与「完整 run」判定。
  *
- * 完整 run 至少含 meta.json + structured.json，供 GET /api/meta 冷启动回退。
+ * 完整 run 至少含 meta.json + structured.json，供 GET /api/meta 解析最新 run。
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';

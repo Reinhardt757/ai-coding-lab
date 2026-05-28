@@ -1,10 +1,14 @@
-.daily-insight__structured-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.daily-insight__structured-scroll {
+  height: min(420px, 55vh);
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.daily-insight__structured-virtual-inner {
+  position: relative;
+  width: 100%;
 }
 
 .daily-insight__structured-item {
@@ -12,6 +16,15 @@
   border-radius: 8px;
   padding: 12px;
   background: #fafafa;
+  box-sizing: border-box;
+}
+
+.daily-insight__structured-item--virtual {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  margin-bottom: 12px;
 }
 
 .daily-insight__structured-meta {

@@ -29,7 +29,7 @@
 | `analysis.json` + `meta.json` | `/api/report?runId=` | 动态 `buildReportView`（`relatedTitles`/`evidenceTitles` 为标题，过滤 raw id） |
 | `report.json` | （落盘样例） | 与 `/api/report` 同源写入，调试/演示用 |
 | `report.md` | （仅落盘样例，API 不读） | |
-| `meta.json` | `/api/meta`（可无 runId，回退最新完整 run） | |
+| `meta.json` | `/api/meta`（最新完整 run） | |
 | `analysis.json` | `/api/analysis?runId=` | 原始 analyze 结果 |
 
 运行状态：`GET /api/run/status` 的 `progress` 在 extract 阶段递增 `current/total`。
